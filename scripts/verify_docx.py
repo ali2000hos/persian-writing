@@ -9,14 +9,34 @@ complex-script fonts, Arabic characters, unstyled headings.
 Usage:
   python3 verify_docx.py file.docx [--expect-font Vazirmatn] [--fix]
 
-  --fix   repair what is safely repairable (inserts <w:bidi/> into every
-          <w:sectPr>), then re-check.
+  --fix   repair what is safely repairable (inserts or relocates <w:bidi/>
+          into the ECMA-376 position in every <w:sectPr>), then re-check.
 
 Exit code: 0 clean (warnings allowed), 1 if errors found.
 """
 import argparse, re, shutil, sys, zipfile
+import xml.parsers.expat as expat
 
 W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'
+W15 = 'http://schemas.microsoft.com/office/word/2012/wordml'
+
+# ECMA-376 CT_SectPr child sequence around <w:bidi> (maxOccurs="1").
+# Verified against Open XML SDK (wordprocessingml_2006_main) and LibreOffice
+# docxattributeoutput.cxx.
+_SECTPR_BEFORE_BIDI = frozenset((W, tag) for tag in (
+    'headerReference', 'footerReference', 'footnotePr', 'endnotePr',
+    'type', 'pgSz', 'pgMar', 'paperSrc', 'pgBorders', 'lnNumType',
+    'pgNumType', 'cols', 'formProt', 'vAlign', 'noEndnote', 'titlePg',
+    'textDirection',
+))
+_SECTPR_AFTER_BIDI = frozenset((
+    (W, 'rtlGutter'),
+    (W, 'docGrid'),
+    (W, 'printerSettings'),
+    (W15, 'footnoteColumns'),
+    (W, 'sectPrChange'),
+))
+_ONOFF_FALSE = frozenset(('0', 'false', 'off'))
 
 
 def read_parts(path):
@@ -47,12 +67,171 @@ def write_parts(path, items):
     shutil.move(tmp, path)
 
 
+def _find_tag_end(data, start):
+    """Return byte index immediately after the closing '>' of the XML tag at start."""
+    quote = 0
+    for i in range(start + 1, len(data)):
+        b = data[i]
+        if quote:
+            if b == quote:
+                quote = 0
+        elif b in (34, 39):  # " or '
+            quote = b
+        elif b == 62:  # >
+            return i + 1
+    raise ValueError(f'unterminated XML tag at byte {start}')
+
+
+def _split_qname(name):
+    """Split an expat namespace_prefixes=True name into (uri, local, prefix)."""
+    parts = name.split(' ')
+    if len(parts) == 3:
+        return parts[0], parts[1], parts[2]
+    if len(parts) == 2:
+        return parts[0], parts[1], ''
+    return '', parts[0], ''
+
+
+def _inspect_sectprs(xml_bytes):
+    """Inspect active <w:sectPr> elements in word/document.xml using expat.
+
+    Skips historical <w:sectPr> snapshots nested inside <w:sectPrChange>.
+    Returns a list of dicts describing each active section's byte spans,
+    direct children, and <w:bidi> status ('ok', 'missing', 'disabled',
+    'duplicate', or 'misplaced').
+    """
+    parser = expat.ParserCreate(namespace_separator=' ')
+    parser.namespace_prefixes = True
+    stack = []
+    sectprs = []
+
+    def start_element(name, attrs):
+        s = parser.CurrentByteIndex
+        e = _find_tag_end(xml_bytes, s)
+        self_closing = (e - s >= 2 and xml_bytes[e - 2:e] == b'/>')
+        uri, local, prefix = _split_qname(name)
+        in_change = any(
+            frame['uri'] == W and frame['local'] == 'sectPrChange'
+            for frame in stack
+        )
+
+        rec = None
+        child = None
+        if (uri, local) == (W, 'sectPr') and not in_change:
+            rec = {
+                'open_start': s,
+                'open_end': e,
+                'close_start': None,
+                'self_closing': self_closing,
+                'prefix': prefix,
+                'children': [],
+            }
+        elif stack and stack[-1]['sectpr'] is not None:
+            val = None
+            for k, v in attrs.items():
+                if _split_qname(k)[:2] == (W, 'val'):
+                    val = v
+                    break
+            child = {
+                'uri': uri,
+                'local': local,
+                'start': s,
+                'end': e,
+                'val': val,
+            }
+            stack[-1]['sectpr']['children'].append(child)
+
+        stack.append({
+            'uri': uri,
+            'local': local,
+            'self_closing': self_closing,
+            'sectpr': rec,
+            'child': child,
+        })
+
+    def end_element(name):
+        frame = stack.pop()
+        if not frame['self_closing']:
+            end_s = parser.CurrentByteIndex
+            end_e = _find_tag_end(xml_bytes, end_s)
+            if frame['sectpr'] is not None:
+                frame['sectpr']['close_start'] = end_s
+            if frame['child'] is not None:
+                frame['child']['end'] = end_e
+
+        rec = frame['sectpr']
+        if rec is not None:
+            children = rec['children']
+            bidis = [
+                (i, c) for i, c in enumerate(children)
+                if (c['uri'], c['local']) == (W, 'bidi')
+            ]
+            if len(bidis) == 0:
+                status = 'missing'
+            elif len(bidis) > 1:
+                status = 'duplicate'
+            else:
+                idx, bidi = bidis[0]
+                if bidi['val'] is not None and bidi['val'].strip().lower() in _ONOFF_FALSE:
+                    status = 'disabled'
+                elif (
+                    any((c['uri'], c['local']) in _SECTPR_BEFORE_BIDI for c in children[idx + 1:])
+                    or any((c['uri'], c['local']) in _SECTPR_AFTER_BIDI for c in children[:idx])
+                ):
+                    status = 'misplaced'
+                else:
+                    status = 'ok'
+            rec['status'] = status
+            sectprs.append(rec)
+
+    parser.StartElementHandler = start_element
+    parser.EndElementHandler = end_element
+    parser.Parse(xml_bytes, True)
+    return sectprs
+
+
 def force_section_bidi(items):
-    """Insert <w:bidi/> as first child of every <w:sectPr>. Returns count fixed."""
-    xml = items['word/document.xml'].decode('utf-8')
-    patched, n = re.subn(r'(<w:sectPr[^>]*>)(?!<w:bidi/>)', r'\1<w:bidi/>', xml)
-    items['word/document.xml'] = patched.encode('utf-8')
-    return n
+    """Insert, enable, deduplicate, or relocate <w:bidi/> into the ECMA-376
+    CT_SectPr position (after w:textDirection, before w:rtlGutter / w:docGrid /
+    w:printerSettings / w15:footnoteColumns / w:sectPrChange) in every active
+    <w:sectPr>. Splices only the <w:bidi> bytes so unrelated XML stays
+    byte-for-byte intact. Returns count of sections repaired.
+    """
+    data = items['word/document.xml']
+    sects = _inspect_sectprs(data)
+    edits = []
+    fixed = 0
+
+    for sec in sects:
+        if sec['status'] == 'ok':
+            continue
+        fixed += 1
+        pfx = sec['prefix']
+        bidi_bytes = (f'<{pfx}:bidi/>' if pfx else '<bidi/>').encode('utf-8')
+        if sec['self_closing']:
+            sect_name = (f'{pfx}:sectPr' if pfx else 'sectPr').encode('utf-8')
+            edits.append((
+                sec['open_end'] - 2,
+                sec['open_end'],
+                b'>' + bidi_bytes + b'</' + sect_name + b'>',
+            ))
+        else:
+            for c in sec['children']:
+                if (c['uri'], c['local']) == (W, 'bidi'):
+                    edits.append((c['start'], c['end'], b''))
+            insert_pos = sec['close_start']
+            for c in sec['children']:
+                if (c['uri'], c['local']) in _SECTPR_AFTER_BIDI:
+                    insert_pos = c['start']
+                    break
+            edits.append((insert_pos, insert_pos, bidi_bytes))
+
+    if fixed:
+        out = bytearray(data)
+        for start, end, repl in sorted(edits, key=lambda e: (e[0], e[1]), reverse=True):
+            out[start:end] = repl
+        items['word/document.xml'] = bytes(out)
+    return fixed
 
 
 # Parts python-docx inherits from its bundled Word-for-Mac-2011 template.
@@ -197,14 +376,29 @@ def check(path, expect_fonts):
     doc = items['word/document.xml'].decode('utf-8')
     errors, warnings, notes = [], [], []
 
-    # 1. section bidi, in the schema-correct position
-    sects = re.findall(r'<w:sectPr[^>]*>(.{0,40})', doc, re.S)
-    bad = [s for s in sects if not s.lstrip().startswith('<w:bidi')]
+    # 1. section bidi, in the schema-correct ECMA-376 CT_SectPr position
+    sects = _inspect_sectprs(items['word/document.xml'])
     notes.append(f'sections: {len(sects)}')
-    if bad:
-        errors.append(f'{len(bad)}/{len(sects)} <w:sectPr> missing <w:bidi/> as first child '
-                      f'— base direction is LTR; tables without bidiVisual will reverse. '
-                      f'Re-run with --fix')
+    missing_disabled = [s for s in sects if s['status'] in ('missing', 'disabled')]
+    duplicates = [s for s in sects if s['status'] == 'duplicate']
+    misplaced = [s for s in sects if s['status'] == 'misplaced']
+    if missing_disabled:
+        errors.append(
+            f'{len(missing_disabled)}/{len(sects)} <w:sectPr> missing enabled <w:bidi/> '
+            f'— base direction is LTR; tables without bidiVisual will reverse. '
+            f'Re-run with --fix'
+        )
+    if duplicates:
+        errors.append(
+            f'{len(duplicates)}/{len(sects)} <w:sectPr> contains duplicate <w:bidi/> '
+            f'(ECMA-376 allows at most one). Re-run with --fix'
+        )
+    if misplaced:
+        errors.append(
+            f'{len(misplaced)}/{len(sects)} <w:sectPr> has <w:bidi/> out of ECMA-376 '
+            f'CT_SectPr order (must follow w:textDirection and precede w:rtlGutter / '
+            f'w:docGrid). Re-run with --fix'
+        )
 
     # 2. paragraph-level bidi coverage
     n_par = doc.count('<w:p ') + doc.count('<w:p>')
@@ -302,7 +496,7 @@ def main():
     ap.add_argument('docx')
     ap.add_argument('--expect-font', action='append', default=[])
     ap.add_argument('--fix', action='store_true',
-                    help='insert missing <w:bidi/> into every <w:sectPr>, then re-check')
+                    help='insert or relocate <w:bidi/> into the ECMA-376 position in every <w:sectPr>, then re-check')
     ap.add_argument('--sanitize', action='store_true',
                     help='also strip python-docx Mac-template artifacts '
                          '(stylesWithEffects, thumbnail, Mac namespaces)')
@@ -326,8 +520,8 @@ def main():
         actions = []
         if args.fix:
             n = force_section_bidi(items)
-            actions.append(f'inserted <w:bidi/> into {n} <w:sectPr>' if n
-                           else 'section bidi already present')
+            actions.append(f'fixed <w:bidi/> in {n} <w:sectPr>' if n
+                           else 'section bidi already valid')
         if args.sanitize:
             actions += sanitize_package(items) or ['no Mac-template artifacts found']
         if any(not a.startswith(('section bidi already', 'no Mac-template')) for a in actions):
