@@ -101,14 +101,20 @@ def sanitize_package(items):
             actions.append(f'cleaned {name}')
 
     # Normalise the python-docx single-quoted XML declaration to the Office form.
+    normalised = False
     for name in list(items):
         if name.endswith(('.xml', '.rels')):
             data = items[name]
             if data[:20].startswith(b"<?xml version='1.0'"):
-                items[name] = data.replace(b"<?xml version='1.0' encoding='UTF-8' standalone='yes'?>",
-                                           b'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>', 1)
-    if any(items[n][:20].startswith(b'<?xml version="1.0"') for n in items
-           if n.endswith('.xml')):
+                updated = data.replace(
+                    b"<?xml version='1.0' encoding='UTF-8' standalone='yes'?>",
+                    b'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',
+                    1,
+                )
+                if updated != data:
+                    items[name] = updated
+                    normalised = True
+    if normalised:
         actions.append('normalised XML declarations to double quotes')
     return actions
 
@@ -207,8 +213,21 @@ def check(path, expect_fonts):
                       f'Re-run with --fix')
 
     # 2. paragraph-level bidi coverage
-    n_par = doc.count('<w:p ') + doc.count('<w:p>')
-    n_bidi = len(re.findall(r'<w:bidi\b', doc))
+    import xml.etree.ElementTree as ET
+    root = ET.fromstring(items['word/document.xml'])
+    p_tag = f'{{{W}}}p'
+    ppr_tag = f'{{{W}}}pPr'
+    bidi_tag = f'{{{W}}}bidi'
+    val_attr = f'{{{W}}}val'
+    n_par = 0
+    n_bidi = 0
+    for p in root.iter(p_tag):
+        n_par += 1
+        ppr = p.find(ppr_tag)
+        if ppr is not None:
+            bidi = ppr.find(bidi_tag)
+            if bidi is not None and bidi.attrib.get(val_attr, '1').strip().lower() not in ('0', 'false', 'off'):
+                n_bidi += 1
     n_rtl = len(re.findall(r'<w:rtl\b', doc))
     notes.append(f'paragraphs: {n_par} | w:bidi: {n_bidi} | w:rtl runs: {n_rtl}')
     if n_par and n_bidi < n_par * 0.5:
