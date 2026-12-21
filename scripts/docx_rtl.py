@@ -18,6 +18,7 @@ helpers write it correctly; verify_docx.py checks the result.
     add_paragraph(doc, "متن فارسی با واژهٔ React و Python 3.12.")
     add_paragraph(doc, "• یک مورد فهرست")     # bullets as text: Word's list numbers are Latin digits
     add_table(doc, [["نام", "سن"], ["علی", "۳۰"]])
+    add_page_number(doc.sections[0])         # Persian page numbers (needs Vazirmatn FD installed)
     doc.save("out.docx")                      # then: python3 scripts/verify_docx.py out.docx
 
 Nothing here adds colours or branding: persianize_document removes the template's heading colour.
@@ -83,7 +84,7 @@ def insert_ordered(parent, el):
 
 
 
-__all__ = ["persianize_document", "add_paragraph", "add_table", "fill_paragraph"]
+__all__ = ["persianize_document", "add_paragraph", "add_table", "fill_paragraph", "add_page_number"]
 
 _LATIN = "A-Za-z0-9\u00c0-\u024f"
 _ARABIC = "\u0600-\u06ff\u0750-\u077f\ufb50-\ufdff\ufe70-\ufeff"
@@ -256,3 +257,48 @@ def add_table(doc, rows, style="Table Grid", rtl=None):
         for j, text in enumerate(row):
             fill_paragraph(table.cell(i, j).paragraphs[0], text, rtl=_direction(text, default=rtl))
     return table
+
+
+def add_page_number(section, font="Vazirmatn FD", size_pt=10):
+    """Put a centred PAGE field in section's footer that shows Persian digits in Word and
+    LibreOffice; return the footer paragraph.
+
+    LibreOffice prints a PAGE field in Latin digits whatever its number-format switch, so every
+    run of the field uses Vazirmatn FD, which draws ASCII digits with Persian shapes (bundled in
+    assets/fonts/). A complex field (begin / instrText / separate / result / end) is used because
+    LibreOffice drops run formatting inside <w:fldSimple>. Technique from the h3sam fork of
+    persian-writing (MIT)."""
+    footer = section.footer
+    footer.is_linked_to_previous = False
+    p = footer.paragraphs[0]
+    for r in list(p._p.findall(qn("w:r"))):
+        p._p.remove(r)
+    ppr = p._p.get_or_add_pPr()
+    _set_on(ppr, "w:bidi")
+    _child(ppr, "w:jc").set(qn("w:val"), "center")
+
+    def run(child=None, text=""):
+        r = p.add_run(text)
+        rpr = r._r.get_or_add_rPr()
+        _fonts(rpr, font)
+        _size(rpr, size_pt)
+        if child is not None:
+            for t in r._r.findall(qn("w:t")):
+                r._r.remove(t)
+            r._r.append(child)
+        return r
+
+    def fld(kind):
+        e = OxmlElement("w:fldChar")
+        e.set(qn("w:fldCharType"), kind)
+        return e
+
+    instr = OxmlElement("w:instrText")
+    instr.text = " PAGE "
+    instr.set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
+    run(fld("begin"))
+    run(instr)
+    run(fld("separate"))
+    run(text="1")
+    run(fld("end"))
+    return p

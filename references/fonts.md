@@ -18,12 +18,16 @@ the user to drop TTFs into the project folder).
 | **Parastoo** | Bookish, literary, mild serif flavor | Formal letters, literary/academic docs | Modern tech branding | 2 + FD |
 | **Tanha** | Thin, elegant, airy display | Pull quotes, elegant covers, invitations | Body text (too light) | 1 |
 | **Gandom** | Warm, rounded, approachable | Casual brochures, kids/food/lifestyle content | Corporate formal docs | 2 + FD |
+| **IBM Plex Sans Arabic** | Sober, engineered, slightly technical; pairs with a Vazirmatn body without competing | Headings, titles, cover pages of reports | Long body text in that pairing | 7 (github.com/IBM/plex, Google Fonts). In docx, SemiBold is its own family name: `IBM Plex Sans Arabic SemiBold`, set without bold |
 
 ("FD" variants ship with built-in Farsi digit glyphs mapped to ASCII digits —
-prefer real Persian digit characters instead; see orthography.md.)
+prefer real Persian digit characters instead; see orthography.md. The one
+exception is a field the software fills in itself, such as a Word page number:
+the bundled **Vazirmatn FD** exists for that — docx-pdf.md, footers.)
 
 Sources (for `download_fonts.py` or manual download):
-- Vazirmatn: github.com/rastikerdar/vazirmatn (also on Google Fonts)
+- Vazirmatn: github.com/rastikerdar/vazirmatn (also on Google Fonts). Vazirmatn FD
+  is in the release zip under `misc/Farsi-Digits/`.
 - Lalezar: fonts.google.com/specimen/Lalezar (github.com/BornaIz/Lalezar)
 - Others: github.com/rastikerdar/{shabnam,sahel,samim,parastoo,tanha,gandom}-font
 

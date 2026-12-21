@@ -96,8 +96,33 @@ compound labels.
 
 ## 4. Terminology and Latin material
 
-- First use: Persian term + Latin in parentheses or footnote —
-  «یادگیریِ انتقالی (Transfer Learning)». After that, Persian term alone.
+Write a technical term the way people in the field say it, in Persian script:
+the word a supervisor uses in the lab and a classmate uses in the group chat.
+Over-localizing is the more common error: a coinage the reader has to translate
+back to English in their head is a failed term, however correct it is in a
+dictionary. (From the h3sam fork, MIT.)
+
+<!-- fa-lint-ignore-start -->
+
+| Say | Over-localized |
+|---|---|
+| ولتاژ، جریان، مقاومت، خازن، سلف | (already Persian or long-settled loans) |
+| ترانزیستور، آپ‌امپ، دیود، اسیلوسکوپ، فانکشن ژنراتور | تقویت‌کننده‌ی عملیاتی for every op-amp mention |
+| فیدبک، گین، بایاس، نویز، فیلتر | پس‌خورد، بهره‌ی ولتاژ every time، پیش‌ولت |
+| پاسخ پله، پاسخ فرکانسی، فرکانس قطع، پهنای باند | پاسخ گام‌گونه |
+| کنترلر PID، لید، لگ، سیستم حلقه‌بسته | جبران‌ساز پیش‌فاز when the course says لید |
+
+<!-- fa-lint-ignore-end -->
+
+- **The course or field decides ties.** When the lab manual, the lecture
+  slides or the journal use a Persian term (بهره، تقویت‌کننده، جبران‌ساز), use
+  theirs: the grader or reviewer reads with it. When they use the loan, use
+  the loan.
+- **First use:** Persian term + Latin in parentheses or footnote for a term
+  the reader may not know — «یادگیریِ انتقالی (Transfer Learning)»; after
+  that, the Persian term alone. A term every reader in the field knows
+  (ولتاژ، گین) needs no parentheses.
+- **One form per concept** for the whole document: pick گین or بهره and keep it.
 - Use فرهنگستان equivalents where they're actually current (رایانه، داده،
   الگوریتم is fine as-is); don't force coinages nobody uses (تارنما) — the
   established loan is more scholarly than a strange purism.
@@ -253,6 +278,32 @@ writing; vary them because the content varies, not by a word-count formula.
 is genuinely ambiguous without it (کُرد / کَرد) or in a direct quotation that
 has one. ZWNJ is not optional: می‌شود، پژوهش‌ها.
 
+## 7.4 Coursework: تمرین، گزارش آزمایش، پیش‌گزارش، پروژه‌ی درسی
+
+University coursework is academic writing with a house style on top. (Adapted
+from the h3sam fork, MIT.)
+
+- **Voice.** A lab report says what the group did, in the past tense, with
+  «ما» or the passive: «مدار را بستیم»، «ولتاژ کلکتور ۵٫۲ ولت اندازه‌گیری شد».
+  A pre-lab (پیش‌گزارش) is calculation and prediction: present tense, results
+  stated as expected values. Homework follows the brief's numbering exactly
+  («سؤال ۲، بخش ب»): the answer first, then the working. No چکیده or
+  واژگان کلیدی unless the brief asks for them.
+- **Lab report skeleton** when the brief or manual gives none: هدف آزمایش ←
+  مبانی نظری ← شرح آزمایش (one section per step of the manual) ← نتایج و
+  تحلیل ← پاسخ پرسش‌ها ← نتیجه‌گیری. A section the manual names («مرحله‌ی
+  ۳») keeps the manual's name.
+- **Numbering per top-level section:** headings «۱-»، «۷-۱-»; the third
+  figure in section ۲ is «شکل ۲-۳» (caption below the figure), tables «جدول
+  ۳-۱» (caption above), display equations «(۲-۱)» on the left of a centred
+  equation (`latex_to_omml.py` numbered equations). Refer to them by number in
+  the text («طبق رابطه‌ی (۲-۱)») and check the references after the last edit.
+- **Cover page:** university, faculty, course, the kind of work («گزارش
+  آزمایش ۳»), title, instructor (and TA if required), each student with ID,
+  and the Shamsi month and year (`locale.md`).
+- **Deliver the PDF** when the course accepts it: a .docx names its fonts but
+  doesn't carry them. Persian page numbers: `docx_rtl.py add_page_number`.
+
 ## 7.5 House style (شیوه‌نامه) and advisor preferences
 
 Departments and advisors often add their own rules: banned word lists, no
@@ -339,7 +390,7 @@ evidence of having done the work — rather than trying to satisfy the tool.
 3b. Source-based text: nothing added, nothing dropped, every qualifier and
    number exactly as in the source; the researcher's own inferences marked
    and kept out (§5.5). No instruction residue (A7).
-4. Terminology: one Persian term per concept + Latin on first use.
+4. Terminology: the field's term, one form per concept, Latin on first use only where the reader may not know it (§4).
 5. Statistics/formulas in LTR runs; in `.docx`, LaTeX converted to native OMML (`<m:oMath>`) via `scripts/latex_to_omml.py`; Persian digits in prose and equation labels.
 6. Structure matches genre (conventional sections for papers/theses).
 7. Run `scripts/persian_cleanup.py --edit` then `scripts/fa_lint.py --check`

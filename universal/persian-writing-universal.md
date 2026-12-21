@@ -1053,6 +1053,46 @@ errors that cannot be seen. Use it for text meant to be **read**. Never use it
 for code, data, filenames or URLs. It changes how a text displays, never what
 it says, and has nothing to do with hiding authorship.
 
+### Chat and Markdown procedure
+
+(Contributed by the AlirezaHossaini79 fork, MIT.)
+
+1. Start every Persian paragraph, heading, or bullet with a Persian word.
+   Add a blank line between paragraphs. When a sentence mixes multiple paths,
+   names, and punctuation, give each operational rule its own bullet and keep
+   its Persian verb adjacent to the identifier it governs. Write nearby
+   punctuation in Persian and avoid stacking parentheses or slashes around the
+   Latin token.
+2. Keep a technical token (a path, URL, address, version, or code identifier)
+   together. Put commands, lists meant for copying, and strings that require
+   exact copying in fenced blocks or standalone lines. Keep their contents
+   free of directional formatting characters. Avoid HTML wrappers in chat
+   unless the renderer supports them.
+3. Treat leading or trailing punctuation in inline paths and endpoints as
+   part of the token. A leading or trailing slash can move even on a line
+   that starts in Persian. When keeping such a token inline, wrap the
+   **whole Markdown code span** with U+2066 (LEFT-TO-RIGHT ISOLATE)
+   and U+2069 (POP DIRECTIONAL ISOLATE). Place the pair outside the backticks so
+   the code itself stays copyable. Leave Persian commas and sentence punctuation
+   outside the pair. Do not blanket-insert marks into passages meant to be
+   copied as raw Markdown. For those passages, prefer short Persian blocks
+   and standalone code. The optional paragraph-start RLM in Rule 3 sets
+   direction on auto-direction surfaces and does not isolate inline text.
+4. Before posting, check the right-to-left reading order, whether punctuation
+   follows the intended clause, and whether identifiers read left-to-right
+   with intact slashes, dots, and colons. Preview the actual surface when
+   available. A linter checks text conventions and cannot confirm the chat
+   renderer's visual layout. If a surface still displays a mixed line poorly,
+   put the technical fragment in a fenced block and use Persian prose on
+   either side.
+
+For a runbook with a path, a container name, and a web server, use three
+short statements, for example:
+
+- کانتینر سرویس را در وضعیت فعلی نگه دار.
+- فایل‌های مسیر ⁦`/opt/app`⁩ را تغییر نده.
+- تنظیمات سرور `Nginx` را تغییر نده.
+
 **Formats that carry direction in markup do not need marks.** Set the direction
 there instead: HTML `dir="rtl"` plus `<bdi>` around Latin fragments
 (html-css.md), DOCX `<w:bidi/>` and `<w:rtl/>` (docx-pdf.md), PowerPoint
@@ -1366,6 +1406,9 @@ Short sentences, concrete words, active verbs. None of the AI shape in the «Wri
   write «کتابخانهٔ React…», not «React یک کتابخانه است».
 - Put code, commands, file paths and URLs in code spans or code blocks.
 - In Markdown lists use `-` or Latin `1.`: a Persian «۱.» is not read as a list.
+- An inline path or endpoint with a leading or trailing slash can still move: wrap the whole code
+  span in U+2066 … U+2069 (outside the backticks), or put it on its own line. Full procedure:
+  the «Orthography (نگارش و رسم‌الخط)» part §9, "Chat and Markdown procedure".
 - If a long Persian answer still displays badly, offer it as an RTL HTML page (the «Word/DOCX + PDF» part / the «HTML / CSS / email» part).
 
 ## 4. Conventions
@@ -2981,8 +3024,33 @@ compound labels.
 
 ## 4. Terminology and Latin material
 
-- First use: Persian term + Latin in parentheses or footnote —
-  «یادگیریِ انتقالی (Transfer Learning)». After that, Persian term alone.
+Write a technical term the way people in the field say it, in Persian script:
+the word a supervisor uses in the lab and a classmate uses in the group chat.
+Over-localizing is the more common error: a coinage the reader has to translate
+back to English in their head is a failed term, however correct it is in a
+dictionary. (From the h3sam fork, MIT.)
+
+<!-- fa-lint-ignore-start -->
+
+| Say | Over-localized |
+|---|---|
+| ولتاژ، جریان، مقاومت، خازن، سلف | (already Persian or long-settled loans) |
+| ترانزیستور، آپ‌امپ، دیود، اسیلوسکوپ، فانکشن ژنراتور | تقویت‌کننده‌ی عملیاتی for every op-amp mention |
+| فیدبک، گین، بایاس، نویز، فیلتر | پس‌خورد، بهره‌ی ولتاژ every time، پیش‌ولت |
+| پاسخ پله، پاسخ فرکانسی، فرکانس قطع، پهنای باند | پاسخ گام‌گونه |
+| کنترلر PID، لید، لگ، سیستم حلقه‌بسته | جبران‌ساز پیش‌فاز when the course says لید |
+
+<!-- fa-lint-ignore-end -->
+
+- **The course or field decides ties.** When the lab manual, the lecture
+  slides or the journal use a Persian term (بهره، تقویت‌کننده، جبران‌ساز), use
+  theirs: the grader or reviewer reads with it. When they use the loan, use
+  the loan.
+- **First use:** Persian term + Latin in parentheses or footnote for a term
+  the reader may not know — «یادگیریِ انتقالی (Transfer Learning)»; after
+  that, the Persian term alone. A term every reader in the field knows
+  (ولتاژ، گین) needs no parentheses.
+- **One form per concept** for the whole document: pick گین or بهره and keep it.
 - Use فرهنگستان equivalents where they're actually current (رایانه، داده،
   الگوریتم is fine as-is); don't force coinages nobody uses (تارنما) — the
   established loan is more scholarly than a strange purism.
@@ -3138,6 +3206,32 @@ writing; vary them because the content varies, not by a word-count formula.
 is genuinely ambiguous without it (کُرد / کَرد) or in a direct quotation that
 has one. ZWNJ is not optional: می‌شود، پژوهش‌ها.
 
+## 7.4 Coursework: تمرین، گزارش آزمایش، پیش‌گزارش، پروژه‌ی درسی
+
+University coursework is academic writing with a house style on top. (Adapted
+from the h3sam fork, MIT.)
+
+- **Voice.** A lab report says what the group did, in the past tense, with
+  «ما» or the passive: «مدار را بستیم»، «ولتاژ کلکتور ۵٫۲ ولت اندازه‌گیری شد».
+  A pre-lab (پیش‌گزارش) is calculation and prediction: present tense, results
+  stated as expected values. Homework follows the brief's numbering exactly
+  («سؤال ۲، بخش ب»): the answer first, then the working. No چکیده or
+  واژگان کلیدی unless the brief asks for them.
+- **Lab report skeleton** when the brief or manual gives none: هدف آزمایش ←
+  مبانی نظری ← شرح آزمایش (one section per step of the manual) ← نتایج و
+  تحلیل ← پاسخ پرسش‌ها ← نتیجه‌گیری. A section the manual names («مرحله‌ی
+  ۳») keeps the manual's name.
+- **Numbering per top-level section:** headings «۱-»، «۷-۱-»; the third
+  figure in section ۲ is «شکل ۲-۳» (caption below the figure), tables «جدول
+  ۳-۱» (caption above), display equations «(۲-۱)» on the left of a centred
+  equation (`latex_to_omml.py` numbered equations). Refer to them by number in
+  the text («طبق رابطه‌ی (۲-۱)») and check the references after the last edit.
+- **Cover page:** university, faculty, course, the kind of work («گزارش
+  آزمایش ۳»), title, instructor (and TA if required), each student with ID,
+  and the Shamsi month and year (the «Locale: dates, numbers, currency, politeness» part).
+- **Deliver the PDF** when the course accepts it: a .docx names its fonts but
+  doesn't carry them. Persian page numbers: `docx_rtl.py add_page_number`.
+
 ## 7.5 House style (شیوه‌نامه) and advisor preferences
 
 Departments and advisors often add their own rules: banned word lists, no
@@ -3224,7 +3318,7 @@ evidence of having done the work — rather than trying to satisfy the tool.
 3b. Source-based text: nothing added, nothing dropped, every qualifier and
    number exactly as in the source; the researcher's own inferences marked
    and kept out (§5.5). No instruction residue (A7).
-4. Terminology: one Persian term per concept + Latin on first use.
+4. Terminology: the field's term, one form per concept, Latin on first use only where the reader may not know it (§4).
 5. Statistics/formulas in LTR runs; in `.docx`, LaTeX converted to native OMML (`<m:oMath>`) via the latex_to_omml script (full package; chat-only AIs apply the equivalent rules manually); Persian digits in prose and equation labels.
 6. Structure matches genre (conventional sections for papers/theses).
 7. Run the persian_cleanup script (full package; chat-only AIs apply the equivalent rules manually) --edit` then the fa_lint script (full package; chat-only AIs apply the equivalent rules manually) --check`
@@ -3738,12 +3832,16 @@ the user to drop TTFs into the project folder).
 | **Parastoo** | Bookish, literary, mild serif flavor | Formal letters, literary/academic docs | Modern tech branding | 2 + FD |
 | **Tanha** | Thin, elegant, airy display | Pull quotes, elegant covers, invitations | Body text (too light) | 1 |
 | **Gandom** | Warm, rounded, approachable | Casual brochures, kids/food/lifestyle content | Corporate formal docs | 2 + FD |
+| **IBM Plex Sans Arabic** | Sober, engineered, slightly technical; pairs with a Vazirmatn body without competing | Headings, titles, cover pages of reports | Long body text in that pairing | 7 (github.com/IBM/plex, Google Fonts). In docx, SemiBold is its own family name: `IBM Plex Sans Arabic SemiBold`, set without bold |
 
 ("FD" variants ship with built-in Farsi digit glyphs mapped to ASCII digits —
-prefer real Persian digit characters instead; see orthography.md.)
+prefer real Persian digit characters instead; see orthography.md. The one
+exception is a field the software fills in itself, such as a Word page number:
+the bundled **Vazirmatn FD** exists for that — docx-pdf.md, footers.)
 
 Sources (for `download_fonts.py` or manual download):
-- Vazirmatn: github.com/rastikerdar/vazirmatn (also on Google Fonts)
+- Vazirmatn: github.com/rastikerdar/vazirmatn (also on Google Fonts). Vazirmatn FD
+  is in the release zip under `misc/Farsi-Digits/`.
 - Lalezar: fonts.google.com/specimen/Lalezar (github.com/BornaIz/Lalezar)
 - Others: github.com/rastikerdar/{shabnam,sahel,samim,parastoo,tanha,gandom}-font
 
@@ -4519,8 +4617,20 @@ for section in doc.sections:
             rtl_paragraph(p)
             # rebuild text through fa_run so the cs font/rtl flags exist
 ```
-Page numbers in footers: a Latin field digit flips the line — prefer a Persian
-literal, or accept Latin numerals in the footer only.
+Page numbers in footers: LibreOffice prints a `PAGE` field in Latin digits
+whatever its format switch (`hindiNumbers` included). Set every run of the field
+to `Vazirmatn FD` (bundled: Vazirmatn with ASCII digits drawn as Persian) and use
+a complex field (`fldChar` begin / `instrText` / separate / result / end),
+because LibreOffice drops run formatting inside `w:fldSimple`.
+the docx_rtl script (full package; chat-only AIs apply the equivalent rules manually) does this: `add_page_number(doc.sections[0])`. A reader
+without Vazirmatn FD installed sees Latin page numbers and nothing else changes,
+so send the PDF when the page numbers matter.
+
+Theme fonts: Word templates and pandoc put `w:asciiTheme`, `w:hAnsiTheme`,
+`w:cstheme` and similar attributes on `w:rFonts`. A theme attribute wins over the
+named font, so Persian text falls back to the theme's font. Delete every
+attribute ending in `theme` (any case) when you set fonts (`docx_rtl.py` does);
+`verify_docx.py` reports `w:cs` fonts that cannot draw Persian.
 
 **Confirm the fix in the output, not the code:** `pdffonts out.pdf` must list
 your Persian font and nothing else (plus `CambriaMath` when the document has

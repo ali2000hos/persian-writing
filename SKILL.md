@@ -17,7 +17,7 @@ description: >
   مقاله, پایان‌نامه, سئو, کپشن, Vazirmatn — even if the user never mentions
   this skill.
 metadata:
-  version: 1.7.0
+  version: 1.8.0
 license: MIT (bundled fonts under SIL OFL)
 compatibility: >
   Any agent that reads Markdown skills (Claude, Claude Code, Cursor, Codex,

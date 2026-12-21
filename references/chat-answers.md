@@ -25,6 +25,9 @@ Short sentences, concrete words, active verbs. None of the AI shape in `writing-
   write «کتابخانهٔ React…», not «React یک کتابخانه است».
 - Put code, commands, file paths and URLs in code spans or code blocks.
 - In Markdown lists use `-` or Latin `1.`: a Persian «۱.» is not read as a list.
+- An inline path or endpoint with a leading or trailing slash can still move: wrap the whole code
+  span in U+2066 … U+2069 (outside the backticks), or put it on its own line. Full procedure:
+  `orthography.md` §9, "Chat and Markdown procedure".
 - If a long Persian answer still displays badly, offer it as an RTL HTML page (`docx-pdf.md` / `html-css.md`).
 
 ## 4. Conventions

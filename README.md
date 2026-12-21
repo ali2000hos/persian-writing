@@ -55,6 +55,14 @@ git clone https://github.com/ali2000hos/persian-writing ~/.claude/skills/persian
 ```
 or as a plugin: `/plugin marketplace add ali2000hos/persian-writing`
 
+**Hermes Agent and other Agent Plugins v1 hosts:** the repository is a
+portable package (`plugin.json` + `skills/persian-writing/`):
+```bash
+hermes plugins install ali2000hos/persian-writing --enable
+```
+Without `--enable`, run `hermes plugins enable persian-writing` later; check with
+`hermes plugins list`. (Package layout contributed by the AlirezaM02 fork.)
+
 **Cursor / Windsurf / other agents:** clone into your repo (e.g.
 `skills/persian-writing/`) and add one rule line:
 `For any Persian/Farsi task, read skills/persian-writing/SKILL.md and follow it.`
@@ -104,6 +112,16 @@ After editing SKILL.md or references, regenerate the single-file edition:
 
 ## Version history
 
+- **1.8.0** — ideas from the community forks (all MIT). Persian chat and
+  Markdown procedure with direction isolates for inline paths
+  (orthography.md §9, from the AlirezaHossaini79 fork). Field terminology over
+  coinages and a coursework section for lab reports, pre-labs and homework
+  (academic.md §4 and §7.4), Persian page numbers in Word/LibreOffice with the
+  newly bundled Vazirmatn FD (`docx_rtl.py add_page_number`, tested through
+  LibreOffice), theme-font removal, IBM Plex Sans Arabic in the font catalog
+  (from the h3sam fork). Agent Plugins v1 package for Hermes Agent: root
+  `plugin.json` and `skills/persian-writing/` as symlinks, which also gives the
+  Claude Code plugin its `skills/` folder (from the AlirezaM02 fork).
 - **1.7.0** — spelling, documentation, locale and market copy. New
   references: `imla-academy.md` (Academy دستور خط, hamza, tanvin, homophone
   traps), `neutral-documentation.md` (plain docs, UI strings, error
@@ -263,6 +281,11 @@ quality-gate principles adapted from [claude-seo](https://github.com/AgriciDanie
 Translation, lexicon, localization and parts of the Word/PDF checks adapted from
 [persian-skill](https://github.com/Mojtaba-Alehosseini/persian-skill) by Mojtaba
 Alehosseini (MIT) — see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+Fork contributions: [@AlirezaHossaini79](https://github.com/AlirezaHossaini79)
+(chat and Markdown bidi procedure), [@h3sam](https://github.com/h3sam)
+(coursework, field terminology, Persian page numbers),
+[@AlirezaM02](https://github.com/AlirezaM02) (Agent Plugins / Hermes package).
 
 Code contributors: [@yousefi-abolfazl](https://github.com/yousefi-abolfazl)
 (LaTeX → Word OMML equations), [@smrh1379](https://github.com/smrh1379)

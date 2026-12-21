@@ -692,8 +692,20 @@ for section in doc.sections:
             rtl_paragraph(p)
             # rebuild text through fa_run so the cs font/rtl flags exist
 ```
-Page numbers in footers: a Latin field digit flips the line — prefer a Persian
-literal, or accept Latin numerals in the footer only.
+Page numbers in footers: LibreOffice prints a `PAGE` field in Latin digits
+whatever its format switch (`hindiNumbers` included). Set every run of the field
+to `Vazirmatn FD` (bundled: Vazirmatn with ASCII digits drawn as Persian) and use
+a complex field (`fldChar` begin / `instrText` / separate / result / end),
+because LibreOffice drops run formatting inside `w:fldSimple`.
+`scripts/docx_rtl.py` does this: `add_page_number(doc.sections[0])`. A reader
+without Vazirmatn FD installed sees Latin page numbers and nothing else changes,
+so send the PDF when the page numbers matter.
+
+Theme fonts: Word templates and pandoc put `w:asciiTheme`, `w:hAnsiTheme`,
+`w:cstheme` and similar attributes on `w:rFonts`. A theme attribute wins over the
+named font, so Persian text falls back to the theme's font. Delete every
+attribute ending in `theme` (any case) when you set fonts (`docx_rtl.py` does);
+`verify_docx.py` reports `w:cs` fonts that cannot draw Persian.
 
 **Confirm the fix in the output, not the code:** `pdffonts out.pdf` must list
 your Persian font and nothing else (plus `CambriaMath` when the document has

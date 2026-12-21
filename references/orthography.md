@@ -298,6 +298,46 @@ errors that cannot be seen. Use it for text meant to be **read**. Never use it
 for code, data, filenames or URLs. It changes how a text displays, never what
 it says, and has nothing to do with hiding authorship.
 
+### Chat and Markdown procedure
+
+(Contributed by the AlirezaHossaini79 fork, MIT.)
+
+1. Start every Persian paragraph, heading, or bullet with a Persian word.
+   Add a blank line between paragraphs. When a sentence mixes multiple paths,
+   names, and punctuation, give each operational rule its own bullet and keep
+   its Persian verb adjacent to the identifier it governs. Write nearby
+   punctuation in Persian and avoid stacking parentheses or slashes around the
+   Latin token.
+2. Keep a technical token (a path, URL, address, version, or code identifier)
+   together. Put commands, lists meant for copying, and strings that require
+   exact copying in fenced blocks or standalone lines. Keep their contents
+   free of directional formatting characters. Avoid HTML wrappers in chat
+   unless the renderer supports them.
+3. Treat leading or trailing punctuation in inline paths and endpoints as
+   part of the token. A leading or trailing slash can move even on a line
+   that starts in Persian. When keeping such a token inline, wrap the
+   **whole Markdown code span** with U+2066 (LEFT-TO-RIGHT ISOLATE)
+   and U+2069 (POP DIRECTIONAL ISOLATE). Place the pair outside the backticks so
+   the code itself stays copyable. Leave Persian commas and sentence punctuation
+   outside the pair. Do not blanket-insert marks into passages meant to be
+   copied as raw Markdown. For those passages, prefer short Persian blocks
+   and standalone code. The optional paragraph-start RLM in Rule 3 sets
+   direction on auto-direction surfaces and does not isolate inline text.
+4. Before posting, check the right-to-left reading order, whether punctuation
+   follows the intended clause, and whether identifiers read left-to-right
+   with intact slashes, dots, and colons. Preview the actual surface when
+   available. A linter checks text conventions and cannot confirm the chat
+   renderer's visual layout. If a surface still displays a mixed line poorly,
+   put the technical fragment in a fenced block and use Persian prose on
+   either side.
+
+For a runbook with a path, a container name, and a web server, use three
+short statements, for example:
+
+- کانتینر سرویس را در وضعیت فعلی نگه دار.
+- فایل‌های مسیر ⁦`/opt/app`⁩ را تغییر نده.
+- تنظیمات سرور `Nginx` را تغییر نده.
+
 **Formats that carry direction in markup do not need marks.** Set the direction
 there instead: HTML `dir="rtl"` plus `<bdi>` around Latin fragments
 (html-css.md), DOCX `<w:bidi/>` and `<w:rtl/>` (docx-pdf.md), PowerPoint
