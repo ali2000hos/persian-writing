@@ -9,12 +9,12 @@ description: >
   Arabic script alone does not establish the language.
 metadata:
   version: 1.9.1
+  compatibility: >
+    Any agent that reads Markdown skills (Claude, Claude Code, Cursor, Codex,
+    custom harnesses; chat-only AIs via universal/persian-writing-universal.md).
+    Scripts: Python 3.8+ stdlib only. docx/pptx→PDF conversion: LibreOffice +
+    installed fonts. PDF checks: poppler-utils, pypdf, or PyMuPDF (any one).
 license: MIT (bundled fonts under SIL OFL)
-compatibility: >
-  Any agent that reads Markdown skills (Claude, Claude Code, Cursor, Codex,
-  custom harnesses; chat-only AIs via universal/persian-writing-universal.md).
-  Scripts: Python 3.8+ stdlib only. docx/pptx→PDF conversion: LibreOffice +
-  installed fonts. PDF checks: poppler-utils, pypdf, or PyMuPDF (any one).
 ---
 
 # Persian Writing & RTL Documents
