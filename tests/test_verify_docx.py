@@ -474,5 +474,38 @@ class TestVerifyDocx(unittest.TestCase):
             self.assertEqual(errors, [], f"Expected 0 errors, got: {errors}")
 
 
+    def test_raw_latex_warning_in_docx(self):
+        """Raw unrendered $...$ LaTeX in text runs must trigger a warning in verify_docx."""
+        doc = docx.Document()
+        st = doc.styles["Normal"]
+        rPr = st.element.get_or_add_rPr()
+        rF = OxmlElement("w:rFonts")
+        rF.set(qn("w:cs"), "Vazirmatn")
+        rPr.append(rF)
+        rPr.append(OxmlElement("w:rtl"))
+        rPr.append(OxmlElement("w:szCs"))
+        st.element.get_or_add_pPr().append(OxmlElement("w:bidi"))
+        doc.sections[0]._sectPr.insert_element_before(
+            OxmlElement("w:bidi"),
+            "w:rtlGutter",
+            "w:docGrid",
+            "w:printerSettings",
+            "w:sectPrChange",
+        )
+
+        p = doc.add_paragraph()
+        p._p.get_or_add_pPr().append(OxmlElement("w:bidi"))
+        p.add_run("طبق رابطه‌ی $E = mc^2$ انرژی محاسبه می‌شود.")
+        with tempfile.TemporaryDirectory() as td:
+            path = os.path.join(td, "test_raw_latex.docx")
+            doc.save(path)
+            errors, warnings, notes = check(path, expect_fonts=["Vazirmatn"])
+            self.assertEqual(errors, [])
+            self.assertTrue(
+                any("raw LaTeX math" in w for w in warnings),
+                f"Expected raw LaTeX warning, got: {warnings}",
+            )
+
+
 if __name__ == "__main__":
     unittest.main()
