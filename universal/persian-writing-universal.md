@@ -58,6 +58,8 @@ read the reference file for your output format before generating anything.
 | Docs, user guides, README, help center, UI strings, error messages | the «Plain documentation, UI strings, errors» part below |
 | Dates (شمسی), prices (تومان/ریال), numbers, separators, weekend, address form | the «Locale: dates, numbers, currency, politeness» part below |
 | Product pages, ads, offers, app UI, payment/OTP/delivery microcopy | the «Iranian market copy: claims & microcopy» part below + the «SEO writing & copywriting» part |
+| Forms with کد ملی، موبایل، شبا، شماره کارت، کد پستی، پلاک (validation + field copy) | the «Iranian forms: identifiers & validation» part below + the iran_ids script (full package; chat-only AIs apply the equivalent rules manually) |
+| React/Tailwind RTL app UI, buttons, dialogs, empty states | the «HTML / CSS / email» part below (App UI) + the «Localization: app strings & subtitles» part §8 |
 | Academic: paper, thesis, report, مقاله/پایان‌نامه | the «Academic writing (نگارش علمی)» part below |
 | Educational/technical content, docs, product pages, how-to | the «Content craft: POV, structure, honesty» part below |
 | Telegram, Instagram, captions, carousels, reels, stories | the «Social channels: Telegram & Instagram» part below |
@@ -400,6 +402,21 @@ the register:
 - Requests: «خواهشمند است دستور فرمایید...» is the standard polite-request
   formula and is correct here, though it would be fossil anywhere else.
 
+### Invoices, contracts, terms
+
+- Invoice columns: «شرح»، «تعداد»، «مبلغ واحد»، «جمع»، «تخفیف»، «مالیات بر
+  ارزش افزوده»، «مبلغ قابل پرداخت». State the currency once for the whole
+  document («همه‌ی مبالغ به تومان است») and never mix تومان and ریال.
+- Amounts that bind (contracts, cheques, invoices) also appear in words:
+  «۱۲٬۵۰۰٬۰۰۰ تومان (دوازده میلیون و پانصد هزار تومان)».
+- Contracts: «ماده‌ی ۱»، «تبصره»، «طرف اول / طرف دوم». Every obligation is a
+  sentence with a subject; a passive that hides who must act («تصمیم گرفته
+  شد») is a defect in a contract, not a style choice.
+- Terms and privacy pages: «شما» for the user and «ما» for the company,
+  consistently; don't slide between «کاربر» and «شما» inside one section.
+- Dates in the official Jalali form (the «Locale: dates, numbers, currency, politeness» part); add the Gregorian date only
+  for a counterparty outside Iran.
+
 ### Formal-but-human (the register AI gets most wrong)
 
 Formal Persian does NOT mean bureaucratic Persian. The models default to اداری
@@ -436,7 +453,14 @@ first and only relax it if the document type allows.
 
 ### Colloquial written Persian (محاوره‌نویسی)
 
-For social/chat contexts, written Persian mirrors speech:
+For social/chat contexts, written Persian mirrors speech. Set the dial first
+and hold it: **light** colloquial for text that lives inside a product
+(onboarding, UI, newsletters: spoken verbs like میشه، می‌تونید، but «را» and
+«آن» kept) and **full** colloquial for chat, Instagram, Telegram and stories
+(spoken verbs plus «رو»، «اون / اونا»). A user who only says «خودمونی باشه»
+usually means light inside a product, full in a feed. Sound shifts like ان →
+ون (خونه، نون) belong to full colloquial only, and never touch proper nouns or
+abstract words (ایران، زبان، سازمان stay as they are).
 
 - **Verb forms:** است → ـه (خوبه)، می‌خواهم → می‌خوام، می‌روم → میرم،
   می‌شود → میشه، بگذار → بذار
@@ -2302,6 +2326,55 @@ in spoken register. Each line starts with a Persian word, and Persian punctuatio
 - Never run the cleanup scripts on a whole `.json`, `.po`, `.srt` or `.xliff` file: they would
   touch keys and placeholders. Extract the text values, clean them, then put them back.
 
+## 8. Interface microcopy: buttons, dialogs, states
+
+Short strings make every wrong word loud. The two usual faults are a literal
+translation («ارسال نمایید» for *Submit*) and a register clash inside one screen
+(«ذخیره شد» next to «پروفایلت آماده‌ست»). Pick one register for the product
+(formal-but-human for banking, B2B, government and health; light colloquial for
+consumer apps) and hold it everywhere.
+
+<!-- fa-lint-ignore-start -->
+
+| English | Persian | When |
+|---|---|---|
+| Sign in / Log in | ورود | not «لاگین» |
+| Sign up | ثبت‌نام | |
+| Log out | خروج | |
+| Submit | ثبت (a form that saves) / ارسال (a message) | never «ارسال نمایید» |
+| Cancel | انصراف (leave a dialog) / لغو (cancel an order or booking) | |
+| Retry | تلاش دوباره | |
+| Search | جست‌وجو | |
+| Account | حساب کاربری | |
+| Notifications | اعلان‌ها | |
+| Cart / Checkout | سبد خرید / تکمیل خرید | |
+| Verification code / Resend | کد تأیید / ارسال دوباره‌ی کد | |
+| Loading… | در حال بارگذاری… | |
+| OK | تأیید (formal) / باشه (light) | |
+| Yes / No on buttons | avoid: name the action | |
+
+<!-- fa-lint-ignore-end -->
+
+- **Buttons** name the result, not the gesture: «ذخیره»، «پرداخت»، not «کلیک
+  کنید». A destructive button names its object: «حذف سفارش».
+- **Confirm dialogs** ask the real question and answer it with actions: title
+  «سفارش حذف شود؟», buttons «حذف» / «انصراف», plus one line of consequence
+  if it matters: «این کار برگشت‌پذیر نیست.»
+- **States:**
+
+| State | Pattern | Example |
+|---|---|---|
+| Empty | what belongs here + the next step | «هنوز سفارشی ثبت نکرده‌اید. از فروشگاه شروع کنید.» |
+| Loading | «در حال …» | «در حال ارسال…» |
+| Success | short past tense | «ذخیره شد» |
+| Failure | what failed + what to do | «اتصال برقرار نشد. دوباره تلاش کنید.» |
+| Not found | plain + a way out | «این صفحه پیدا نشد. به صفحه‌ی اصلی برگردید.» |
+
+- Never «مشکلی پیش آمد» alone, never «Oops», no «کاربر گرامی», «لطفاً» at
+  most once per screen, no exclamation mark on an error.
+- Numbers, money and dates inside strings follow the «Locale: dates, numbers, currency, politeness» part; identifier
+  fields and their error messages follow the «Iranian forms: identifiers & validation» part.
+
 
 
 ---
@@ -2533,6 +2606,38 @@ number, or any signal about which Persian-speaking audience it serves.
 - Time: 24-hour «۱۴:۳۰» in documents; spoken «دو و نیم بعدازظهر» in
   colloquial text.
 
+## 4.5 Dates in software: storage, time zone, pickers
+
+- **Time zone:** Iran is UTC+03:30 all year; daylight saving time was
+  abolished, so never apply a summer offset. IANA zone `Asia/Tehran`. The
+  half-hour offset breaks "add 3 hours" shortcuts: always convert through the
+  zone.
+- **Storage:** keep instants as Gregorian ISO 8601 / Unix time in UTC in the
+  database and API, and convert to Jalali only where a person reads it. A
+  Jalali date that must travel (a filter, a form value) goes as `1405-09-29`
+  with Latin digits and is validated by converting it back.
+- **Conversion:** Jalali leap years do not follow `year % 4`; use a tested
+  converter, never leap logic from memory. In JavaScript,
+  `new Intl.DateTimeFormat("fa-IR-u-ca-persian", {dateStyle: "long", timeZone: "Asia/Tehran"})`
+  formats «۲۹ آذر ۱۴۰۵» for display (add `-nu-latn` for Latin digits), but
+  gives no year/month/day numbers for arithmetic, grids or validation; use a
+  converter library for those. In Python, a library such as `jdatetime`.
+- **Month lengths:** months 1–6 have 31 days, 7–11 have 30, اسفند has 29
+  (30 in a leap year). The year starts at Nowruz, 20 or 21 March.
+- **Date pickers and weekly views** start on شنبه; the previous-month arrow
+  points right and the next-month arrow points left. Accept typed dates in
+  Persian or Latin digits with `/` or `-`.
+- **Reports:** group by Jalali month; quarters are بهار، تابستان، پاییز،
+  زمستان; most companies' fiscal year is the Jalali year (ask before assuming
+  otherwise).
+- **Holidays:** a few are fixed in the Jalali calendar (1–4 and 12–13
+  فروردین, 14–15 خرداد, 22 بهمن, 29 اسفند), but most are religious and follow
+  the lunar calendar, moving about 11 days earlier each year, and depend on
+  moon sighting. Never hard-code a holiday list from memory: load it from an
+  official calendar the user provides, and mark computed lunar dates as
+  approximate («تقریبی»).
+- **Relative time:** «۲ ساعت پیش»، «دیروز»، «۳ روز دیگر».
+
 ## 5. Units
 
 Metric. In a translation keep the source unit and add the metric value in parentheses at first mention (the «Translation: English → Persian» part, workflow); elsewhere convert only on request and show both.
@@ -2666,7 +2771,77 @@ something.
 
 ---
 
-# PART 13 — Content craft: POV, structure, honesty
+# PART 13 — Iranian forms: identifiers & validation
+
+# Iranian forms: identifiers, validation and field copy
+
+Read this when a form, signup, checkout, KYC flow, spreadsheet or document asks
+for an Iranian identifier. Models default to American shapes (9-digit SSN,
+5-digit ZIP, `(555) 123-4567`); none of them exist here. The checks below are
+implemented in the iran_ids script (full package; chat-only AIs apply the equivalent rules manually) (stdlib only):
+
+```bash
+python3 the iran_ids script (full package; chat-only AIs apply the equivalent rules manually) national-id ۰۰۸۴۵۷۵۹۴۸
+python3 the iran_ids script (full package; chat-only AIs apply the equivalent rules manually) sheba IR062960000000100324200001 --format
+python3 the iran_ids script (full package; chat-only AIs apply the equivalent rules manually) card "6037 9912 3456 7893"
+```
+
+## 1. Normalize before every check
+
+People type on Persian and Arabic keyboards and paste with spaces. Convert ۰-۹
+<!-- fa-lint-ignore-next-line -->
+and ٠-٩ to ASCII, drop spaces, dashes, underscores and ZWNJ, then validate.
+Show the value back with Persian digits; store and submit the ASCII string.
+Never reject «۰۹۱۲…» because it isn't ASCII. Keep identifiers as strings:
+leading zeros matter.
+
+## 2. The identifiers
+
+| Field | Shape | Check | Notes |
+|---|---|---|---|
+| کد ملی (national ID) | 10 digits | weights 10…2 on the first nine digits, `r = sum % 11`; the 10th digit is `r` if `r < 2`, else `11 - r`. Reject ten identical digits | Companies have an 11-digit «شناسه ملی» with a different rule: don't validate it as a personal ID |
+| شماره موبایل | `09` + 9 digits; `+98…` and `0098…` accepted | shape only | Store one form consistently (local or E.164). The operator from the prefix is a label hint, never a reason to reject: new ranges appear |
+| تلفن ثابت | `0` + 2-digit area code + 8 digits (Tehran `021`) | shape only | Don't apply the mobile rule |
+| شماره شبا (IBAN) | `IR` + 24 digits (26 characters); accept it without `IR` | ISO 13616 mod-97: move the first four characters to the end, `I`→18, `R`→27, the number mod 97 must be 1 | The 3 digits after the check digits identify the bank: map them from a table for a label, show nothing when unknown |
+| شماره کارت | 16 digits | Luhn | The first 6 digits (BIN) identify the issuing bank, for a label or logo only. Never store full card numbers; show the last four |
+| کد پستی | 10 digits, often «۱۲۳۴۵-۶۷۸۹۰» | length and digits only | Don't invent structural rules |
+| پلاک خودرو | «۱۲ ب ۳۴۵ ایران ۱۱»: 2 digits, a Persian letter, 3 digits, 2-digit region code | letter from a fixed list (a select, not free text) | Motorcycle and special plates differ: ask |
+
+## 3. Field layout and direction
+
+- Label above the field in Persian; the placeholder is an example, not the
+  label: label «شماره موبایل», placeholder «مثلاً ۰۹۱۲۳۴۵۶۷۸۹».
+- Phone, OTP, Sheba, card, email, URL and code fields are left-to-right inside
+  the right-to-left page: set `dir="ltr"` on the input, not on the form.
+  Numeric fields get `inputMode="numeric"` (`tel` for phones) and the right
+  `autoComplete` (`tel`, `one-time-code`, `cc-number`).
+- Display groups: mobile «۰۹۱۲ ۳۴۵ ۶۷۸۹», card in fours, Sheba «IR۰۶ ۲۹۶۰ …»,
+  landline «۰۲۱-۱۲۳۴۵۶۷۸» (`iran_ids.py --format`).
+- Address order: استان ← شهر ← خیابان / محله ← پلاک (building number) ← واحد
+  ← کد پستی. Province and city from a list, not free text.
+- Mark optional fields «(اختیاری)» instead of starring every required one.
+
+## 4. Error messages
+
+Say what to change, under the field, after blur or submit (not on the first
+keystroke). No «خطا!», no «مقدار نامعتبر است», no exclamation marks.
+
+| Field | Message |
+|---|---|
+| کد ملی | «کد ملی باید ۱۰ رقم باشد.» / «این کد ملی معتبر نیست.» |
+| موبایل | «شماره موبایل باید ۱۱ رقم باشد و با ۰۹ شروع شود.» |
+| شبا | «شماره شبا بعد از IR، ۲۴ رقم دارد.» / «این شماره شبا معتبر نیست.» |
+| کارت | «شماره کارت باید ۱۶ رقم باشد.» / «این شماره کارت معتبر نیست.» |
+| کد پستی | «کد پستی باید ۱۰ رقم باشد.» |
+
+UI wording in general: the «Localization: app strings & subtitles» part §8. Payment and OTP texts:
+the «Iranian market copy: claims & microcopy» part §3.
+
+
+
+---
+
+# PART 14 — Content craft: POV, structure, honesty
 
 # Persian content craft: point of view, structure, and honesty
 
@@ -2924,7 +3099,7 @@ engineering, design, cooking — not just technology.
 
 ---
 
-# PART 14 — Academic writing (نگارش علمی)
+# PART 15 — Academic writing (نگارش علمی)
 
 # Persian academic writing (نگارش علمی فارسی)
 
@@ -3330,7 +3505,7 @@ evidence of having done the work — rather than trying to satisfy the tool.
 
 ---
 
-# PART 15 — Social channels: Telegram & Instagram
+# PART 16 — Social channels: Telegram & Instagram
 
 # Persian social channels: Telegram, Instagram, and repurposing
 
@@ -3596,7 +3771,7 @@ the fa_lint script (full package; chat-only AIs apply the equivalent rules manua
 
 ---
 
-# PART 16 — SEO writing & copywriting
+# PART 17 — SEO writing & copywriting
 
 # Persian SEO writing & copywriting
 
@@ -3659,6 +3834,32 @@ FAQ — never as a stuffed list):
    existing convention.
 9. **Length:** as long as the intent needs, not a word more. 300 thin words
    lose; 3000 padded words also lose.
+
+### A3.5 Technical checklist (developer's portion)
+
+The writing can be perfect and the page still read as English to a crawler.
+Check these when you build or audit the page:
+
+1. `<html lang="fa" dir="rtl">` (or `fa-IR`); an embedded English block gets
+   its own `lang="en"`. `hreflang="fa"` / `fa-IR` only when a real
+   alternate-language page exists, plus `x-default`.
+2. Open Graph: `og:locale` = `fa_IR`, Persian `og:title` / `og:description`,
+   and a share image whose Persian text is rendered in a Persian font.
+3. Slugs: pick one strategy per site (Persian or transliterated) and keep it.
+   <!-- fa-lint-ignore-next-line -->
+   Never put ZWNJ in a URL (replace it with a hyphen), convert ي/ك to ی/ک
+   before slugifying so two spellings don't make two URLs, Latin digits only,
+   encode once, and keep the slug when the title changes (301 if it must move).
+4. Canonical and sitemap URLs match the served URL byte for byte, including
+   how Persian characters are percent-encoded.
+5. JSON-LD: `"inLanguage": "fa-IR"` on every object; dates in ISO 8601
+   Gregorian even when the page shows «۲۹ آذر ۱۴۰۵»; prices as numbers with
+   `priceCurrency: "IRR"` (rial) — never «تومان» inside a numeric field;
+   breadcrumb names in Persian matching the visible breadcrumb.
+6. Don't block font files or CSS in `robots.txt`; the crawler renders the page.
+7. Fonts are the largest cost of a Persian page: subset to Arabic script +
+   Latin, preload the regular weight only, `font-display: swap`, and
+   self-host when the audience may not reach external CDNs reliably.
 
 ### A4. What kills Persian SEO content
 
@@ -3810,7 +4011,7 @@ carry genuinely unique content (no doorway clones)?
 
 ---
 
-# PART 17 — Fonts
+# PART 18 — Fonts
 
 # Persian fonts: catalog, pairing, embedding
 
@@ -3844,6 +4045,18 @@ Sources (for `download_fonts.py` or manual download):
   is in the release zip under `misc/Farsi-Digits/`.
 - Lalezar: fonts.google.com/specimen/Lalezar (github.com/BornaIz/Lalezar)
 - Others: github.com/rastikerdar/{shabnam,sahel,samim,parastoo,tanha,gandom}-font
+
+### Commercial fonts clients ask for
+
+IRANSans / IRANSansX, Yekan Bakh and Dana are common in Iranian corporate and
+product UI, but they are **commercial**: each needs a license for the site or
+app. Ask whether the client holds one before using them; never bundle or embed
+them from an unlicensed source. The free OFL families above are the default.
+
+On the web, load one text family and at most one display family, in `woff2`,
+subset to Arabic script + Latin, and give the stack a Latin-capable fallback
+(Vazirmatn covers both scripts). Never let Persian fall back to Inter, Roboto
+or `system-ui` alone: the browser mixes fonts mid-word.
 
 ## Pairings that work
 
@@ -3921,7 +4134,7 @@ after the fact, but checking first is cheaper.
 
 ---
 
-# PART 18 — Word/DOCX + PDF
+# PART 19 — Word/DOCX + PDF
 
 # Persian DOCX + PDF: RTL and pagination recipes
 
@@ -4709,7 +4922,7 @@ python3 the verify_docx script (full package; chat-only AIs apply the equivalent
 
 ---
 
-# PART 19 — PowerPoint
+# PART 20 — PowerPoint
 
 # Persian PowerPoint: RTL slides with python-pptx
 
@@ -4821,7 +5034,7 @@ bidi bugs in HTML pipelines show up as scrambled punctuation at line edges.
 
 ---
 
-# PART 20 — HTML / CSS / email
+# PART 21 — HTML / CSS / email
 
 # Persian HTML/CSS: RTL web pages, emails, and HTML→PDF
 
@@ -4907,6 +5120,36 @@ generate markers manually with Persian digits.
 
 Tables under `dir=rtl` mirror automatically: first `<th>` renders rightmost. ✓
 
+## App UI: React / Tailwind
+
+Wrapping an English UI in `dir="rtl"` doesn't make it Persian. Set `lang="fa"
+dir="rtl"` once on `<html>`, then:
+
+| Breaks in RTL | Use |
+|---|---|
+| `ml-*` / `mr-*`, `pl-*` / `pr-*` | `ms-*` / `me-*`, `ps-*` / `pe-*` |
+| `left-*` / `right-*` | `start-*` / `end-*` |
+| `text-left` / `text-right` | `text-start` / `text-end` |
+| `border-l` / `rounded-l-*` | `border-s` / `rounded-s-*` |
+| `space-x-*` | `gap-*` |
+| `flex-row-reverse` to "fix" order | remove it: flex and grid already follow the document direction |
+
+- Directional icons flip: a "next" or "continue" chevron points left; search,
+  trash and other non-directional icons don't.
+- Inputs for phone, OTP, Sheba, card, email, URL and code are `dir="ltr"` on
+  the control inside the RTL form (the «Iranian forms: identifiers & validation» part).
+- `letter-spacing: 0` on Persian: no `tracking-*` classes, no `uppercase`
+  (it only touches the Latin words next to it). Truncate with `line-clamp`,
+  never by slicing the string (it cuts letters mid-join).
+- Numeric table columns: `tabular-nums`, aligned to the start like the rest of
+  the table; convert digits at the display layer, keep Latin digits in values,
+  JSON and URLs.
+- Drawers and sheets open from the start (right) edge; enter animations move
+  from the start edge.
+- iOS zooms on focus below 16px: Persian inputs need at least 16px anyway.
+- Visible strings, `aria-label`s and error messages in Persian
+  (the «Localization: app strings & subtitles» part §8); props, identifiers and file names stay English.
+
 ## Persian web fonts
 
 See fonts.md for the catalog. Online: Google Fonts serves Vazirmatn and Lalezar:
@@ -4963,7 +5206,7 @@ p { orphans: 2; widows: 2; }                   /* no lonely lines */
 
 ---
 
-# PART 21 — Images, reportlab PDFs, Excel
+# PART 22 — Images, reportlab PDFs, Excel
 
 # Persian patches for format-skill toolchains
 

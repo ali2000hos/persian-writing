@@ -62,6 +62,21 @@ the register:
 - Requests: «خواهشمند است دستور فرمایید...» is the standard polite-request
   formula and is correct here, though it would be fossil anywhere else.
 
+### Invoices, contracts, terms
+
+- Invoice columns: «شرح»، «تعداد»، «مبلغ واحد»، «جمع»، «تخفیف»، «مالیات بر
+  ارزش افزوده»، «مبلغ قابل پرداخت». State the currency once for the whole
+  document («همه‌ی مبالغ به تومان است») and never mix تومان and ریال.
+- Amounts that bind (contracts, cheques, invoices) also appear in words:
+  «۱۲٬۵۰۰٬۰۰۰ تومان (دوازده میلیون و پانصد هزار تومان)».
+- Contracts: «ماده‌ی ۱»، «تبصره»، «طرف اول / طرف دوم». Every obligation is a
+  sentence with a subject; a passive that hides who must act («تصمیم گرفته
+  شد») is a defect in a contract, not a style choice.
+- Terms and privacy pages: «شما» for the user and «ما» for the company,
+  consistently; don't slide between «کاربر» and «شما» inside one section.
+- Dates in the official Jalali form (`locale.md`); add the Gregorian date only
+  for a counterparty outside Iran.
+
 ### Formal-but-human (the register AI gets most wrong)
 
 Formal Persian does NOT mean bureaucratic Persian. The models default to اداری
@@ -98,7 +113,14 @@ first and only relax it if the document type allows.
 
 ### Colloquial written Persian (محاوره‌نویسی)
 
-For social/chat contexts, written Persian mirrors speech:
+For social/chat contexts, written Persian mirrors speech. Set the dial first
+and hold it: **light** colloquial for text that lives inside a product
+(onboarding, UI, newsletters: spoken verbs like میشه، می‌تونید، but «را» and
+«آن» kept) and **full** colloquial for chat, Instagram, Telegram and stories
+(spoken verbs plus «رو»، «اون / اونا»). A user who only says «خودمونی باشه»
+usually means light inside a product, full in a feed. Sound shifts like ان →
+ون (خونه، نون) belong to full colloquial only, and never touch proper nouns or
+abstract words (ایران، زبان، سازمان stay as they are).
 
 - **Verb forms:** است → ـه (خوبه)، می‌خواهم → می‌خوام، می‌روم → میرم،
   می‌شود → میشه، بگذار → بذار

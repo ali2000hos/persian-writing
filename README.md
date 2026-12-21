@@ -33,6 +33,8 @@ package, for any AI that can read Markdown.
 | **Spelling (املا)** | Persian Academy دستور خط: joined/separate, hamza, tanvin, homophone traps (گذاشتن/گزاردن), Academy vs loanwords |
 | **Plain documentation** | Docs, help center, UI strings and error messages in plain formal Persian; number+noun singular |
 | **Locale** | Solar Hijri dates, تومان/ریال, «٬» and «٫» separators, Thursday–Friday weekend, address form |
+| **Iranian forms** | کد ملی، شبا، کارت، موبایل، کد پستی، پلاک: rules, `iran_ids.py` validators, field copy and error messages |
+| **App UI** | React/Tailwind logical classes, LTR inputs in RTL forms, UI glossary, dialogs and empty/error states |
 | **Market copy** | Claims check (no invented price, stock, urgency or reviews), payment/OTP/delivery microcopy |
 | **De-AI-ing (humanizer-fa)** | 20 Persian AI-tell patterns with before/after fixes، مکانیزم زیربنایی، و گزارش ریتم جمله |
 | **Orthography** | نیم‌فاصله (ZWNJ)، ی/ک فارسی، اعداد فارسی، «گیومه»، کسره‌ی اضافه، **هکسره** |
@@ -112,6 +114,16 @@ After editing SKILL.md or references, regenerate the single-file edition:
 
 ## Version history
 
+- **1.9.0** — product and developer side. New `references/iran-forms.md` and
+  `scripts/iran_ids.py` (stdlib validators and display formats for national ID,
+  mobile, landline, Sheba mod-97, card Luhn and postal code, with tests). UI
+  microcopy glossary, dialogs and states (localization.md §8); software dates:
+  `Asia/Tehran` +03:30 without DST, Gregorian/UTC storage, `Intl` persian
+  calendar, pickers, fiscal quarters, holidays as data (locale.md §4.5);
+  technical SEO checklist: lang/hreflang, `og:locale`, slugs without ZWNJ,
+  JSON-LD `inLanguage` (seo-copywriting.md A3.5); React/Tailwind RTL rules
+  (html-css.md); commercial-font licensing note; invoice/contract rules and a
+  light/full colloquial dial (writing-style.md). Two evals.
 - **1.8.0** — ideas from the community forks (all MIT). Persian chat and
   Markdown procedure with direction isolates for inline paths
   (orthography.md §9, from the AlirezaHossaini79 fork). Field terminology over

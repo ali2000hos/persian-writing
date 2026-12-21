@@ -82,6 +82,36 @@ generate markers manually with Persian digits.
 
 Tables under `dir=rtl` mirror automatically: first `<th>` renders rightmost. ✓
 
+## App UI: React / Tailwind
+
+Wrapping an English UI in `dir="rtl"` doesn't make it Persian. Set `lang="fa"
+dir="rtl"` once on `<html>`, then:
+
+| Breaks in RTL | Use |
+|---|---|
+| `ml-*` / `mr-*`, `pl-*` / `pr-*` | `ms-*` / `me-*`, `ps-*` / `pe-*` |
+| `left-*` / `right-*` | `start-*` / `end-*` |
+| `text-left` / `text-right` | `text-start` / `text-end` |
+| `border-l` / `rounded-l-*` | `border-s` / `rounded-s-*` |
+| `space-x-*` | `gap-*` |
+| `flex-row-reverse` to "fix" order | remove it: flex and grid already follow the document direction |
+
+- Directional icons flip: a "next" or "continue" chevron points left; search,
+  trash and other non-directional icons don't.
+- Inputs for phone, OTP, Sheba, card, email, URL and code are `dir="ltr"` on
+  the control inside the RTL form (`iran-forms.md`).
+- `letter-spacing: 0` on Persian: no `tracking-*` classes, no `uppercase`
+  (it only touches the Latin words next to it). Truncate with `line-clamp`,
+  never by slicing the string (it cuts letters mid-join).
+- Numeric table columns: `tabular-nums`, aligned to the start like the rest of
+  the table; convert digits at the display layer, keep Latin digits in values,
+  JSON and URLs.
+- Drawers and sheets open from the start (right) edge; enter animations move
+  from the start edge.
+- iOS zooms on focus below 16px: Persian inputs need at least 16px anyway.
+- Visible strings, `aria-label`s and error messages in Persian
+  (`localization.md` §8); props, identifiers and file names stay English.
+
 ## Persian web fonts
 
 See fonts.md for the catalog. Online: Google Fonts serves Vazirmatn and Lalezar:

@@ -38,11 +38,12 @@ verification. Bundled Vazirmatn and Lalezar fonts (SIL OFL).
 - `SKILL.md` — entry point (YAML frontmatter + core rules + routing)
 - `references/` — depth: writing-style, orthography, translation,
   translation-fa-en, chat-answers, lexicon, localization, styles,
-  imla-academy, neutral-documentation, locale, market-copy, academic,
+  imla-academy, neutral-documentation, locale, market-copy, iran-forms,
+  academic,
   seo-copywriting, fonts, docx-pdf, pptx, html-css, format-skills-fa,
   cleanup/ (paknevis+davat docs)
 - `scripts/` — persian_cleanup.py, fa_lint.py, verify_docx.py, verify_pdf.py,
-  lookup.py (+ data/*.tsv), docx_rtl.py, latex_to_omml.py,
+  lookup.py (+ data/*.tsv), docx_rtl.py, latex_to_omml.py, iran_ids.py,
   install_fonts.sh, download_fonts.py, build_universal.py
 - `portable/` — short system prompt for custom-instruction fields
 - `assets/` — fonts/ (TTFs), persian_words.txt (453K-word frequency
@@ -61,10 +62,10 @@ verification. Bundled Vazirmatn and Lalezar fonts (SIL OFL).
   `SKILL.md` frontmatter (`version:`), `.claude-plugin/plugin.json` and the
   root `plugin.json` (`"version"`), `scripts/persian_cleanup.py`
   (`__version__`), and the Version history list in `README.md`
-  (`scripts/check_version.py --set X.Y.Z` writes the first four).
+  (`scripts/check_version.py --set X.Y.Z` writes the first four; run
+  `scripts/check_version.py` to verify).
 - `skills/persian-writing/` is the Agent Plugins v1 / Claude Code plugin view
-  of the skill: symlinks to the real files. Never put copies there. Verify with:
-  `grep -rn '__version__\|"version"\|version:' SKILL.md .claude-plugin scripts`
+  of the skill: symlinks to the real files. Never put copies there.
 - Keep wording harness-neutral; name specific tools as examples, not limits.
 - Translation rules in `references/translation.md` keep stable P-numbers:
   never renumber or reuse them; add new ones at the end of their section.

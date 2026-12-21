@@ -17,7 +17,7 @@ description: >
   مقاله, پایان‌نامه, سئو, کپشن, Vazirmatn — even if the user never mentions
   this skill.
 metadata:
-  version: 1.8.0
+  version: 1.9.0
 license: MIT (bundled fonts under SIL OFL)
 compatibility: >
   Any agent that reads Markdown skills (Claude, Claude Code, Cursor, Codex,
@@ -56,6 +56,8 @@ read the reference file for your output format before generating anything.
 | Docs, user guides, README, help center, UI strings, error messages | `references/neutral-documentation.md` |
 | Dates (شمسی), prices (تومان/ریال), numbers, separators, weekend, address form | `references/locale.md` |
 | Product pages, ads, offers, app UI, payment/OTP/delivery microcopy | `references/market-copy.md` + `seo-copywriting.md` |
+| Forms with کد ملی، موبایل، شبا، شماره کارت، کد پستی، پلاک (validation + field copy) | `references/iran-forms.md` + `scripts/iran_ids.py` |
+| React/Tailwind RTL app UI, buttons, dialogs, empty states | `references/html-css.md` (App UI) + `localization.md` §8 |
 | Academic: paper, thesis, report, مقاله/پایان‌نامه | `references/academic.md` |
 | Educational/technical content, docs, product pages, how-to | `references/content-structures.md` |
 | Telegram, Instagram, captions, carousels, reels, stories | `references/social-channels.md` |
@@ -345,6 +347,7 @@ persian-writing/
 │   ├── neutral-documentation.md ← plain docs, UI strings, error messages
 │   ├── locale.md               ← Solar Hijri dates, تومان/ریال, separators, تعارف
 │   ├── market-copy.md          ← claims check, payment/OTP/delivery microcopy
+│   ├── iran-forms.md           ← کد ملی / شبا / کارت / موبایل validation, field copy
 │   ├── academic.md             ← نگارش علمی: papers, theses, citations, formulas
 │   ├── orthography.md          ← ZWNJ, characters, digits, punctuation, ezafe
 │   ├── cleanup/                ← paknevis rules, davat API, usage patterns
@@ -361,6 +364,7 @@ persian-writing/
 │   ├── fa_lint.py              ← LINT: report issues needing contextual judgment
 │   ├── latex_to_omml.py        ← LaTeX math → native Word OMML (<m:oMath>) + .docx patcher
 │   ├── lookup.py               ← idiom/term candidates that occur in a source text
+│   ├── iran_ids.py             ← validate/format Iranian IDs (national ID, Sheba, card…)
 │   ├── data/                   ← idioms.tsv, glossary.tsv (term banks for lookup.py)
 │   ├── docx_rtl.py             ← ready-made RTL python-docx helpers
 │   ├── verify_docx.py          ← DOCX RTL checks (+ --fix for section bidi)

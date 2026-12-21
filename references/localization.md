@@ -45,3 +45,52 @@ in spoken register. Each line starts with a Persian word, and Persian punctuatio
 - No string left untranslated; no Latin «, ; ?» in Persian strings.
 - Never run the cleanup scripts on a whole `.json`, `.po`, `.srt` or `.xliff` file: they would
   touch keys and placeholders. Extract the text values, clean them, then put them back.
+
+## 8. Interface microcopy: buttons, dialogs, states
+
+Short strings make every wrong word loud. The two usual faults are a literal
+translation («ارسال نمایید» for *Submit*) and a register clash inside one screen
+(«ذخیره شد» next to «پروفایلت آماده‌ست»). Pick one register for the product
+(formal-but-human for banking, B2B, government and health; light colloquial for
+consumer apps) and hold it everywhere.
+
+<!-- fa-lint-ignore-start -->
+
+| English | Persian | When |
+|---|---|---|
+| Sign in / Log in | ورود | not «لاگین» |
+| Sign up | ثبت‌نام | |
+| Log out | خروج | |
+| Submit | ثبت (a form that saves) / ارسال (a message) | never «ارسال نمایید» |
+| Cancel | انصراف (leave a dialog) / لغو (cancel an order or booking) | |
+| Retry | تلاش دوباره | |
+| Search | جست‌وجو | |
+| Account | حساب کاربری | |
+| Notifications | اعلان‌ها | |
+| Cart / Checkout | سبد خرید / تکمیل خرید | |
+| Verification code / Resend | کد تأیید / ارسال دوباره‌ی کد | |
+| Loading… | در حال بارگذاری… | |
+| OK | تأیید (formal) / باشه (light) | |
+| Yes / No on buttons | avoid: name the action | |
+
+<!-- fa-lint-ignore-end -->
+
+- **Buttons** name the result, not the gesture: «ذخیره»، «پرداخت»، not «کلیک
+  کنید». A destructive button names its object: «حذف سفارش».
+- **Confirm dialogs** ask the real question and answer it with actions: title
+  «سفارش حذف شود؟», buttons «حذف» / «انصراف», plus one line of consequence
+  if it matters: «این کار برگشت‌پذیر نیست.»
+- **States:**
+
+| State | Pattern | Example |
+|---|---|---|
+| Empty | what belongs here + the next step | «هنوز سفارشی ثبت نکرده‌اید. از فروشگاه شروع کنید.» |
+| Loading | «در حال …» | «در حال ارسال…» |
+| Success | short past tense | «ذخیره شد» |
+| Failure | what failed + what to do | «اتصال برقرار نشد. دوباره تلاش کنید.» |
+| Not found | plain + a way out | «این صفحه پیدا نشد. به صفحه‌ی اصلی برگردید.» |
+
+- Never «مشکلی پیش آمد» alone, never «Oops», no «کاربر گرامی», «لطفاً» at
+  most once per screen, no exclamation mark on an error.
+- Numbers, money and dates inside strings follow `locale.md`; identifier
+  fields and their error messages follow `iran-forms.md`.

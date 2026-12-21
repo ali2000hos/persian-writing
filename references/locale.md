@@ -56,6 +56,38 @@ number, or any signal about which Persian-speaking audience it serves.
 - Time: 24-hour «۱۴:۳۰» in documents; spoken «دو و نیم بعدازظهر» in
   colloquial text.
 
+## 4.5 Dates in software: storage, time zone, pickers
+
+- **Time zone:** Iran is UTC+03:30 all year; daylight saving time was
+  abolished, so never apply a summer offset. IANA zone `Asia/Tehran`. The
+  half-hour offset breaks "add 3 hours" shortcuts: always convert through the
+  zone.
+- **Storage:** keep instants as Gregorian ISO 8601 / Unix time in UTC in the
+  database and API, and convert to Jalali only where a person reads it. A
+  Jalali date that must travel (a filter, a form value) goes as `1405-09-29`
+  with Latin digits and is validated by converting it back.
+- **Conversion:** Jalali leap years do not follow `year % 4`; use a tested
+  converter, never leap logic from memory. In JavaScript,
+  `new Intl.DateTimeFormat("fa-IR-u-ca-persian", {dateStyle: "long", timeZone: "Asia/Tehran"})`
+  formats «۲۹ آذر ۱۴۰۵» for display (add `-nu-latn` for Latin digits), but
+  gives no year/month/day numbers for arithmetic, grids or validation; use a
+  converter library for those. In Python, a library such as `jdatetime`.
+- **Month lengths:** months 1–6 have 31 days, 7–11 have 30, اسفند has 29
+  (30 in a leap year). The year starts at Nowruz, 20 or 21 March.
+- **Date pickers and weekly views** start on شنبه; the previous-month arrow
+  points right and the next-month arrow points left. Accept typed dates in
+  Persian or Latin digits with `/` or `-`.
+- **Reports:** group by Jalali month; quarters are بهار، تابستان، پاییز،
+  زمستان; most companies' fiscal year is the Jalali year (ask before assuming
+  otherwise).
+- **Holidays:** a few are fixed in the Jalali calendar (1–4 and 12–13
+  فروردین, 14–15 خرداد, 22 بهمن, 29 اسفند), but most are religious and follow
+  the lunar calendar, moving about 11 days earlier each year, and depend on
+  moon sighting. Never hard-code a holiday list from memory: load it from an
+  official calendar the user provides, and mark computed lunar dates as
+  approximate («تقریبی»).
+- **Relative time:** «۲ ساعت پیش»، «دیروز»، «۳ روز دیگر».
+
 ## 5. Units
 
 Metric. In a translation keep the source unit and add the metric value in parentheses at first mention (`translation.md`, workflow); elsewhere convert only on request and show both.

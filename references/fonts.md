@@ -31,6 +31,18 @@ Sources (for `download_fonts.py` or manual download):
 - Lalezar: fonts.google.com/specimen/Lalezar (github.com/BornaIz/Lalezar)
 - Others: github.com/rastikerdar/{shabnam,sahel,samim,parastoo,tanha,gandom}-font
 
+### Commercial fonts clients ask for
+
+IRANSans / IRANSansX, Yekan Bakh and Dana are common in Iranian corporate and
+product UI, but they are **commercial**: each needs a license for the site or
+app. Ask whether the client holds one before using them; never bundle or embed
+them from an unlicensed source. The free OFL families above are the default.
+
+On the web, load one text family and at most one display family, in `woff2`,
+subset to Arabic script + Latin, and give the stack a Latin-capable fallback
+(Vazirmatn covers both scripts). Never let Persian fall back to Inter, Roboto
+or `system-ui` alone: the browser mixes fonts mid-word.
+
 ## Pairings that work
 
 | Deliverable | Headings | Body |

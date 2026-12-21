@@ -60,6 +60,32 @@ FAQ — never as a stuffed list):
 9. **Length:** as long as the intent needs, not a word more. 300 thin words
    lose; 3000 padded words also lose.
 
+### A3.5 Technical checklist (developer's portion)
+
+The writing can be perfect and the page still read as English to a crawler.
+Check these when you build or audit the page:
+
+1. `<html lang="fa" dir="rtl">` (or `fa-IR`); an embedded English block gets
+   its own `lang="en"`. `hreflang="fa"` / `fa-IR` only when a real
+   alternate-language page exists, plus `x-default`.
+2. Open Graph: `og:locale` = `fa_IR`, Persian `og:title` / `og:description`,
+   and a share image whose Persian text is rendered in a Persian font.
+3. Slugs: pick one strategy per site (Persian or transliterated) and keep it.
+   <!-- fa-lint-ignore-next-line -->
+   Never put ZWNJ in a URL (replace it with a hyphen), convert ي/ك to ی/ک
+   before slugifying so two spellings don't make two URLs, Latin digits only,
+   encode once, and keep the slug when the title changes (301 if it must move).
+4. Canonical and sitemap URLs match the served URL byte for byte, including
+   how Persian characters are percent-encoded.
+5. JSON-LD: `"inLanguage": "fa-IR"` on every object; dates in ISO 8601
+   Gregorian even when the page shows «۲۹ آذر ۱۴۰۵»; prices as numbers with
+   `priceCurrency: "IRR"` (rial) — never «تومان» inside a numeric field;
+   breadcrumb names in Persian matching the visible breadcrumb.
+6. Don't block font files or CSS in `robots.txt`; the crawler renders the page.
+7. Fonts are the largest cost of a Persian page: subset to Arabic script +
+   Latin, preload the regular weight only, `font-display: swap`, and
+   self-host when the audience may not reach external CDNs reliably.
+
 ### A4. What kills Persian SEO content
 
 - Keyword-stuffed titles: «طراحی سایت | طراحی سایت ارزان | قیمت طراحی سایت» —

@@ -177,6 +177,20 @@
       "prompt": "متن پیامک کد تایید و پیام خطای پرداخت ناموفق برای اپلیکیشن بنویس.",
       "expected_output": "OTP: code first, purpose, do-not-share warning; payment error: what happened + what to do, no invented refund time, one address form",
       "files": []
+    },
+    {
+      "id": 23,
+      "name": "iran-signup-form-validation",
+      "prompt": "Write the field labels, placeholders, validation rules and Persian error messages for a signup form with national ID (کد ملی), mobile number and Sheba. React is fine.",
+      "expected_output": "National ID: 10 digits, mod-11 check digit, rejects identical digits; mobile 09 + 9 digits accepting +98; Sheba IR + 24 digits with mod-97; Persian and Arabic-Indic digits normalized before checks; inputs dir=ltr inside an RTL form; Persian labels above fields, example placeholders; specific Persian error messages (no «خطا!», no exclamation marks); no SSN/ZIP-style US patterns",
+      "files": []
+    },
+    {
+      "id": 24,
+      "name": "ui-strings-delete-dialog",
+      "prompt": "برای اپ فروشگاهی‌مون متن دکمه‌ها و دیالوگ حذف سفارش، حالت خالی لیست سفارش‌ها و پیام خطای قطع اینترنت رو بنویس.",
+      "expected_output": "Buttons name actions (حذف / انصراف, not بله/خیر), dialog title asks the real question («سفارش حذف شود؟») with one consequence line, empty state says what belongs there and the next step, failure message says what failed and what to do, one consistent register, no «مشکلی پیش آمد» alone, no «کاربر گرامی», Persian digits, ZWNJ correct",
+      "files": []
     }
   ]
 }
