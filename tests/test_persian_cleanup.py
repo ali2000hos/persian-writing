@@ -19,6 +19,17 @@ from scripts.persian_cleanup import (
 
 
 class TestPersianCleanup(unittest.TestCase):
+    def test_localized_message(self):
+        for token in ("192.168.1.10:8080", "127.0.0.1", "%1$s", "%2$d", "{0}"):
+            with self.subTest(token=token):
+                expected = "برای ۳ کاربر " + token
+                self.assertEqual(edit_persian("برای 3 كاربر " + token), expected)
+                self.assertEqual(edit_persian(expected), expected)
+
+    def test_nested_protection(self):
+        text = "مثال $$x + `y2`$$"
+        self.assertEqual(edit_persian(text), text)
+
     def test_ezafe_no_double_heh(self):
         """Converting ezafe marker 'ی' after silent heh must not duplicate the letter heh."""
         inp = "خانه" + ZWNJ + "ی من و نامه" + ZWNJ + "ی شما و جلوه" + ZWNJ + "ی ویژه"

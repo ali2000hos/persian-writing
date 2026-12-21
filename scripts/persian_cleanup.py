@@ -80,7 +80,7 @@ from typing import Callable, Iterable, List, Optional, Sequence, Union
 # Constants
 # ---------------------------------------------------------------------------
 
-__version__ = "1.9.0"  # keep in sync with SKILL.md and .claude-plugin/plugin.json
+__version__ = "1.9.1"  # keep in sync with SKILL.md and .claude-plugin/plugin.json
 
 # Zero-Width Non-Joiner (نیم‌فاصله) — the heart of Persian typography
 ZWNJ = "\u200c"
@@ -235,6 +235,9 @@ _PROTECTED_PATTERNS = (
     re.compile(r"\b(?:doi:\s*)?10\.\d{4,9}/[-._;()/:A-Za-z0-9]+"),
     # English parenthetical citations (e.g. (Habermas, 1984: 86))
     re.compile(r"\([A-Za-z][^)\n]*\d{4}[^)\n]*\)"),
+    # IPv4 endpoints and positional format arguments in localized messages.
+    re.compile(r"(?<![\w.])(?:[0-9]{1,3}\.){3}[0-9]{1,3}(?::[0-9]{1,5})?\b"),
+    re.compile(r"%[1-9][0-9]*\$[sdif@]|\{[0-9]+\}"),
     # Software versions: standalone starting with v/V (v1.28.2), or following a Latin name (Python 3.11, Ubuntu 22.04)
     # Standalone decimals in Persian prose (e.g. 2.5 میلیون تومان) are intentionally NOT protected.
     re.compile(r"\b[vV]\d+(?:\.\d+)+(?:[a-zA-Z0-9_.-]*)\b"),
@@ -290,7 +293,9 @@ def _placeholder(i: int, original: str) -> str:
 
 def restore_regions(text: str, tokens: Sequence[str]) -> str:
     """Put the protected regions back exactly as they were."""
-    for i, original in enumerate(tokens):
+    # Later matches can contain earlier placeholders (e.g. code inside math).
+    for i in reversed(range(len(tokens))):
+        original = tokens[i]
         text = text.replace(_placeholder(i, original), original)
     return text
 

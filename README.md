@@ -17,8 +17,6 @@ documents that betray the text (left-aligned "RTL", broken نیم‌فاصله, 
 ي/ك, orphan headings, DejaVu fallback glyphs). This skill fixes both, in one
 package, for any AI that can read Markdown.
 
-![Sample output: fully RTL Persian proposal, Vazirmatn, verified](docs/preview.png)
-
 ## What it does
 
 | Layer | Coverage |
@@ -114,6 +112,9 @@ After editing SKILL.md or references, regenerate the single-file edition:
 
 ## Version history
 
+- **1.9.1** — Preserve IPv4 endpoints and positional placeholders during Persian
+  editing. Restore nested Markdown spans correctly and clarify how to edit
+  structured localization files.
 - **1.9.0** — product and developer side. New `references/iran-forms.md` and
   `scripts/iran_ids.py` (stdlib validators and display formats for national ID,
   mobile, landline, Sheba mod-97, card Luhn and postal code, with tests). UI
