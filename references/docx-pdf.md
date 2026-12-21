@@ -505,43 +505,60 @@ python-docx has no first-class RTL API; set the OOXML elements directly.
 
 ```python
 from docx import Document
+from docx.enum.table import WD_TABLE_DIRECTION
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Pt
 
-def _set(el, parent):
-    parent.append(el); return el
+_PPR_AFTER_BIDI = (
+    'w:adjustRightInd', 'w:snapToGrid', 'w:spacing', 'w:ind',
+    'w:contextualSpacing', 'w:mirrorIndents', 'w:suppressOverlap', 'w:jc',
+    'w:textDirection', 'w:textAlignment', 'w:textboxTightWrap', 'w:outlineLvl',
+    'w:divId', 'w:cnfStyle', 'w:rPr', 'w:sectPr', 'w:pPrChange',
+)
+_RPR_AFTER_SZCS = (
+    'w:highlight', 'w:u', 'w:effect', 'w:bdr', 'w:shd', 'w:fitText',
+    'w:vertAlign', 'w:rtl', 'w:cs', 'w:em', 'w:lang', 'w:eastAsianLayout',
+    'w:specVanish', 'w:oMath',
+)
+_TRPR_AFTER_CANT_SPLIT = (
+    'w:trHeight', 'w:tblHeader', 'w:tblCellSpacing', 'w:jc',
+    'w:hidden', 'w:ins', 'w:del', 'w:trPrChange',
+)
+_TRPR_AFTER_TBL_HEADER = _TRPR_AFTER_CANT_SPLIT[2:]
+
+def _ensure(parent, tag, after):
+    """Return existing child <tag> or insert it before the first tag in after."""
+    el = parent.find(qn(tag))
+    if el is None:
+        el = OxmlElement(tag)
+        parent.insert_element_before(el, *after)
+    return el
 
 def rtl_paragraph(p):
     """bidi paragraph; leave w:jc unset (bidi default start = visual right),
     or set start explicitly. NEVER set alignment RIGHT on a bidi paragraph."""
     pPr = p._p.get_or_add_pPr()
-    if pPr.find(qn('w:bidi')) is None:
-        bidi = OxmlElement('w:bidi'); bidi.set(qn('w:val'), '1'); pPr.append(bidi)
-    jc = pPr.find(qn('w:jc'))
-    if jc is None:
-        jc = _set(OxmlElement('w:jc'), pPr)
-    jc.set(qn('w:val'), 'start')
+    _ensure(pPr, 'w:bidi', _PPR_AFTER_BIDI).set(qn('w:val'), '1')
+    pPr.get_or_add_jc().set(qn('w:val'), 'start')
+    return p
 
 def fa_run(p, text, font='Vazirmatn', size=11, bold=False):
     run = p.add_run(text)
     run.bold = bold
+    if bold:
+        run.font.cs_bold = True                            # CS bold (after w:b)
+    run.font.size = Pt(size)
+    run.font.rtl = True                                    # complex-script run
     rPr = run._r.get_or_add_rPr()
-    rFonts = rPr.find(qn('w:rFonts')) or _set(OxmlElement('w:rFonts'), rPr)
+    rFonts = rPr.get_or_add_rFonts()
     for attr in ('w:ascii', 'w:hAnsi', 'w:cs'):
         rFonts.set(qn(attr), font)
-    _set(OxmlElement('w:rtl'), rPr)                       # complex-script run
-    szCs = _set(OxmlElement('w:szCs'), rPr)               # CS size (else tiny/huge)
-    szCs.set(qn('w:val'), str(int(size * 2)))
-    run.font.size = Pt(size)
-    if bold:
-        _set(OxmlElement('w:bCs'), rPr)                    # CS bold
+    _ensure(rPr, 'w:szCs', _RPR_AFTER_SZCS).set(qn('w:val'), str(int(size * 2)))
     return run
 
 def rtl_table(table):
-    tblPr = table._tbl.tblPr
-    if tblPr.find(qn('w:bidiVisual')) is None:
-        tblPr.append(OxmlElement('w:bidiVisual'))          # first col = visual right
+    table.table_direction = WD_TABLE_DIRECTION.RTL         # first col = visual right
 
 def rtl_section(section):
     sectPr = section._sectPr
@@ -555,18 +572,16 @@ def rtl_section(section):
     )
 
 def keep_with_next(p):
-    pPr = p._p.get_or_add_pPr()
-    pPr.append(OxmlElement('w:keepNext'))
-    pPr.append(OxmlElement('w:keepLines'))
+    p.paragraph_format.keep_with_next = True
+    p.paragraph_format.keep_together = True
 
 def cant_split(row):
     trPr = row._tr.get_or_add_trPr()
-    trPr.append(OxmlElement('w:cantSplit'))
+    _ensure(trPr, 'w:cantSplit', _TRPR_AFTER_CANT_SPLIT)
 
 def repeat_header(row):
     trPr = row._tr.get_or_add_trPr()
-    tblHeader = OxmlElement('w:tblHeader'); tblHeader.set(qn('w:val'), 'true')
-    trPr.append(tblHeader)
+    _ensure(trPr, 'w:tblHeader', _TRPR_AFTER_TBL_HEADER)   # CT_OnOffOnly: omitted = enabled
 ```
 
 Notes that bite in python-docx specifically:
@@ -596,15 +611,13 @@ def persianize_styles(doc, font='Vazirmatn', size=11):
     st = doc.styles['Normal']
     st.font.name = font
     st.font.size = Pt(size)
+    st.font.rtl = True
     rPr = st.element.get_or_add_rPr()
-    rF = rPr.find(qn('w:rFonts'))
-    if rF is None:
-        rF = _set(OxmlElement('w:rFonts'), rPr)
+    rF = rPr.get_or_add_rFonts()
     for a in ('w:ascii', 'w:hAnsi', 'w:cs'):
         rF.set(qn(a), font)                       # cs = the Persian-shaping slot
-    _set(OxmlElement('w:rtl'), rPr)
-    _set(OxmlElement('w:szCs'), rPr).set(qn('w:val'), str(int(size * 2)))
-    _set(OxmlElement('w:bidi'), st.element.get_or_add_pPr())
+    _ensure(rPr, 'w:szCs', _RPR_AFTER_SZCS).set(qn('w:val'), str(int(size * 2)))
+    _ensure(st.element.get_or_add_pPr(), 'w:bidi', _PPR_AFTER_BIDI)
 
     # Built-in Heading styles: Persian font, bidi, and NO inherited color.
     # Word's Heading 1-4 default to blue — an accent the user never asked for.
@@ -615,14 +628,12 @@ def persianize_styles(doc, font='Vazirmatn', size=11):
             continue
         h.font.name = font
         h.font.color.rgb = RGBColor(0, 0, 0)      # neutral; see SKILL.md visual neutrality
+        h.font.rtl = True
         hr = h.element.get_or_add_rPr()
-        hf = hr.find(qn('w:rFonts'))
-        if hf is None:
-            hf = _set(OxmlElement('w:rFonts'), hr)
+        hf = hr.get_or_add_rFonts()
         for a in ('w:ascii', 'w:hAnsi', 'w:cs'):
             hf.set(qn(a), font)
-        _set(OxmlElement('w:rtl'), hr)
-        _set(OxmlElement('w:bidi'), h.element.get_or_add_pPr())
+        _ensure(h.element.get_or_add_pPr(), 'w:bidi', _PPR_AFTER_BIDI)
 ```
 
 `verify_docx.py` validates `w:rtl`, `w:cs`, and `w:szCs` at both run level and style level (`styles.xml`), so documents initialized with `persianize_styles()` pass cleanly without requiring redundant inline properties on every single run.
