@@ -15,6 +15,7 @@ Usage:
 Exit code: 0 clean (warnings allowed), 1 if errors found.
 """
 import argparse, re, shutil, sys, zipfile
+import xml.etree.ElementTree as ET
 import xml.parsers.expat as expat
 
 W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'
@@ -537,6 +538,67 @@ def check(path, expect_fonts):
         warnings.append(f'{rtl_disp_math} display equation paragraph(s) (<m:oMathPara>) '
                         f'inherit or set RTL direction — set <w:bidi w:val="0"/> on the '
                         f'equation paragraph so math stays left-to-right')
+
+    # 10. per-element checks (adapted from persian-skill by Mojtaba Alehosseini, MIT):
+    #     Persian tables without bidiVisual, bold/italic without their complex-script
+    #     twins, Persian text without w:lang fa-IR, Latin-only complex-script fonts,
+    #     mostly-Latin paragraphs forced RTL, footnotes/endnotes without bidi.
+    w_ = f'{{{W}}}'
+    fa_word = re.compile('[\u0620-\u064a\u066e-\u06d3\u06d5\u06fa-\u06ff]+')
+    lat_word = re.compile('[A-Za-z\u00c0-\u024f]+')
+
+    def _text(el):
+        return ''.join(t.text or '' for t in el.iter(w_ + 't'))
+
+    def _on(el):
+        return el is not None and el.get(w_ + 'val', 'true').lower() not in ('0', 'false', 'off', 'none')
+
+    try:
+        root = ET.fromstring(items['word/document.xml'])
+    except ET.ParseError:
+        root = None
+    if root is not None:
+        n_tbl = sum(1 for t in root.iter(w_ + 'tbl')
+                    if fa_word.search(_text(t))
+                    and not _on(t.find(f'{w_}tblPr/{w_}bidiVisual')))
+        if n_tbl:
+            warnings.append(f'{n_tbl} table(s) with Persian text lack <w:bidiVisual/> — '
+                            f'the first column sits on the left')
+        twins = {'b': 'bCs', 'i': 'iCs'}
+        missing = set()
+        for rpr in root.iter(w_ + 'rPr'):
+            for a, b in twins.items():
+                if _on(rpr.find(w_ + a)) and rpr.find(w_ + b) is None:
+                    missing.add(f'w:{a} without w:{b}')
+        if missing:
+            warnings.append(f'{", ".join(sorted(missing))} on some runs — Persian text ignores '
+                            f'the Latin-only bold/italic')
+        n_latin_rtl = 0
+        for para in root.iter(w_ + 'p'):
+            t = _text(para)
+            n_fa, n_lat = len(fa_word.findall(t)), len(lat_word.findall(t))
+            if n_lat >= 3 and n_lat > 2 * n_fa and _on(para.find(f'{w_}pPr/{w_}bidi')):
+                n_latin_rtl += 1
+        if n_latin_rtl:
+            warnings.append(f'{n_latin_rtl} mostly-Latin paragraph(s) set right-to-left — '
+                            f'punctuation lands on the wrong side; use <w:bidi w:val="0"/>')
+    if re.search(r'<w:t[^>]*>[^<]*[\u0600-\u06ff]', doc + styles) is not None:
+        langs = set(re.findall(r'<w:lang\b[^>]*\bw:bidi="([^"]+)"', doc + styles))
+        if not langs:
+            notes.append('no w:lang w:bidi on Persian text — consider w:bidi="fa-IR" in the styles '
+                         '(spell-check and digit shaping)')
+        elif not any(l.lower().startswith('fa') for l in langs):
+            warnings.append(f'Persian text is tagged w:lang w:bidi="{sorted(langs)[0]}", not fa-IR')
+    latin_only = {'calibri', 'calibri light', 'cambria', 'aptos', 'georgia', 'verdana', 'helvetica',
+                  'roboto', 'carlito', 'caladea', 'liberation sans', 'liberation serif', 'consolas'}
+    bad_cs = {f for f in re.findall(r'w:cs="([^"]+)"', doc + styles) if f.lower() in latin_only}
+    if bad_cs:
+        warnings.append(f'complex-script font(s) with no Persian letters: {", ".join(sorted(bad_cs))} — '
+                        f'Word substitutes another font')
+    for name in ('word/footnotes.xml', 'word/endnotes.xml'):
+        part = items.get(name, b'').decode('utf-8', 'ignore')
+        if re.search(r'<w:t[^>]*>[^<]*[\u0600-\u06ff]', part) and '<w:bidi' not in part:
+            warnings.append(f'{name} has Persian text but no <w:bidi>')
 
     return errors, warnings, notes
 

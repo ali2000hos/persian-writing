@@ -618,6 +618,10 @@ def persianize_styles(doc, font='Vazirmatn', size=11):
     for a in ('w:ascii', 'w:hAnsi', 'w:cs'):
         rF.set(qn(a), font)                       # cs = the Persian-shaping slot
     _ensure(rPr, 'w:szCs', _RPR_AFTER_SZCS).set(qn('w:val'), str(int(size * 2)))
+    # python-docx's template tags complex-script text ar-SA: Persian spell-check
+    # and digit shaping need fa-IR.
+    _ensure(rPr, 'w:lang', ('w:eastAsianLayout', 'w:specVanish', 'w:oMath')
+            ).set(qn('w:bidi'), 'fa-IR')
     _ensure(st.element.get_or_add_pPr(), 'w:bidi', _PPR_AFTER_BIDI)
 
     # Built-in Heading styles: Persian font, bidi, and NO inherited color.
@@ -635,6 +639,23 @@ def persianize_styles(doc, font='Vazirmatn', size=11):
         for a in ('w:ascii', 'w:hAnsi', 'w:cs'):
             hf.set(qn(a), font)
         _ensure(h.element.get_or_add_pPr(), 'w:bidi', _PPR_AFTER_BIDI)
+```
+
+**Ready-made alternative:** `scripts/docx_rtl.py` (from persian-skill, MIT) packages the same
+rules as importable helpers — `persianize_document(doc)` (styles, `fa-IR`, `szCs`/`bCs` twins,
+heading colours removed, section `bidi` in schema order), `add_paragraph(doc, text)` (one run
+per script, so a Latin word inside Persian keeps its own direction) and `add_table(doc, rows)`
+(with `bidiVisual`). Use it when you don't need the fine control of the snippets above:
+
+```python
+import sys; sys.path.insert(0, "scripts")
+from docx import Document
+from docx_rtl import persianize_document, add_paragraph, add_table
+doc = persianize_document(Document())
+add_paragraph(doc, "عنوان گزارش", style="Heading 1")
+add_paragraph(doc, "متن فارسی با واژهٔ React و Python 3.12.")
+add_table(doc, [["نام", "سن"], ["علی", "۳۰"]])
+doc.save("out.docx")   # then: python3 scripts/verify_docx.py out.docx
 ```
 
 `verify_docx.py` validates `w:rtl`, `w:cs`, and `w:szCs` at both run level and style level (`styles.xml`), so documents initialized with `persianize_styles()` pass cleanly without requiring redundant inline properties on every single run.

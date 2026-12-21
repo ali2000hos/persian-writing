@@ -1,0 +1,44 @@
+# idioms.tsv  -  EN idiom -> idiomatic Persian. Candidates: use one only where its SENSE fits.
+# Rule: translate the function, not the words. Alternatives separated by " / ".
+# Columns: EN <TAB> FA <TAB> SENSE <TAB> NOTE <TAB> MATCH (optional regex used instead of EN).
+# Extend with PersianIdioms (Rezaeimanesh, NAACL 2025, ~2,200 entries) - see THIRD_PARTY_NOTICES.md at the repo root.
+to my name	دار و ندار	how much someone owns	"ten dollars to my name": «همهٔ دار و ندارم ده دلار بود» (P37)	\bto (?:my|his|her|our|their|your) name\b
+establish ourselves	به جایی رسیدن	ambition, getting on in life	not «خود را تثبیت کردن» (P40)	\bestablish(?:ed|es|ing)? (?:ourselves|myself|themselves|himself|herself|yourself|yourselves)\b
+make it	به جایی رسیدن	succeed in life	"make it on time": «به موقع رسیدن»; "make it quick" is not this idiom	\b(?:make|makes|made|making) it(?=\s*(?:[.!?,;]|$)|\s+(?:big|in life|through|to the top)\b)
+my turn came	نوبت به من رسید		(P42)	\b(?:my|his|her|our|their|your) turn came\b
+on a budget	حواسم به خرجم بود / با پول کم		a behaviour clause, not «با بودجه» (P44)
+perfect timing	چه به‌موقع!	an exclamation	do not calque (P13)
+break the ice	یخ مجلس را شکستن / سر صحبت را باز کردن
+once in a blue moon	سالی یک بار / خیلی به‌ندرت	rarely	not «سال به دوازده ماه»: that means all year round
+piece of cake	مثل آب خوردن	very easy
+hit the road	راه افتادن / بزن بریم
+get the hang of it	دستش آمدن		«کم‌کم دستم آمد»
+out of the blue	یک‌دفعه / بی‌مقدمه / بی‌هوا / ناغافل
+under the weather	ناخوش بودن / سرحال نبودن	physically unwell	not «دمغ»: that is sulky
+cost an arm and a leg	کلی آب خوردن / خرج روی دست گذاشتن		«کلی آب خورد»
+call it a day	بس است برای امروز / تعطیلش کنیم
+make up your mind	تصمیمت را بگیر
+lose your temper	از کوره در رفتن
+keep an eye on	حواست به … باشد
+take it for granted	قدر ندانستن / بدیهی گرفتن
+get on someone's nerves	روی اعصاب رفتن
+a blessing in disguise	توفیق اجباری / عدو شود سبب خیر		«توفیق اجباری» when you were forced into it; «عدو شود سبب خیر» when someone's harm turned out well
+bite the bullet	دندان روی جگر گذاشتن / تن دادن	endure it (دندان روی جگر) or finally do the hard thing (تن دادن)	not «دل به دریا زدن»: that is "take the plunge"
+take the plunge	دل به دریا زدن
+the last straw	کاسهٔ صبر را لبریز کردن
+speak of the devil	حلال‌زاده است
+butterflies in my stomach	دل توی دلم نیست / دلم قیلی‌ویلی می‌رود	nervous waiting (دل توی دلم نیست) or a pleasant flutter (قیلی‌ویلی)	not «دلم شور می‌زند»: that is dread	\bbutterflies in (?:my|his|her|their|our|your) stomachs?\b
+pull yourself together	خودت را جمع‌وجور کن			\b(?:pull|pulls|pulled|pulling) (?:yourself|myself|himself|herself|ourselves|themselves|yourselves) together\b
+in the same boat	هم‌درد بودن / همه در یک وضعیم
+beat around the bush	طفره رفتن / حاشیه رفتن
+better late than never	دیر رسیدن بهتر از هرگز نرسیدن است
+go on, now	برو دیگه / یالا برو	casual register (P8)	«بزن بچاک» only if the speaker is gruff
+here you are	بفرما / بفرمایید	handing something over	not «اینک» (now, behold)
+no pain no gain	نابرده رنج گنج میسر نمی‌شود		Saadi; the standard equivalent
+sword of Damocles	شمشیر داموکلس	a threat that hangs over someone	not «اجل معلق»: that is a sudden unwelcome arrival
+generation and corruption	کون و فساد	the Aristotelian term
+Father Confessor	کشیش اعتراف‌گیر		«اقرارنیوش» exists in some translations; rare
+you're flattering me	شما لطف دارید / شرمنده‌ام می‌کنید	modest reply to praise		(?:you(?:'re| are)|you're) flattering me
+not worth the trouble	به زحمتش نمی‌ارزد / ارزش دردسرش را ندارد	too much effort for what you get
+high-five	کف دست به کف دست کوبیدن / «بزن قدش!» (spoken)	a slap of raised palms in celebration		high[- ]fiv\w*
+plastered smile	لبخندی زورکی / لبخندی ساختگی	a fixed, forced smile	not «لبخند چسبیده»	smile\s+plastered|plastered(?:\s+\w+)?\s+smile|plastered on a smile

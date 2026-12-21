@@ -243,6 +243,31 @@ passive hiding the actor (تصمیم گرفته شد — by whom?); excessive he
 («سئو زبانِ اعتماد است»); emojis decorating headings; Title Case in Latin
 brand names mid-Persian is fine, but no ALL-CAPS shouting.
 
+### T19. Calques of English function words
+(From persian-skill's AI-tells list, Mojtaba Alehosseini, MIT.) Each is native Persian once; the
+tell is the habit.
+- **«یک» on every singular noun**, above all in a predicate: «او یک معلم خوب است» → «معلم
+  خوبی است». «یک» and «ی» are both native indefinites («یک روز» or «روزی», «یه» in speech).
+- **«به عنوان» for *as*, line after line** → «در مقام پدر»، «من که پدرم».
+- **«این امر / این موضوع / این مسئله»** as a sentence subject (English *this*): name the thing.
+- **«را تجربه کنید»** (*experience X*) → «لذت ببرید / حس کنید / ببینید».
+- **«را فراهم می‌کند / ارائه می‌دهد / تضمین می‌کند»** (*provides / offers / ensures*): say what
+  it actually does.
+- **«اجازه دهید»** for *Let's…* → «بیایید», or just start.
+- **«اطمینان حاصل کنید»** (*make sure*) → «مطمئن شوید / حواستان باشد».
+- **A reflexive Persian doesn't need:** «دستان خود را شست» → «دستش را شست» (`translation.md` P10).
+- **Helper-verb officialese:** «مورد استفاده قرار می‌گیرد» → «استفاده می‌شود»; «دارای سه اتاق
+  است» → «سه اتاق دارد»; «به عمل آورد / صورت گرفت / انجام پذیرفت» → «کرد / شد / انجام شد»;
+  «توسط» + agent → an active sentence.
+
+### T20. Register slips
+- «شما» and full written verbs inside casual dialogue where «تو» and spoken forms belong.
+- Literary diction («لیکن»، «همانا»، «می‌نماید») on a neutral source.
+- Arabic broken plurals where a Persian plural is normal: «اطبا» → «پزشکان»، «کتب» → «کتاب‌ها»
+  (established ones such as «طلاب» or «علما» in their own context are fine).
+- Hedging stacks: «ممکن است بتواند تا حدودی…» — one hedge says it. In a translation keep exactly
+  the hedges the source has (`lexicon.md`).
+
 ## Part 3: What NOT to flag
 
 - **Correct formal Persian is not a tell.** A contract in proper formal register
@@ -256,6 +281,11 @@ brand names mid-Persian is fine, but no ALL-CAPS shouting.
   Forcing pure-Persian coinages (تارنما for سایت) sounds weirder than the loan.
 - **One همچنین, one خیلی, one exclamation** — isolated instances mean nothing.
   Look for clusters.
+- **Native forms the rules above leave alone:** «یک / یه» as an ordinary indefinite («یه روز
+  آمد»); «… است که …» for real emphasis («اوست که باید تصمیم بگیرد»); «قرار دارد» for location in
+  descriptive text («تهران در دامنهٔ البرز قرار دارد»); «شد» passives in news, science, legal text
+  and set verbs («جلسه لغو شد»); «از سوی» for an institution in news; «به یکدیگر» in written prose;
+  a plural or singular verb with an inanimate plural subject (both are correct).
 
 ## Part 3.5: Why machine prose reads flat — the underlying mechanism
 

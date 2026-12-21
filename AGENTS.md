@@ -36,11 +36,14 @@ verification. Bundled Vazirmatn and Lalezar fonts (SIL OFL).
 ## Layout
 
 - `SKILL.md` — entry point (YAML frontmatter + core rules + routing)
-- `references/` — depth: writing-style, orthography, academic,
+- `references/` — depth: writing-style, orthography, translation,
+  translation-fa-en, chat-answers, lexicon, localization, academic,
   seo-copywriting, fonts, docx-pdf, pptx, html-css, format-skills-fa,
   cleanup/ (paknevis+davat docs)
-- `scripts/` — persian_cleanup.py, fa_lint.py, verify_pdf.py,
+- `scripts/` — persian_cleanup.py, fa_lint.py, verify_docx.py, verify_pdf.py,
+  lookup.py (+ data/*.tsv), docx_rtl.py, latex_to_omml.py,
   install_fonts.sh, download_fonts.py, build_universal.py
+- `portable/` — short system prompt for custom-instruction fields
 - `assets/` — fonts/ (TTFs), persian_words.txt (453K-word frequency
   dictionary for spell-check)
 - `universal/` — generated single-file edition for chat-only AIs
@@ -59,6 +62,10 @@ verification. Bundled Vazirmatn and Lalezar fonts (SIL OFL).
   Version history list in `README.md`. Verify with:
   `grep -rn '__version__\|"version"\|version:' SKILL.md .claude-plugin scripts`
 - Keep wording harness-neutral; name specific tools as examples, not limits.
+- Translation rules in `references/translation.md` keep stable P-numbers:
+  never renumber or reuse them; add new ones at the end of their section.
+  Term banks (`scripts/data/*.tsv`) have five tab-separated columns: EN, FA,
+  SENSE, NOTE, MATCH — keep every entry's SENSE.
 - Keep the package brand-free: no company names, no real client stats,
   placeholder colors only.
 - Run `python3 scripts/fa_lint.py --check` on any Persian example text you

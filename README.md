@@ -24,10 +24,15 @@ package, for any AI that can read Markdown.
 | Layer | Coverage |
 |---|---|
 | **Register detection** | ۶-step procedure: رسمی / اداری / محاوره / علمی — classifies the deliverable, not the request tone; asks when stakes are high |
-| **De-AI-ing (humanizer-fa)** | 18 Persian AI-tell patterns with before/after fixes، مکانیزم زیربنایی، و گزارش ریتم جمله |
+| **Translation EN→FA** | Fidelity-first workflow, 62 machine-Persian rules with published-translation exemplars, review lenses with back-translation, hedge-strength table for science/medicine/law |
+| **Translation FA→EN** | «او» without gender, respect plurals, taarof by function, tense and aspect, Jalali dates |
+| **Answering in Persian** | Register mirroring, lines that render right-to-left in chat, toman vs rial, terms with English at first use |
+| **Lexicon + lookup** | Idiom/collocation banks; `scripts/lookup.py` prints only the candidates that occur in your text |
+| **Localization** | JSON/PO/XLIFF strings, placeholders and bidi isolates, CLDR plurals, subtitles |
+| **De-AI-ing (humanizer-fa)** | 20 Persian AI-tell patterns with before/after fixes، مکانیزم زیربنایی، و گزارش ریتم جمله |
 | **Orthography** | نیم‌فاصله (ZWNJ)، ی/ک فارسی، اعداد فارسی، «گیومه»، کسره‌ی اضافه، **هکسره** |
 | **Cleanup toolkit** | paknevis + davat merged: `--edit`, `--preset persian`, spell-check against a 453K-word frequency dictionary — zero dependencies |
-| **RTL documents** | Word/docx (START-not-RIGHT, `bidi`, `cs` fonts), pagination (keepNext, cantSplit, no blank pages), PDF verification, PowerPoint, HTML/CSS/email, Excel (`rightToLeft`), images (PIL raqm) |
+| **RTL documents** | Word/docx (START-not-RIGHT, `bidi`, `cs` fonts, ready-made `docx_rtl.py` helpers), pagination (keepNext, cantSplit, no blank pages), PDF verification (incl. reversed/unshaped letter detection against the source text), PowerPoint, HTML/CSS/email, Excel (`rightToLeft`), images (PIL raqm) |
 | **Academic** | نگارش علمی: structure, citations without fabrication, formulas/stats LTR |
 | **Content craft** | POV discipline، آموزش vs تبلیغ، الگوهای بدنه، وفاداری به منبع |
 | **Social channels** | تلگرام و اینستاگرام: قالب، هوک، کاروسل، ریلز، استوری، کپشن، بازطراحی |
@@ -94,6 +99,22 @@ After editing SKILL.md or references, regenerate the single-file edition:
 
 ## Version history
 
+- **1.6.0** — translation and localization, adapted from
+  [persian-skill](https://github.com/Mojtaba-Alehosseini/persian-skill) by
+  Mojtaba Alehosseini (MIT, see `THIRD_PARTY_NOTICES.md`). New references:
+  `translation.md` (English → Persian: fidelity-first workflow, 62 rules from
+  published translations, review lenses), `translation-fa-en.md`,
+  `chat-answers.md`, `lexicon.md` (idioms, collocations, hedge strength) and
+  `localization.md` (app strings, placeholders, subtitles). New scripts:
+  `lookup.py` with idiom/term banks, and `docx_rtl.py` (ready-made RTL
+  python-docx helpers). `verify_pdf.py` now catches reversed or unshaped
+  Persian (`--source`, common-word check) and renders page 1 (`--png`);
+  `verify_docx.py` warns on Persian tables without `bidiVisual`, bold without
+  `bCs`, `w:lang` not fa-IR, Latin-only complex-script fonts and footnotes
+  without bidi. `persianize_styles()` now sets `fa-IR`. New AI tells T19–T20
+  (English function-word calques, register slips), a short portable prompt in
+  `portable/`, and 14 translation/display/safety evals. Fixed #7's tests to
+  place section `<w:bidi/>` in schema order.
 - **1.5.0** — native Word equations from LaTeX (`<m:oMath>` / `<m:oMathPara>`).
   Writing raw `$x^2$` into a `.docx` leaves literal dollar signs, and plain
   Unicode math inside an RTL paragraph lets bidi reverse operators and
@@ -222,6 +243,10 @@ AI-tell patterns adapted for Persian from Wikipedia's
 ["Signs of AI writing"](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing)
 via the [humanizer](https://github.com/blader/humanizer) skill. E-E-A-T and
 quality-gate principles adapted from [claude-seo](https://github.com/AgriciDaniel/claude-seo).
+
+Translation, lexicon, localization and parts of the Word/PDF checks adapted from
+[persian-skill](https://github.com/Mojtaba-Alehosseini/persian-skill) by Mojtaba
+Alehosseini (MIT) — see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Code contributors: [@yousefi-abolfazl](https://github.com/yousefi-abolfazl)
 (LaTeX → Word OMML equations), [@smrh1379](https://github.com/smrh1379)

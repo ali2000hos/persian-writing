@@ -124,8 +124,14 @@ class TestLatexToOmml(unittest.TestCase):
         szCs = OxmlElement("w:szCs")
         szCs.set(qn("w:val"), "22")
         rPr.append(szCs)
+        lang = OxmlElement("w:lang")
+        lang.set(qn("w:bidi"), "fa-IR")
+        rPr.append(lang)
         st.element.get_or_add_pPr().append(OxmlElement("w:bidi"))
-        doc.sections[0]._sectPr.insert(0, OxmlElement("w:bidi"))
+        doc.sections[0]._sectPr.insert_element_before(
+            OxmlElement("w:bidi"),
+            "w:rtlGutter", "w:docGrid", "w:printerSettings", "w:sectPrChange",
+        )
 
         # Inline equation inside RTL Persian paragraph
         p = doc.add_paragraph()
@@ -160,8 +166,14 @@ class TestLatexToOmml(unittest.TestCase):
         rPr.append(rF)
         rPr.append(OxmlElement("w:rtl"))
         rPr.append(OxmlElement("w:szCs"))
+        lang = OxmlElement("w:lang")
+        lang.set(qn("w:bidi"), "fa-IR")
+        rPr.append(lang)
         st.element.get_or_add_pPr().append(OxmlElement("w:bidi"))
-        doc.sections[0]._sectPr.insert(0, OxmlElement("w:bidi"))
+        doc.sections[0]._sectPr.insert_element_before(
+            OxmlElement("w:bidi"),
+            "w:rtlGutter", "w:docGrid", "w:printerSettings", "w:sectPrChange",
+        )
 
         p1 = doc.add_paragraph()
         p1._p.get_or_add_pPr().append(OxmlElement("w:bidi"))

@@ -1,0 +1,69 @@
+# glossary.tsv  -  EN term -> natural Persian. Candidates: use one only where its SENSE fits.
+# Columns: EN <TAB> FA <TAB> SENSE <TAB> NOTE <TAB> MATCH (optional regex used instead of EN).
+# Standard terms are the default. House-style coinages are opt-in and named in NOTE only.
+# Extend with Wiktionary (kaikki, CC-BY-SA) + English-Persian Word DB - see THIRD_PARTY_NOTICES.md at the repo root.
+business partner	شریک تجاری		not «شریک کاری» (P4)
+business	کسب‌وکار	commerce, as a topic	"none of your business" is «به تو ربطی ندارد»; not «تجارت» (P7)	(?<!your )(?<!own )\bbusiness(?:es)?\b
+smoking room	اتاق سیگار / اتاق دخانیات		«اتاق سیگار» is the word on signs; «اتاق دخانیات» is literary (P7)
+the lights went out	برق رفت	a power cut	lights switched off on purpose or on a stage: «چراغ‌ها خاموش شد» (P12)	\bthe (?:lights|power) (?:went|had gone|goes) out\b
+comic books	کتاب کمیک / کتاب مصور		«کمیک» is established; not «طنز» (P33)
+grim	گرفته / عبوس	a face or a mood	grim news or numbers: «تلخ / ناگوار» (P4)
+graduate dormitory	خوابگاه دانشجویان تحصیلات تکمیلی		(P33)
+artichoke	کنگر فرنگی / آرتیشو		plain «کنگر» is a different plant (P23)
+plum	آلو	the fruit	«آلوچه» only for the small sour kind (P23)
+recital	شعرخوانی	a poetry recital	a music recital: «رسیتال / اجرا» (P14)
+cargo vessel	کشتی باری
+arranged marriage	ازدواج سنتی
+landlady	صاحب‌خانه
+born-again	نوکیش / تازه‌ایمان	a religious convert	«دوآتشه» only for "zealous"
+omen	نشانه / فال		"bad omen": «بدشگون / بدیمن»
+appointment	قرار / وقت	a meeting (قرار) or a doctor's slot (وقت)	a job appointment: «انتصاب»
+schedule	برنامه / زمان‌بندی
+issue	مسئله / موضوع	a problem or a topic	a magazine issue: «شماره»; to issue a permit: «صادر کردن»
+challenge	چالش / دشواری	a real difficulty	as filler it is an AI tell; often plain «مشکل / سختی» is better
+community	جامعه	society, a group	a local community: «محله / اهالی»
+neighborhood	محله
+downtown	مرکز شهر
+suburb	حومه
+commute	رفت‌وآمد
+deadline	مهلت / ضرب‌الاجل
+budget	بودجه		"on a budget" is an idiom (see idioms.tsv)
+mortgage	وام مسکن
+insurance	بیمه
+refund	استرداد وجه / برگشت پول / عودت وجه		not «بازپرداخت»: that is the repayment of a loan
+receipt	رسید	a proof of payment	not «فاکتور»: that is an invoice
+grocery store	خواروبارفروشی / سوپرمارکت
+sidewalk	پیاده‌رو
+wine	شراب		keep it: do not soften to «نوشیدنی»
+red wine	شراب قرمز
+beer	آبجو
+liquor	مشروب
+whiskey	ویسکی
+cognac	کنیاک
+champagne	شامپاین
+gin	جین	the drink
+vodka	ودکا
+pork	گوشت خوک		keep it: do not soften to plain «گوشت»
+bacon	بیکن
+ham	ژامبون خوک	the meat	plain «ژامبون» in Iran usually means chicken or beef cold cuts
+artificial intelligence	هوش مصنوعی		standard term; house-style coinage «هوشواره» is opt-in
+AI	هوش مصنوعی		house-style coinage «هوشواره» is opt-in
+machine learning	یادگیری ماشین
+large language model	مدل زبانی بزرگ
+quote	نقل‌قول	a quotation	a price quote: «پیش‌فاکتور / برآورد قیمت»; the neologism «گفتاورد» is opt-in
+transportation	حمل‌ونقل / ترابری		«ترابری» is the official term, «حمل‌ونقل» the common one
+transaction	تراکنش	banking
+transgender	تراجنسیتی		accepted term
+context	بافت / زمینه		«بافتار» in linguistics; use with ezafe
+impression	برداشت / تأثیر		"first impression": «برداشت اول»; avoid «انطباع» in modern prose
+insecure	بی‌اعتمادبه‌نفس / ناامن	a person (بی‌اعتمادبه‌نفس) or a system or place (ناامن)	not «نامطمئن» for the emotional sense
+lifestyle	سبک زندگی		literary alternative: «زیست‌شیوه»
+Christian	مسیحی		«عیسوی» is archaic
+manipulator	فریبکار / سلطه‌گر	a person who manipulates others
+sugarcoat	لاپوشانی کردن / شیرین جلوه دادن		house-style coinage «شکرپیچ» is opt-in
+situationship	رابطهٔ بی‌تعریف / رابطهٔ نیمه‌جدی		no standard term; the coinage «شبه‌رابطه» is opt-in
+sapiosexual	کسی که هوش برایش جذاب‌ترین ویژگی است		descriptive; the coinage «هوش‌محرک» is opt-in
+military assets	تجهیزات نظامی / توان نظامی	equipment, ships, aircraft	«ادوات نظامی» in formal news
+wit	شوخ‌طبعی / ظرافتِ کلام / حاضرجوابی	humour, finesse with words, quick replies	not «بدیهه»: that is improvisation
+grown-ups	آدم‌بزرگ‌ها	in The Little Prince	the canonical rendering in its Persian translations	\bgrown-?ups\b
+tame	اهلی کردن	in The Little Prince	the canonical rendering in its Persian translations	\btam(?:e|es|ed|ing)\b

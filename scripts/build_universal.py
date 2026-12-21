@@ -16,6 +16,11 @@ OUT = ROOT / 'universal' / 'persian-writing-universal.md'
 PARTS = [
     ('writing-style.md',    'Writing style: registers & de-AI-ing'),
     ('orthography.md',      'Orthography (نگارش و رسم‌الخط)'),
+    ('chat-answers.md',     'Answering in Persian'),
+    ('translation.md',      'Translation: English → Persian'),
+    ('translation-fa-en.md', 'Translation: Persian → English'),
+    ('lexicon.md',          'Lexicon: idioms, terms, hedges'),
+    ('localization.md',     'Localization: app strings & subtitles'),
     ('content-structures.md', 'Content craft: POV, structure, honesty'),
     ('academic.md',         'Academic writing (نگارش علمی)'),
     ('social-channels.md',  'Social channels: Telegram & Instagram'),
@@ -41,7 +46,7 @@ knowledge, or an attached document, with an instruction like:
 Two adaptations for this edition:
 
 1. **Scripts become checklists.** The full package ships Python scripts
-   (`persian_cleanup.py`, `fa_lint.py`, `verify_pdf.py`). Where the text says
+   (`persian_cleanup.py`, `fa_lint.py`, `verify_pdf.py`, `lookup.py`). Where the text says
    to run them, an AI without code execution applies the same rules manually —
    they are all stated in prose in the Orthography and Writing-style parts.
    An AI WITH code execution should get the full package instead.
@@ -79,7 +84,7 @@ def rewire_paths(text: str) -> str:
         text = text.replace(f'`{fname}`', f'the «{title}» part')
     text = text.replace('`references/cleanup/paknevis-rules.md` + `usage-patterns.md`',
                         'the Orthography part (script docs ship with the full package)')
-    text = re.sub(r'`?scripts/(persian_cleanup|fa_lint|verify_docx|verify_pdf|latex_to_omml|install_fonts|download_fonts|build_universal)\.(py|sh)`?',
+    text = re.sub(r'`?scripts/(persian_cleanup|fa_lint|verify_docx|verify_pdf|latex_to_omml|lookup|docx_rtl|install_fonts|download_fonts|build_universal)\.(py|sh)`?',
                   r'the \1 script (full package; chat-only AIs apply the equivalent rules manually)',
                   text)
     return text
