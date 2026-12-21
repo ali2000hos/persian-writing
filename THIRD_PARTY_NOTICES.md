@@ -1,5 +1,15 @@
 # Third-party notices
 
+## Downstream fork of this project (MIT, copyright persian-writing contributors)
+
+v1.7.0 adapts text and code from an MIT-licensed downstream fork of this
+repository, under this repository's own license and copyright line:
+`references/imla-academy.md`, `references/neutral-documentation.md`,
+`references/locale.md`, `references/market-copy.md`, `references/styles.md`,
+orthography.md §4.1, translation.md P65–P68, the `--translationese`, `--json`,
+`--style` and tatweel checks in `scripts/fa_lint.py` with their tests, and three
+evals. Product-specific parts (its own font, defaults and naming) were not taken.
+
 ## persian-skill — Mojtaba Alehosseini (MIT)
 
 https://github.com/Mojtaba-Alehosseini/persian-skill

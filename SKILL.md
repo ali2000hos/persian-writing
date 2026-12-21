@@ -17,7 +17,7 @@ description: >
   مقاله, پایان‌نامه, سئو, کپشن, Vazirmatn — even if the user never mentions
   this skill.
 metadata:
-  version: 1.6.0
+  version: 1.7.0
 license: MIT (bundled fonts under SIL OFL)
 compatibility: >
   Any agent that reads Markdown skills (Claude, Claude Code, Cursor, Codex,
@@ -51,6 +51,11 @@ read the reference file for your output format before generating anything.
 | Answer, explain or chat in Persian (no file, no translation) | `references/chat-answers.md` |
 | "What's the Persian for X", idioms, terms, hedges in science/law | `references/lexicon.md` + `scripts/lookup.py` |
 | App strings, JSON/PO/XLIFF files, subtitles (.srt) | `references/localization.md` |
+| User names a style: خودمونی / معمولی / رسمی | `references/styles.md` |
+| Spelling (املا): Academy rules, hamza, joined/separate, homophone traps | `references/imla-academy.md` |
+| Docs, user guides, README, help center, UI strings, error messages | `references/neutral-documentation.md` |
+| Dates (شمسی), prices (تومان/ریال), numbers, separators, weekend, address form | `references/locale.md` |
+| Product pages, ads, offers, app UI, payment/OTP/delivery microcopy | `references/market-copy.md` + `seo-copywriting.md` |
 | Academic: paper, thesis, report, مقاله/پایان‌نامه | `references/academic.md` |
 | Educational/technical content, docs, product pages, how-to | `references/content-structures.md` |
 | Telegram, Instagram, captions, carousels, reels, stories | `references/social-channels.md` |
@@ -140,7 +145,7 @@ Full guide in `references/writing-style.md`. The core moves:
 
 ## Translation and answering: the five-second summary
 
-Full rules in `references/translation.md` (English → Persian, 62 rules with
+Full rules in `references/translation.md` (English → Persian, 66 rules with
 examples), `references/translation-fa-en.md` and `references/chat-answers.md`.
 
 1. **Fidelity outranks style (P59).** Add nothing, drop nothing, soften nothing:
@@ -182,7 +187,11 @@ Full rules in `references/orthography.md`. These apply to every deliverable:
    Test by substituting «است»; if the sentence breaks, you need a kasre.
    Iranians treat this error as a mark of carelessness — orthography.md §5.1.
 5. **No em/en dashes** in Persian prose — use «،» or restructure.
-6. **Never letter-space Persian** (it breaks letter joining), never fake bold/italic.
+6. **Never letter-space Persian** (it breaks letter joining), never fake bold/italic,
+   no کشیده (ـ) inside words. To mark what matters inside a sentence (a key
+   term, a button name, a title), use «گیومه», not bold — orthography.md §4.1.
+   Spelling questions (hamza, joined/separate, سپاس‌گزار vs قانون‌گذار):
+   imla-academy.md.
 7. **Never start a Persian line with a Latin word.** Chat apps, GitHub, Telegram
    and most editors set each paragraph's direction from its FIRST letter, so
    «React یک کتابخانه است.» renders left-to-right — wrong alignment, the period
@@ -201,6 +210,8 @@ python3 scripts/persian_cleanup.py --edit --in text.md --out text.md
 # 2. LINT: report what still needs contextual judgment (dashes, میشود forms,
 #    fake tanvin, register issues) — fix these by hand
 python3 scripts/fa_lint.py --check text.md
+#    options: --translationese (مورد…قرار، توسط، بر روی، نمودن), --json,
+#    --style khodemooni|mamooli|rasmi (را/رو and verb forms vs a named style)
 ```
 
 `--edit` is safe on structured files. Fenced code blocks, inline code and table
@@ -329,6 +340,11 @@ persian-writing/
 │   ├── chat-answers.md         ← answering in Persian: register, display, conventions
 │   ├── lexicon.md              ← idioms, collocations, hedge-strength table
 │   ├── localization.md         ← app strings, JSON/PO, placeholders, subtitles
+│   ├── styles.md               ← named styles: خودمونی / معمولی / رسمی
+│   ├── imla-academy.md         ← Academy spelling (دستور خط), hamza, homophone traps
+│   ├── neutral-documentation.md ← plain docs, UI strings, error messages
+│   ├── locale.md               ← Solar Hijri dates, تومان/ریال, separators, تعارف
+│   ├── market-copy.md          ← claims check, payment/OTP/delivery microcopy
 │   ├── academic.md             ← نگارش علمی: papers, theses, citations, formulas
 │   ├── orthography.md          ← ZWNJ, characters, digits, punctuation, ezafe
 │   ├── cleanup/                ← paknevis rules, davat API, usage patterns

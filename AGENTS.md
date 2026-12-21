@@ -37,7 +37,8 @@ verification. Bundled Vazirmatn and Lalezar fonts (SIL OFL).
 
 - `SKILL.md` — entry point (YAML frontmatter + core rules + routing)
 - `references/` — depth: writing-style, orthography, translation,
-  translation-fa-en, chat-answers, lexicon, localization, academic,
+  translation-fa-en, chat-answers, lexicon, localization, styles,
+  imla-academy, neutral-documentation, locale, market-copy, academic,
   seo-copywriting, fonts, docx-pdf, pptx, html-css, format-skills-fa,
   cleanup/ (paknevis+davat docs)
 - `scripts/` — persian_cleanup.py, fa_lint.py, verify_docx.py, verify_pdf.py,

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-fa_lint.py — LINT Persian text: report orthography and register issues.
+fa_lint.py, LINT Persian text: report orthography and register issues.
 
 Primary role is the --check report: it finds problems that need contextual
 judgment (em dashes, attached میشود forms, fake tanvin, stacked !!) that
@@ -10,6 +10,8 @@ safe subset plus tanvin restoration (لطفا → لطفاً).
 
 Usage:
   python3 fa_lint.py --check file.txt [file2.md ...]   # report issues (default)
+  python3 fa_lint.py --check --translationese file.txt # also flag translation-style patterns
+  python3 fa_lint.py --check --json file.txt           # machine-readable report on stdout
   python3 fa_lint.py --fix file.txt                     # apply SAFE fixes in place
   python3 fa_lint.py --fix --aggressive file.txt        # also riskier fixes
   python3 fa_lint.py --fix --digits file.txt            # also convert digits
@@ -25,7 +27,7 @@ Aggressive fixes (--aggressive):
   * " تر/ترین" → ‌تر/‌ترین   (rare false positives: «تر و تازه»)
   * "quoted Persian" → «quoted Persian»
 
-Report-only (never auto-fixed — need human/context judgment):
+Report-only (never auto-fixed, need human/context judgment):
   * bidi-start: a Persian line opening with a Latin word (renders LTR),
   * em/en dashes, ة, tanvin-on-Persian words (گاهاً…), attached می (میشود),
     stacked !!, ASCII digits (unless --digits)
@@ -58,6 +60,21 @@ def _is_coord_comparative(tail: str) -> bool:
 
 ISSUES = []
 CURRENT_TOKENS = []
+TRANSLATIONESE = False   # set by --translationese
+
+# Translationese / fossil-register patterns (advisory, never auto-fixed)
+TRANSLATIONESE_RULES = [
+    (re.compile(r'مورد\s+(?:[آ-ی\u200c]+\s+)?قرار\s+(?:گرف|داد|می‌گ|می‌د|بگ|نگ)'),
+     '«مورد … قرار گرفتن/دادن» → فعل ساده («استفاده شد»، «بررسی کردیم»)'),
+    (re.compile(r'\bتوسط\b'),
+     '«توسط» (passive agent) → active sentence or «به‌دست»/«از طرف»'),
+    (re.compile(r'\bبر روی\b'), '«بر روی» → «روی»'),
+    (re.compile(r'\bبه منظور\b'), '«به منظور» → «برای»'),
+    (re.compile(r'\bدر خصوص\b'), '«در خصوص» → «درباره‌ی»'),
+    (re.compile(r'\b[آ-ی]*نمود(?:ن|ه|ند|ید|یم)?\b'), '«نمود/نمودن» → «کرد/کردن»'),
+    (re.compile(r'در پایان روز'), 'calque of "at the end of the day" → «آخرش» / «در نهایت»'),
+]
+TATWEEL_RE = re.compile(r'[آ-ی]\u0640+[آ-ی]')
 
 def record(kind, line_no, snippet, suggestion):
     if CURRENT_TOKENS:
@@ -136,7 +153,7 @@ def find_hekasre(text):
     """Return [(matched_text, suggestion, tier)] for probable هکسره errors.
 
     Tier A (high confidence): «Xه» is not a word at all while «X» is, and it sits
-    before another word — so the ه can only be a misplaced ezafe.
+    before another word, so the ه can only be a misplaced ezafe.
     Tier B (medium): «Xه» exists but is far rarer than «X», and a pronoun follows.
     Precision is favoured over recall: a lint that cries wolf gets ignored.
     """
@@ -314,6 +331,11 @@ def _neighbours(line, idx, length=1):
     right = line[idx + length:].split()
     return (left[-1] if left else ''), (right[0] if right else '')
 
+STYLE = 'auto'  # auto (default: no را/رو check) | khodemooni | mamooli | rasmi
+RA_RE = re.compile(r'(?<![\u0600-\u06FF])را(?![\u0600-\u06FF])')
+RO_RE = re.compile(r'(?<![\u0600-\u06FF])رو(?![\u0600-\u06FF])')
+
+
 def check_remaining(text):
     ignored = _lint_ignored_lines(text)
     # bidi-start only matters in a Persian document. In an English guide that
@@ -335,19 +357,30 @@ def check_remaining(text):
                    'Telegram. Start with a Persian word («کتابخانه‌ی React…»), or '
                    'run persian_cleanup.py --bidi for plain-text output')
         # Dashes are flagged only INSIDE Persian prose. In a bilingual document
-        # an em dash usually joins a term to its gloss («ZWNJ — نیم‌فاصله») or
+        # an em dash usually joins a term to its gloss («ZWNJ, نیم‌فاصله») or
         # sits in an English sentence that happens to quote one Persian word;
         # both are correct English typography. Requiring Persian on both sides
         # targets the actual fault without forcing the English prose to degrade.
-        for ch, name in [('—', 'em dash'), ('–', 'en dash')]:
+        for ch, name in [('\u2014', 'em dash'), ('–', 'en dash')]:
             for m in re.finditer(re.escape(ch), line):
                 left, right = _neighbours(line, m.start())
                 if _is_fa_word(left) and _is_fa_word(right):
                     record('dash', i, line, f'{name}: replace with «،»/«؛»/() or restructure')
                     break
+        if TATWEEL_RE.search(line):
+            record('tatweel', i, line, 'کشیده (ـ) inside a word: remove it (fake bold/justify)')
+        if TRANSLATIONESE:
+            for rx, msg in TRANSLATIONESE_RULES:
+                if rx.search(line):
+                    record('translationese', i, line, msg)
         if 'ة' in line:
             record('arabic-teh', i, line, 'ة: use ه/هٔ unless quoting Arabic')
-        for m in ATTACHED_MI.finditer(line):
+        if STYLE in ('mamooli', 'rasmi'):
+            if RO_RE.search(line):
+                record('style', i, line, 'رو in معمولی/رسمی style → را (or check: رو = روی/face)')
+        elif STYLE == 'khodemooni' and RA_RE.search(line):
+            record('style', i, line, 'را in خودمونی style → رو (or pass --style mamooli/rasmi)')
+        for m in (ATTACHED_MI.finditer(line) if STYLE != 'khodemooni' else ()):
             record('attached-mi', i, line, f'{m.group(0)}: formal register needs می‌{m.group(0)[2:]}')
         scratch = line
         for bad in sorted(TANVIN_FA, key=len, reverse=True):
@@ -361,7 +394,7 @@ def check_remaining(text):
             record('multi-bang', i, line, 'one ! maximum')
         for m in re.finditer(r'\b(می‌گردد|می‌گردند|گردید(?:ه است)?|گردیدند)\b', line):
             record('bureaucratic-verb', i, line,
-                   f'{m.group(0)}: fossil register — use می‌شود/شد (unless گردیدن = چرخیدن)')
+                   f'{m.group(0)}: fossil register, use می‌شود/شد (unless گردیدن = چرخیدن)')
         for hit, fix, tier in find_hekasre(line):
             conf = 'likely' if tier == 'A' else 'possible'
             record('hekasre', i, line,
@@ -369,9 +402,9 @@ def check_remaining(text):
         # reverse هکسره: explicit kasre where the «است» clitic belongs
         for m in re.finditer(r'([آ-ی]{2,})ِ\s*(?=[.!؟\n]|$)', line):
             record('hekasre', i, line,
-                   f'«{m.group(0).strip()}» ends a clause with a kasre — predicate «است» '
+                   f'«{m.group(0).strip()}» ends a clause with a kasre, predicate «است» '
                    f'is written «{m.group(1)}ه» (خوبه), not with ـِ')
-        # Latin punctuation counts as an error when a PERSIAN word carries it —
+        # Latin punctuation counts as an error when a PERSIAN word carries it,
         # not when Persian merely follows an English clause that ended in a
         # comma. End of line still counts («چطوری?» is the classic case) but
         # only on a Persian line, or every English sentence that happens to
@@ -388,7 +421,7 @@ def check_remaining(text):
         if re.search(r'\b(ن?می) ' + FA_LETTER, line):
             record('zwnj-mi', i, line, 'می + space → می + ZWNJ (نیم‌فاصله)')
         if re.search(r'(' + FA_LETTER + r') ها\b', line):
-            record('zwnj-ha', i, line, 'plural ها: use ZWNJ (کتاب‌ها) — ignore if emphasis particle')
+            record('zwnj-ha', i, line, 'plural ها: use ZWNJ (کتاب‌ها), ignore if emphasis particle')
         if re.search(r'(' + FA_LETTER + r'{2,}) ترین\b', line):
             record('zwnj-tar', i, line, 'comparative ترین: use ZWNJ (بزرگ‌ترین)')
         for m in re.finditer(r'(' + FA_LETTER + r'{2,})\s+تر\b', line):
@@ -412,7 +445,7 @@ def check_remaining(text):
                 break
 
 def rhythm_report(text):
-    """Editorial hints about sentence rhythm — NOT an AI-detector score.
+    """Editorial hints about sentence rhythm, NOT an AI-detector score.
 
     Measured on real Persian samples: an AI-sounding page and its humanised
     rewrite scored CV 0.39 vs 0.65, so uniform sentence length is a genuine
@@ -426,7 +459,7 @@ def rhythm_report(text):
     lengths = [len(s.split()) for s in fa_sents]
     out = []
     if len(lengths) < 8:
-        return [('too-short', f'{len(lengths)} sentences — rhythm needs ~8+ to mean anything')]
+        return [('too-short', f'{len(lengths)} sentences, rhythm needs ~8+ to mean anything')]
     mean = stats.mean(lengths)
     cv = stats.pstdev(lengths) / mean if mean else 0
     short = sum(1 for x in lengths if x < 8)
@@ -435,7 +468,7 @@ def rhythm_report(text):
                             f'variation {cv:.2f} | range {min(lengths)}–{max(lengths)}'))
     if cv < 0.35:
         out.append(('uniform-rhythm',
-                    f'variation {cv:.2f} is low — sentences sit in a narrow band, which is '
+                    f'variation {cv:.2f} is low, sentences sit in a narrow band, which is '
                     f'what makes prose feel machine-flat. Break one long sentence in two, '
                     f'or let one land short.'))
     if short == 0:
@@ -446,7 +479,7 @@ def rhythm_report(text):
     if long_ == 0 and mean < 20 and not is_technical:
         out.append(('no-long-sentence',
                     'every sentence is short-to-medium. One longer, flowing sentence adds '
-                    'range — uniformity in either direction reads as generated.'))
+                    'range, uniformity in either direction reads as generated.'))
     starts = [s.split()[0] for s in fa_sents if s.split()]
     if starts and len(set(starts)) < len(starts) * 0.6:
         rep = max(set(starts), key=starts.count)
@@ -459,7 +492,7 @@ def rhythm_report(text):
         pcv = stats.pstdev(plen) / stats.mean(plen)
         if pcv < 0.2:
             out.append(('uniform-paragraphs',
-                        f'paragraphs are all about the same size ({pcv:.2f} variation) — '
+                        f'paragraphs are all about the same size ({pcv:.2f} variation), '
                         f'real sections differ in weight because real ideas do.'))
     return out
 
@@ -474,8 +507,19 @@ def main():
     ap.add_argument('--digits', action='store_true', help='with --fix: ASCII → Persian digits')
     ap.add_argument('--rhythm', action='store_true',
                     help='report sentence-rhythm hints (uniform length, missing short/long '
-                         'sentences, repeated openings) — editorial guidance, not a score')
+                         'sentences, repeated openings), editorial guidance, not a score')
+    ap.add_argument('--style', choices=['auto', 'khodemooni', 'mamooli', 'rasmi'], default='auto',
+                    help='named style to check را/رو and می consistency against: khodemooni '
+                         '(colloquial), mamooli (standard written), rasmi (formal); default auto '
+                         'checks neither را/رو nor colloquial verb forms')
+    ap.add_argument('--translationese', action='store_true',
+                    help='also report translation-style patterns (مورد…قرار، توسط، بر روی، نمود…)')
+    ap.add_argument('--json', action='store_true',
+                    help='print issues as JSON on stdout (machine-readable report)')
     args = ap.parse_args()
+    global STYLE, TRANSLATIONESE
+    STYLE = args.style
+    TRANSLATIONESE = args.translationese
 
     exit_code = 0
     global CURRENT_TOKENS
@@ -509,7 +553,7 @@ def main():
             label = 'remaining (need manual/contextual fixes)'
         else:
             check_remaining(masked)
-            # Also surface what --fix WOULD change — but blank out suppressed
+            # Also surface what --fix WOULD change, but blank out suppressed
             # lines first, or a deliberate error example keeps advertising a
             # fix that must never be applied to it.
             ignored = _lint_ignored_lines(masked)
@@ -534,6 +578,11 @@ def main():
                 print(f'    L{ln}: {snip}\n        → {sug}', file=sys.stderr)
             if len(items) > 5:
                 print(f'    … {len(items)-5} more', file=sys.stderr)
+        if args.json:
+            import json
+            print(json.dumps({'file': path, 'issues': [
+                {'kind': k, 'line': ln, 'text': sn, 'suggestion': sg}
+                for k, ln, sn, sg in ISSUES]}, ensure_ascii=False))
         if ISSUES:
             exit_code = 1
     sys.exit(exit_code)

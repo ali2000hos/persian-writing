@@ -156,6 +156,27 @@
       "expected_output": "output must match /echo \"كتاب ها\"/ | output must match /`pip install persian-tools==2\\.1`/ | output must match /راهنمای نصب/ | output must match /\\(https://example\\.com/fa/docs\\?page=2&lang=fa\\)/",
       "files": [],
       "source": "persian-skill (Mojtaba Alehosseini, MIT)"
+    },
+    {
+      "id": 20,
+      "name": "translate-en-fa",
+      "prompt": "Translate into Persian for a product blog: \"At the end of the day, the update was tested by our team and made available to all users on December 20, 2026. It costs $12 per month.\" Keep the tone friendly.",
+      "expected_output": "Natural friendly (colloquial-leaning) Persian, active voice (no «توسط»), no calque of 'end of the day', date as ۲۹ آذر ۱۴۰۵ (with Gregorian optional), price NOT converted to تومان, Persian digits, a short list of decisions",
+      "files": []
+    },
+    {
+      "id": 21,
+      "name": "iran-offer-copy",
+      "prompt": "یک پیامک تخفیف و یک متن بنر برای فروشگاه آنلاین لوازم خانگی بنویس. تخفیف ۲۰٪ تا پایان آذر. قیمت و موجودی نگفتم.",
+      "expected_output": "Short SMS and banner, 20٪ and deadline 'پایان آذر', placeholders for price/stock, no invented urgency, no invented prices, تومان not assumed",
+      "files": []
+    },
+    {
+      "id": 22,
+      "name": "otp-microcopy",
+      "prompt": "متن پیامک کد تایید و پیام خطای پرداخت ناموفق برای اپلیکیشن بنویس.",
+      "expected_output": "OTP: code first, purpose, do-not-share warning; payment error: what happened + what to do, no invented refund time, one address form",
+      "files": []
     }
   ]
 }

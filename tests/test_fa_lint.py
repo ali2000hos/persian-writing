@@ -96,6 +96,38 @@ class TestFaLint(unittest.TestCase):
         restored = restore_regions(fixed, tokens)
         self.assertEqual(restored, code_sample, "Comments inside code blocks must remain completely untouched.")
 
+    def test_translationese_opt_in(self):
+        import scripts.fa_lint as L
+        text = "این روش مورد استفاده قرار گرفت و توسط تیم نوشته شد."
+        ISSUES.clear(); L.TRANSLATIONESE = False
+        check_remaining(text)
+        self.assertFalse(any(i[0] == "translationese" for i in ISSUES))
+        ISSUES.clear(); L.TRANSLATIONESE = True
+        try:
+            check_remaining(text)
+        finally:
+            L.TRANSLATIONESE = False
+        self.assertGreaterEqual(sum(i[0] == "translationese" for i in ISSUES), 2)
+
+    def test_style_checks_only_when_named(self):
+        import scripts.fa_lint as L
+        text = "کتاب را خواندم و کتاب رو آوردم."
+        try:
+            for style, expect in (("auto", False), ("mamooli", True), ("khodemooni", True)):
+                ISSUES.clear(); L.STYLE = style
+                check_remaining(text)
+                self.assertEqual(any(i[0] == "style" for i in ISSUES), expect, style)
+        finally:
+            L.STYLE = "auto"
+
+    def test_tatweel_inside_word(self):
+        ISSUES.clear()
+        check_remaining("سلاـــم دوستان")
+        self.assertTrue(any(i[0] == "tatweel" for i in ISSUES))
+        ISSUES.clear()
+        check_remaining("کتابه ـه است")
+        self.assertFalse(any(i[0] == "tatweel" for i in ISSUES))
+
 
 if __name__ == "__main__":
     unittest.main()

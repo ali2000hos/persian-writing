@@ -23,7 +23,9 @@ the register BEFORE writing, using the procedure below — never by feel.
 ### The detection procedure (apply in this order)
 
 1. **Explicit instruction wins.** «رسمی بنویس»، «خودمونی باشه»، «لحن اداری» —
-   obey it, whatever the document type.
+   obey it, whatever the document type. A style named earlier in the
+   conversation holds until the user changes it. The three named styles
+   (خودمونی، معمولی، رسمی) are defined in `styles.md`.
 2. **Deliverable type, not request tone.** Users type casually: «یه پروپوزال
    واسه مشتری بنویس» is a casual REQUEST for a formal DELIVERABLE. Classify
    the artifact, ignore the register the user typed in. This is the single
@@ -228,7 +230,8 @@ morphology). Use گاهی، دوم اینکه، به‌ناچار. (Real Arabic 
 ### T16. Bold-header bullet lists
 The «**سرعت بالا:** توضیح» list format is ChatGPT furniture. In prose
 deliverables, write paragraphs. Bullets only when the content is truly a list —
-and then plain bullets, no bold-colon headers.
+and then plain bullets, no bold-colon headers. To mark what matters inside
+a sentence, put it in «گیومه» (orthography.md §4.1), not in bold.
 
 ### T17. Sycophantic chat residue
 سؤال بسیار خوبی است!، البته!، خوشحال می‌شوم کمک کنم، امیدوارم مفید بوده باشد —

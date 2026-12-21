@@ -66,7 +66,7 @@ with none of these forms can read as unnatural as a text full of them. P59 is th
 applies to every sentence.
 
 P-numbers are stable IDs used elsewhere in the skill. Never renumber or reuse them. IDs run P1 to
-P64; P27 and P30 were retired, so there are 62 rules. P59 comes first because it governs the rest.
+P68; P27 and P30 were retired, so there are 66 rules. P59 comes first because it governs the rest.
 
 Three parts: the rule catalog, worked EN→FA exemplars, and at the end the liberties that published
 translators took. The liberties keep their P-numbers but are not applied by default. The published
@@ -368,6 +368,34 @@ the same in the whole text.
 - *great-grandfather* → «پدرِ پدربزرگ» (or «جدّ»), not «پدربزرگِ پدربزرگ»
 - *brother-in-law* → «برادرزن»، «برادرشوهر»، «شوهرخواهر» or «باجناق», by who is married to whom
 - Afghan and Persian forms in an English source (*Kaka, Khala, Agha*) stay as «کاکا»، «خاله»، «آغا».
+
+## P65 · Fossil helpers and prepositional bloat
+Officialese that translations inherit from older translated prose. `fa_lint.py --check
+--translationese` flags these.
+- «مورد استفاده قرار گرفت» → «استفاده شد»; «مورد بررسی قرار دادیم» → «بررسی کردیم»
+- «نمودن» → «کردن»; «گردید» → «شد»; «اقدام به ارسال نمود» → «فرستاد»
+- «بر روی» → «روی»; «به منظور» → «برای»; «در خصوص» → «درباره‌ی»
+
+## P66 · English noun stacks: unpack from the right
+*customer data protection policy update* → «به‌روزرسانی سیاست حفاظت از داده‌های مشتریان».
+Start from the last English noun, join with the ezafe, and add «از / برای» where Persian needs a
+relation the English stack only implied.
+
+## P67 · Pronouns the verb already carries
+Persian verbs carry the person: drop «من / ما / او» unless contrast or emphasis needs it
+(«رفتم», not «من رفتم»). Keeping every English pronoun is a translationese marker (P59 allows
+dropping it; it is grammar, not content).
+
+## P68 · Articles and plurals
+*a / the* mostly disappear; use «یک» only when *one* is meant (`writing-style.md` T19). After a
+number the noun stays singular: *three books* → «سه کتاب», never «سه کتاب‌ها».
+
+## Terminology sheet
+For any long text keep one table: English term, chosen Persian term, note. Show it to the user when
+you made a choice they might not share. Product names, code identifiers and on-screen UI labels
+stay as they appear on screen, with a Persian gloss in «گیومه» at first mention if needed.
+Acronyms: the Persian name once, then the Latin acronym: «رابط برنامه‌نویسی کاربردی (API)».
+Never coin a Persian term where the field uses the English word; mark such choices in your note.
 
 ---
 

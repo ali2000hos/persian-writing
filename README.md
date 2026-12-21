@@ -24,11 +24,16 @@ package, for any AI that can read Markdown.
 | Layer | Coverage |
 |---|---|
 | **Register detection** | ۶-step procedure: رسمی / اداری / محاوره / علمی — classifies the deliverable, not the request tone; asks when stakes are high |
-| **Translation EN→FA** | Fidelity-first workflow, 62 machine-Persian rules with published-translation exemplars, review lenses with back-translation, hedge-strength table for science/medicine/law |
+| **Translation EN→FA** | Fidelity-first workflow, 66 machine-Persian rules with published-translation exemplars, review lenses with back-translation, hedge-strength table for science/medicine/law |
 | **Translation FA→EN** | «او» without gender, respect plurals, taarof by function, tense and aspect, Jalali dates |
 | **Answering in Persian** | Register mirroring, lines that render right-to-left in chat, toman vs rial, terms with English at first use |
 | **Lexicon + lookup** | Idiom/collocation banks; `scripts/lookup.py` prints only the candidates that occur in your text |
 | **Localization** | JSON/PO/XLIFF strings, placeholders and bidi isolates, CLDR plurals, subtitles |
+| **Named styles** | خودمونی / معمولی / رسمی on request, checked by `fa_lint.py --style` |
+| **Spelling (املا)** | Persian Academy دستور خط: joined/separate, hamza, tanvin, homophone traps (گذاشتن/گزاردن), Academy vs loanwords |
+| **Plain documentation** | Docs, help center, UI strings and error messages in plain formal Persian; number+noun singular |
+| **Locale** | Solar Hijri dates, تومان/ریال, «٬» and «٫» separators, Thursday–Friday weekend, address form |
+| **Market copy** | Claims check (no invented price, stock, urgency or reviews), payment/OTP/delivery microcopy |
 | **De-AI-ing (humanizer-fa)** | 20 Persian AI-tell patterns with before/after fixes، مکانیزم زیربنایی، و گزارش ریتم جمله |
 | **Orthography** | نیم‌فاصله (ZWNJ)، ی/ک فارسی، اعداد فارسی، «گیومه»، کسره‌ی اضافه، **هکسره** |
 | **Cleanup toolkit** | paknevis + davat merged: `--edit`, `--preset persian`, spell-check against a 453K-word frequency dictionary — zero dependencies |
@@ -99,6 +104,17 @@ After editing SKILL.md or references, regenerate the single-file edition:
 
 ## Version history
 
+- **1.7.0** — spelling, documentation, locale and market copy. New
+  references: `imla-academy.md` (Academy دستور خط, hamza, tanvin, homophone
+  traps), `neutral-documentation.md` (plain docs, UI strings, error
+  messages), `locale.md` (Solar Hijri dates, تومان/ریال, separators, weekend,
+  تعارف), `market-copy.md` (claims check, payment/OTP/delivery microcopy) and
+  `styles.md` (خودمونی / معمولی / رسمی as named styles on request; register
+  detection still decides when none is named). «گیومه» marks key terms, UI
+  names and titles inside Persian sentences instead of bold
+  (orthography.md §4.1). Translation rules P65–P68 and a terminology sheet.
+  `fa_lint.py` gains `--translationese`, `--json`, `--style` and a کشیده
+  (tatweel) check. Three new evals.
 - **1.6.0** — translation and localization, adapted from
   [persian-skill](https://github.com/Mojtaba-Alehosseini/persian-skill) by
   Mojtaba Alehosseini (MIT, see `THIRD_PARTY_NOTICES.md`). New references:

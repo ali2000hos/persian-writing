@@ -103,6 +103,43 @@ Rules:
 - Latin fragments inside Persian (brand names, code) keep Latin punctuation
   *inside the fragment*: «افزونه WooCommerce، نسخه‌ی ۹».
 
+### 4.1 «گیومه» for important things
+
+«گیومه» is not only for quotations. In Persian, anything important goes
+inside it. It replaces the bold and italic that English uses inside a
+sentence:
+
+- **Key terms and concepts**, at first or defining mention:
+  این روش را «یادگیری فعال» می‌نامند.
+- **Names of things the reader must find or type**: buttons, menus, tabs,
+  fields, file and section names: روی «ذخیره» بزنید. بخش «تنظیمات» را باز کنید.
+- **Titles** of books, articles, films, projects, products in prose:
+  کتاب «بوف کور»، پروژهٔ «نارنج».
+- **Quoted words and phrases**, and words used as words:
+  واژهٔ «می‌باشد» را به کار نبرید.
+- **The one point a sentence hinges on**, when it must not be missed:
+  پرداخت فقط تا «جمعه» ممکن است.
+
+Rules:
+
+1. The «» stays. When editing or rewriting a text, keep every «» the author
+   put there, and keep the words inside exactly as they are.
+2. Mark sparingly: once per thing (first or most important mention), at most
+   one or two per sentence. Marking everything marks nothing.
+3. No bold or italic for emphasis inside Persian sentences. Bold stays for
+   headings and table headers; never use italic in Persian.
+4. Punctuation goes outside «» unless it belongs to the quoted text:
+   روی «ذخیره» بزنید.
+5. No space inside the marks: «درست»، not « غلط ».
+6. Code, commands, file paths and URLs use `code`, not «».
+7. Nested quotes: use “ ” inside «»: «او گفت “نه” و رفت.»
+
+This rule applies to every register.
+
+Tools: `persian_cleanup.py --edit` keeps every «» and the words inside, and
+turns straight "..." into «...». `--preset persian` is for NLP datasets and
+strips all punctuation, «» included: never run it on text meant for readers.
+
 ## 5. Ezafe (کسره‌ی اضافه)
 
 The unwritten -e linking noun+modifier is usually implicit (کتابِ خوب → کتاب خوب).
