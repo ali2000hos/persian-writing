@@ -141,16 +141,27 @@ sections.push({
 })
 ```
 
-**Setting it is not the same as it being written.** Some docx-js versions
-silently drop `bidi` from section properties, and in python-docx it is easy to
-append `<w:bidi/>` in the wrong position. `<w:bidi/>` must be the FIRST child
-of `<w:sectPr>` (OOXML enforces child order — appended at the end, renderers
-ignore it). Always check the produced file, not your source code:
+**Setting it is not the same as it being written.** `docx-js` (`dolanmiu/docx`)
+omits `bidi` on `SectionProperties`, and in `python-docx` calling `.append()`
+places `<w:bidi/>` after `<w:docGrid/>`. OOXML (`CT_SectPr`, ECMA-376) enforces
+child order: `<w:bidi/>` belongs **after** `<w:textDirection>` (so after
+`headerReference`, `footerReference`, `pgSz`, `pgMar`, `cols`, etc.) and
+**before** `<w:rtlGutter>`, `<w:docGrid>`, `<w:printerSettings>`,
+`<w15:footnoteColumns>`, and `<w:sectPrChange>` — neither first child nor
+appended after `<w:docGrid/>`. Always check the produced file, not your source
+code:
 
 ```bash
-unzip -p output.docx word/document.xml | grep -o '<w:sectPr[^>]*>.\{0,20\}'
-# want: <w:sectPr ...><w:bidi/><w:pgSz .../>
-# a sectPr going straight to <w:pgSz/> means the flag was dropped
+python3 -c "import zipfile, xml.etree.ElementTree as ET
+W = '{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
+with zipfile.ZipFile('output.docx') as z:
+    root = ET.fromstring(z.read('word/document.xml'))
+parent = {c: p for p in root.iter() for c in p}
+for sp in root.iter(W + 'sectPr'):
+    if parent.get(sp) is None or parent[sp].tag != W + 'sectPrChange':
+        print([c.tag.split('}')[-1] for c in sp])"
+# want: ['pgSz', 'pgMar', 'cols', 'bidi', 'docGrid']
+# missing 'bidi', duplicate 'bidi', or 'bidi' before 'pgSz' / after 'docGrid' is invalid
 ```
 
 **What section bidi actually controls** (measured, LibreOffice render):
@@ -166,31 +177,20 @@ Treat section bidi as the safety net, not the mechanism: set it, verify it in
 the XML, AND set the per-paragraph/run/table flags. Belt and braces, because
 each covers what the other misses.
 
-**Patch it post-generation when the library drops it** — language-agnostic,
-works on any .docx from any toolchain:
+**Patch it post-generation when the library omits or misplaces it** — language-agnostic,
+works on any `.docx` from any toolchain:
 
-```python
-import zipfile, re, shutil
-
-def force_section_bidi(docx_path):
-    """Insert <w:bidi/> as the first child of every <w:sectPr>. Idempotent."""
-    tmp = docx_path + '.tmp'
-    zin = zipfile.ZipFile(docx_path)
-    items = {n: zin.read(n) for n in zin.namelist()}
-    zin.close()
-    xml = items['word/document.xml'].decode('utf-8')
-    xml = re.sub(r'(<w:sectPr[^>]*>)(?!<w:bidi/>)', r'\1<w:bidi/>', xml)
-    items['word/document.xml'] = xml.encode('utf-8')
-    with zipfile.ZipFile(tmp, 'w', zipfile.ZIP_DEFLATED) as zout:
-        for n, d in items.items():
-            zout.writestr(n, d)
-    shutil.move(tmp, docx_path)
-    return xml.count('<w:sectPr')
+```bash
+python3 scripts/verify_docx.py output.docx --fix
 ```
 
-Node equivalent if you're in docx-js: same regex over `word/document.xml`
-using `adm-zip` (`zip.readAsText` → replace → `zip.updateFile` → `writeZip`).
-The `(?!<w:bidi/>)` guard keeps it safe to run twice.
+`scripts/verify_docx.py --fix` parses active `<w:sectPr>` elements with
+`xml.parsers.expat` (skipping `<w:sectPrChange>` history), inserts, enables,
+deduplicates, or relocates `<w:bidi/>` into the ECMA-376 slot without
+re-serialising unrelated XML, and rewrites the ZIP with `[Content_Types].xml`
+first. It is idempotent: running it twice on a valid file makes zero edits.
+From Python you can call `scripts.verify_docx.force_section_bidi(items)`
+directly rather than maintaining a separate regex patch.
 
 ### 1.6 Document default styles
 
@@ -545,8 +545,14 @@ def rtl_table(table):
 
 def rtl_section(section):
     sectPr = section._sectPr
-    if sectPr.find(qn('w:bidi')) is None:
-        sectPr.append(OxmlElement('w:bidi'))
+    for existing in sectPr.findall(qn('w:bidi')):
+        sectPr.remove(existing)
+    # ECMA-376 CT_SectPr order; python-docx omits w15 from nsmap, so
+    # verify_docx.py --fix handles w15:footnoteColumns when present.
+    sectPr.insert_element_before(
+        OxmlElement('w:bidi'),
+        'w:rtlGutter', 'w:docGrid', 'w:printerSettings', 'w:sectPrChange',
+    )
 
 def keep_with_next(p):
     pPr = p._p.get_or_add_pPr()

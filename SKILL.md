@@ -239,8 +239,9 @@ then check the PDF:
 ```bash
 # 1. DOCX: package integrity FIRST (a file Word won't open can't be RTL-checked),
 #    then section bidi, jc=right traps, cs fonts, list numbering, heading colors.
-#    --fix repairs missing <w:bidi/>; --sanitize strips the Word-for-Mac template
-#    artifacts python-docx inherits (the classic "file is corrupt" fingerprint).
+#    --fix inserts or relocates <w:bidi/> into ECMA-376 sectPr order; --sanitize
+#    strips the Word-for-Mac template artifacts python-docx inherits (the classic
+#    "file is corrupt" fingerprint).
 python3 scripts/verify_docx.py output.docx --expect-font Vazirmatn --fix --sanitize
 
 # 2. PDF: fallback fonts, blank pages, template leaks, Arabic chars
@@ -248,9 +249,11 @@ python3 scripts/verify_pdf.py output.pdf --expect-font Vazirmatn
 ```
 
 `verify_docx.py` exists because setting an RTL flag and that flag reaching the
-XML are different things: libraries drop `bidi` from section properties, and
-OOXML requires `<w:bidi/>` to be the FIRST child of `<w:sectPr>` — appended
-anywhere else, renderers ignore it. Verify the artifact, never the source code.
+XML are different things: libraries omit `bidi` from section properties, and
+OOXML (`CT_SectPr`) enforces child order — `<w:bidi/>` belongs after
+`<w:textDirection>` and before `<w:rtlGutter>` / `<w:docGrid>` (neither first
+child nor blindly appended after `<w:docGrid>`). Verify the artifact, never
+the source code.
 
 It also guards the package itself: `[Content_Types].xml` must be the first ZIP
 entry, every relationship Target must resolve, every XML part must be
