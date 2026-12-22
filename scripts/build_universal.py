@@ -28,6 +28,7 @@ PARTS = [
     ('market-copy.md',      'Iranian market copy: claims & microcopy'),
     ('iran-forms.md',       'Iranian forms: identifiers & validation'),
     ('content-structures.md', 'Content craft: POV, structure, honesty'),
+    ('reports.md',          'Reports (گزارش، امکان‌سنجی، طرح کسب‌وکار)'),
     ('academic.md',         'Academic writing (نگارش علمی)'),
     ('social-channels.md',  'Social channels: Telegram & Instagram'),
     ('seo-copywriting.md',  'SEO writing & copywriting'),
@@ -90,7 +91,7 @@ def rewire_paths(text: str) -> str:
         text = text.replace(f'`{fname}`', f'the «{title}» part')
     text = text.replace('`references/cleanup/paknevis-rules.md` + `usage-patterns.md`',
                         'the Orthography part (script docs ship with the full package)')
-    text = re.sub(r'`?scripts/(persian_cleanup|fa_lint|verify_docx|verify_pdf|latex_to_omml|lookup|docx_rtl|iran_ids|install_fonts|download_fonts|build_universal)\.(py|sh)`?',
+    text = re.sub(r'`?scripts/(persian_cleanup|fa_lint|verify_docx|verify_pdf|latex_to_omml|lookup|docx_rtl|iran_ids|update_toc|compare_docx|install_fonts|download_fonts|build_universal)\.(py|sh)`?',
                   r'the \1 script (full package; chat-only AIs apply the equivalent rules manually)',
                   text)
     return text

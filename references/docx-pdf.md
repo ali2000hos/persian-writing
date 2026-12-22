@@ -715,6 +715,41 @@ automatically.
 
 ---
 
+### 6.2 Reports: contents list, English footnotes, dates, text check
+
+All in `scripts/docx_rtl.py`, tested through LibreOffice:
+
+```python
+from docx import Document
+from docx_rtl import (persianize_document, add_toc, add_paragraph, fill_paragraph,
+                      add_english_footnote, add_page_number, keep_order)
+doc = persianize_document(Document())
+add_toc(doc)                                          # «فهرست مطالب», Heading 1–3
+h = add_paragraph(doc, "یافته‌ها", style="Heading 1")
+h.paragraph_format.page_break_before = True           # start the body on a new page
+p = add_paragraph(doc, "تحلیل حساسیت")
+add_english_footnote(p, "Sensitivity Analysis")       # note at the foot of the page
+fill_paragraph(p, " نشان داد که قیمت مهم‌ترین فرض است.")
+add_paragraph(doc, "تلفن " + keep_order("۰۲۱-۱۲۳۴۵۶۷۸") + " است.")
+add_page_number(doc.sections[0])
+doc.save("report.docx")
+```
+
+- **Contents list.** Word builds it when the file opens and asks once whether to update the
+  fields: tell the user to answer yes. LibreOffice's `--convert-to pdf` does **not** build it, so
+  the PDF would show only the placeholder. Make the PDF with
+  `python3 scripts/update_toc.py report.docx report.pdf`. Use it for documents with about four
+  headings or more; a two-page report doesn't need one.
+- **New page after the list:** `page_break_before` on the first body paragraph. A separate paragraph
+  that holds a page break leaves a blank page when the contents exactly fill theirs.
+- **English footnotes:** at the first use of a term the reader may not know; the numbering restarts
+  on each page (`restart_each_page=False` for a template that numbers through).
+- **Dates and grouped numbers:** `add_paragraph` keeps «۱۴۰۵/۰۹/۲۹» and «۱۴۰۵-۰۹-۲۹» in order by
+  itself. Wrap phone numbers and postal codes with `keep_order()`. Never wrap a range.
+- **Did layout change the text?** After moving an approved text into a template:
+  `python3 scripts/compare_docx.py approved.docx final.docx` (or `approved.txt`, one paragraph per
+  line). It compares paragraphs, table cells and footnotes and ignores styling.
+
 ## 7. Equations: LaTeX → native Word OMML (`<m:oMath>`)
 
 Writing raw `$x^2 + y^2 = z^2$` into a Word run leaves literal dollar signs in

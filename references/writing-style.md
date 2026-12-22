@@ -293,6 +293,22 @@ tell is the habit.
 - Hedging stacks: «ممکن است بتواند تا حدودی…» — one hedge says it. In a translation keep exactly
   the hedges the source has (`lexicon.md`).
 
+### T21. Staged emphasis
+(The first four from [lahne-man](https://github.com/RezaEsmailGol/lahne-man), Reza Esmail Gol, after
+Peter Yang's No AI Slop, MIT.) Say the thing without the drum roll:
+- **The fake secret:** «چیزی که کمتر کسی می‌داند»، «راز اصلی اینجاست»، «نکته‌ای که اغلب نادیده
+  گرفته می‌شود» → state the claim, with its reason if it needs one.
+- **The question that answers itself:** «اما چرا؟ پاسخ ساده است.»، «آیا این کافی است؟ قطعاً نه.»
+  → give the answer. A question the reader really has to think about stays.
+- **The dramatic colon:** «بهترین بخش: خودش یاد می‌گیرد.» → «خودش هم یاد می‌گیرد.» Colons before a
+  list, a quotation, a label or a definition are normal.
+- **«می‌تواند» in every sentence:** «می‌تواند کمک کند… می‌تواند باعث شود…» takes no position. If the
+  effect is certain, use the plain verb; if not, name the condition («اگر موجودی به‌روز باشد، …»).
+  In a translation or a paraphrased source keep the hedge as it is.
+
+> ❌ راز فروش بیشتر چیست؟ پاسخ ساده است: سرعت سایت می‌تواند همه‌چیز را تغییر دهد.
+> ✅ سایت که کند باشد، بخشی از مشتری‌ها قبل از دیدن قیمت می‌روند.
+
 ## Part 3: What NOT to flag
 
 - **Correct formal Persian is not a tell.** A contract in proper formal register
@@ -403,11 +419,22 @@ protect them through the rewrite.
 
 1. Identify register from context (Part 1). Academic → also read `academic.md`.
 2. Draft.
-3. Audit against T1–T18 and orthography (`orthography.md`; fix with
+3. Audit against T1–T21 and orthography (`orthography.md`; fix with
    `scripts/persian_cleanup.py --edit`, then lint with `scripts/fa_lint.py --check`).
 4. Ask: «اگه یه ایرانی اینو ببینه، اسکرین‌شات می‌گیره بنویسه "متن هوش مصنوعی"؟»
    Name the remaining tells honestly.
 5. Rewrite into the final. Deliver only the final unless asked for the audit.
+
+### Light edit: only when the user asks for it
+
+«فقط غلط‌هاش رو بگیر»، «کم‌ترین تغییر»، «لحن خودم بمونه»، "light edit": the text is the user's own
+and must stay theirs. Fix what is wrong (spelling, نیم‌فاصله, punctuation, grammar) and rewrite only
+the phrases that match a tell. Leave every other sentence word for word, including its humour,
+hesitation, slang and uneven rhythm. If a fix would change the meaning, ask or point it out. Without
+such a request, follow the process above.
+
+> «راستش این پروژه خیلی اذیتمون کرد. لازم به ذکر است که در نهایت به نتیجه رسید.»
+> → «راستش این پروژه خیلی اذیتمون کرد. در نهایت به نتیجه رسید.» Only the filler went.
 
 ### Worked example (formal-but-human — **website copy**, the loosest end of
 this register; a proposal would keep the same directness but formal vocabulary

@@ -3,7 +3,7 @@ name: persian-writing
 description: >
   Write, edit, translate or localize Persian (Farsi, فارسی) text. Use for
   Persian answers, register and tone, نیم‌فاصله, spelling, UI strings,
-  academic writing, SEO, social posts and Persian RTL layout in Word, PDF,
+  business reports, academic writing, SEO, social posts and Persian RTL layout in Word, PDF,
   slides, spreadsheets, HTML and images. Includes cleanup, linting and fonts.
   For mixed-language work, apply Persian conventions to Persian prose only.
   Arabic script alone does not establish the language.
@@ -50,7 +50,9 @@ read the reference file for your output format before generating anything.
 | Product pages, ads, offers, app UI, payment/OTP/delivery microcopy | `references/market-copy.md` + `seo-copywriting.md` |
 | Forms with کد ملی، موبایل، شبا، شماره کارت، کد پستی، پلاک (validation + field copy) | `references/iran-forms.md` + `scripts/iran_ids.py` |
 | React/Tailwind RTL app UI, buttons, dialogs, empty states | `references/html-css.md` (App UI) + `localization.md` §8 |
-| Academic: paper, thesis, report, مقاله/پایان‌نامه | `references/academic.md` |
+| Academic: paper, thesis, university report, مقاله/پایان‌نامه | `references/academic.md` |
+| Business/technical report, گزارش مدیریتی، ممیزی، بازار، امکان‌سنجی، طرح کسب‌وکار | `references/reports.md` + `docx-pdf.md` §6.2 |
+| User asks for a light edit («کم‌ترین تغییر»، «لحن خودم بمونه») | `references/writing-style.md` Part 5, "Light edit" |
 | Educational/technical content, docs, product pages, how-to | `references/content-structures.md` |
 | Telegram, Instagram, captions, carousels, reels, stories | `references/social-channels.md` |
 | SEO content, blog for search, landing/ad copy, کپشن فروش | `references/seo-copywriting.md` |
@@ -107,7 +109,8 @@ Full guide in `references/writing-style.md`. The core moves:
    از اهمیت ویژه‌ای برخوردار است، نقش بسزایی ایفا می‌کند.
 3. **Ban the AI tells:** em dashes (—), rule-of-three triads (سریع، آسان و مطمئن),
    نه تنها ... بلکه، tacked-on «که نشان‌دهنده‌ی ... است»، vague «کارشناسان معتقدند»،
-   generic «در دنیای امروز» openers, «در نهایت می‌توان گفت» closers.
+   generic «در دنیای امروز» openers, «در نهایت می‌توان گفت» closers, staged emphasis
+   («راز اصلی اینجاست»، a question answered in the next breath).
 4. **Hold one point of view.** Explain facts impersonally, address the reader
    directly (the verb carries it — don't repeat «شما»), and use «ما» only for
    what the organization actually did or is responsible for. Sliding between
@@ -252,6 +255,9 @@ every glyph is DejaVu tofu or disconnected letters.
 
 Format-specific recipes live in the reference files. The universal ones:
 
+Reports in Word: contents list, English footnotes, dates that keep their order, and a text
+comparison against the approved version are ready in `scripts/` — docx-pdf.md §6.2.
+
 1. **RTL means START, not RIGHT.** In OOXML, with `bidirectional: true`,
    `AlignmentType.RIGHT` renders at the *visual left*. Always align `START`.
 2. Every Persian run: `rightToLeft: true` + font with `hint: "cs"` (Complex Script).
@@ -332,7 +338,7 @@ persian-writing/
 ├── SKILL.md                    ← you are here
 ├── references/
 │   ├── writing-style.md        ← registers, Persian AI tells, colloquial patterns
-│   ├── translation.md          ← EN→FA: workflow, 62 machine-Persian rules, review lenses
+│   ├── translation.md          ← EN→FA: workflow, 66 machine-Persian rules, review lenses
 │   ├── translation-fa-en.md    ← FA→EN: gender, taarof, tense, Jalali dates
 │   ├── chat-answers.md         ← answering in Persian: register, display, conventions
 │   ├── lexicon.md              ← idioms, collocations, hedge-strength table
@@ -343,6 +349,7 @@ persian-writing/
 │   ├── locale.md               ← Solar Hijri dates, تومان/ریال, separators, تعارف
 │   ├── market-copy.md          ← claims check, payment/OTP/delivery microcopy
 │   ├── iran-forms.md           ← کد ملی / شبا / کارت / موبایل validation, field copy
+│   ├── reports.md              ← report types, evidence, feasibility study, business plan
 │   ├── academic.md             ← نگارش علمی: papers, theses, citations, formulas
 │   ├── orthography.md          ← ZWNJ, characters, digits, punctuation, ezafe
 │   ├── cleanup/                ← paknevis rules, davat API, usage patterns
@@ -361,10 +368,12 @@ persian-writing/
 │   ├── lookup.py               ← idiom/term candidates that occur in a source text
 │   ├── iran_ids.py             ← validate/format Iranian IDs (national ID, Sheba, card…)
 │   ├── data/                   ← idioms.tsv, glossary.tsv (term banks for lookup.py)
-│   ├── docx_rtl.py             ← ready-made RTL python-docx helpers
+│   ├── docx_rtl.py             ← ready-made RTL python-docx helpers (contents list, footnotes)
+│   ├── update_toc.py           ← docx → PDF with the contents list filled (LibreOffice)
+│   ├── compare_docx.py         ← did layout work change the text?
 │   ├── verify_docx.py          ← DOCX RTL checks (+ --fix for section bidi)
 │   ├── verify_pdf.py           ← post-generation PDF checks
-│   ├── check_version.py        ← verify the version matches in all four places
+│   ├── check_version.py        ← verify the version matches everywhere
 │   ├── install_fonts.sh        ← bundled fonts → ~/.fonts (run before PDF export)
 │   └── download_fonts.py       ← fetch extra families (needs GitHub access)
 ├── portable/                   ← short system prompt for custom instructions

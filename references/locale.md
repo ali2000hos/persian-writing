@@ -42,6 +42,11 @@ number, or any signal about which Persian-speaking audience it serves.
   December 2026 is ۱۴۰۵. Never present a Gregorian year as the Iranian year.
 - Month names: فروردین، اردیبهشت، خرداد، تیر، مرداد، شهریور، مهر، آبان،
   آذر، دی، بهمن، اسفند.
+- **Never join a date with hyphens in Persian text.** After a Persian letter, «۱۴۰۵-۰۹-۲۹» is laid
+  out backwards (۲۹-۰۹-۱۴۰۵) wherever the Unicode bidi rules apply (browsers, chat, LibreOffice,
+  Word); use the slash. Where the hyphen is fixed (a phone number such as ۰۲۱-۱۲۳۴۵۶۷۸, a postal
+  code), wrap the number in U+200E marks, or `<bdi dir="ltr">` in HTML
+  (`docx_rtl.py keep_order()` in Word).
 - Written form in prose: «۲۹ آذر ۱۴۰۵». Numeric form: «۱۴۰۵/۰۹/۲۹»
   (year/month/day order; keep the string in one piece, and check it in the
   rendered output because mixed-direction numbers can reorder).

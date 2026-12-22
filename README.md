@@ -22,6 +22,7 @@ package, for any AI that can read Markdown.
 | Layer | Coverage |
 |---|---|
 | **Register detection** | ۶-step procedure: رسمی / اداری / محاوره / علمی — classifies the deliverable, not the request tone; asks when stakes are high |
+| **Reports** | Ten report types, feasibility studies and business plans, evidence rules, specialist terms; contents list, English footnotes and text comparison in Word |
 | **Translation EN→FA** | Fidelity-first workflow, 66 machine-Persian rules with published-translation exemplars, review lenses with back-translation, hedge-strength table for science/medicine/law |
 | **Translation FA→EN** | «او» without gender, respect plurals, taarof by function, tense and aspect, Jalali dates |
 | **Answering in Persian** | Register mirroring, lines that render right-to-left in chat, toman vs rial, terms with English at first use |
@@ -34,7 +35,7 @@ package, for any AI that can read Markdown.
 | **Iranian forms** | کد ملی، شبا، کارت، موبایل، کد پستی، پلاک: rules, `iran_ids.py` validators, field copy and error messages |
 | **App UI** | React/Tailwind logical classes, LTR inputs in RTL forms, UI glossary, dialogs and empty/error states |
 | **Market copy** | Claims check (no invented price, stock, urgency or reviews), payment/OTP/delivery microcopy |
-| **De-AI-ing (humanizer-fa)** | 20 Persian AI-tell patterns with before/after fixes، مکانیزم زیربنایی، و گزارش ریتم جمله |
+| **De-AI-ing (humanizer-fa)** | 21 Persian AI-tell patterns with before/after fixes، مکانیزم زیربنایی، و گزارش ریتم جمله |
 | **Orthography** | نیم‌فاصله (ZWNJ)، ی/ک فارسی، اعداد فارسی، «گیومه»، کسره‌ی اضافه، **هکسره** |
 | **Cleanup toolkit** | paknevis + davat merged: `--edit`, `--preset persian`, spell-check against a 453K-word frequency dictionary — zero dependencies |
 | **RTL documents** | Word/docx (START-not-RIGHT, `bidi`, `cs` fonts, ready-made `docx_rtl.py` helpers), pagination (keepNext, cantSplit, no blank pages), PDF verification (incl. reversed/unshaped letter detection against the source text), PowerPoint, HTML/CSS/email, Excel (`rightToLeft`), images (PIL raqm) |
@@ -112,7 +113,17 @@ After editing SKILL.md or references, regenerate the single-file edition:
 
 ## Version history
 
-- **2.0.0** — Updated version labels and banner. No changes to skill behavior or APIs.
+- **2.0.0** — professional reports. New `references/reports.md`: ten report
+  types, what each section must do, evidence and number rules, feasibility
+  studies and business plans. 64 finance, market, production, stock, project
+  and contract terms in the term bank, each with the concept it is confused
+  with. Word: automatic contents list, English footnotes and dates that keep
+  their order (`docx_rtl.py`), PDF export with the contents list filled
+  (`update_toc.py`) and a text comparison against the approved version
+  (`compare_docx.py`). Persian page numbers now also work in documents with a
+  contents list. New AI tell T21 (fake secrets, self-answered questions,
+  dramatic colons, «می‌تواند» in every sentence) and a light-edit mode for
+  users who ask for minimal changes.
 - **1.9.1** — Preserve IPv4 endpoints and positional placeholders during Persian
   editing. Restore nested Markdown spans correctly and clarify how to edit
   structured localization files.
@@ -300,6 +311,12 @@ Fork contributions: [@AlirezaHossaini79](https://github.com/AlirezaHossaini79)
 (chat and Markdown bidi procedure), [@h3sam](https://github.com/h3sam)
 (coursework, field terminology, Persian page numbers),
 [@AlirezaM02](https://github.com/AlirezaM02) (Agent Plugins / Hermes package).
+
+Report writing and the business term bank adapted from
+[persian-docx](https://github.com/sadeghr64/persian-docx) by Sadegh Roozmand (MIT);
+staged-emphasis patterns from [lahne-man](https://github.com/RezaEsmailGol/lahne-man)
+by Reza Esmail Gol, based on Peter Yang's
+[No AI Slop](https://github.com/petergyang/no-ai-slop) (MIT).
 
 Code contributors: [@yousefi-abolfazl](https://github.com/yousefi-abolfazl)
 (LaTeX → Word OMML equations), [@smrh1379](https://github.com/smrh1379)

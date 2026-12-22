@@ -61,7 +61,9 @@ read the reference file for your output format before generating anything.
 | Product pages, ads, offers, app UI, payment/OTP/delivery microcopy | the «Iranian market copy: claims & microcopy» part below + the «SEO writing & copywriting» part |
 | Forms with کد ملی، موبایل، شبا، شماره کارت، کد پستی، پلاک (validation + field copy) | the «Iranian forms: identifiers & validation» part below + the iran_ids script (full package; chat-only AIs apply the equivalent rules manually) |
 | React/Tailwind RTL app UI, buttons, dialogs, empty states | the «HTML / CSS / email» part below (App UI) + the «Localization: app strings & subtitles» part §8 |
-| Academic: paper, thesis, report, مقاله/پایان‌نامه | the «Academic writing (نگارش علمی)» part below |
+| Academic: paper, thesis, university report, مقاله/پایان‌نامه | the «Academic writing (نگارش علمی)» part below |
+| Business/technical report, گزارش مدیریتی، ممیزی، بازار، امکان‌سنجی، طرح کسب‌وکار | the «Reports (گزارش، امکان‌سنجی، طرح کسب‌وکار)» part below + the «Word/DOCX + PDF» part §6.2 |
+| User asks for a light edit («کم‌ترین تغییر»، «لحن خودم بمونه») | the «Writing style: registers & de-AI-ing» part below Part 5, "Light edit" |
 | Educational/technical content, docs, product pages, how-to | the «Content craft: POV, structure, honesty» part below |
 | Telegram, Instagram, captions, carousels, reels, stories | the «Social channels: Telegram & Instagram» part below |
 | SEO content, blog for search, landing/ad copy, کپشن فروش | the «SEO writing & copywriting» part below |
@@ -118,7 +120,8 @@ Full guide in the «Writing style: registers & de-AI-ing» part below. The core 
    از اهمیت ویژه‌ای برخوردار است، نقش بسزایی ایفا می‌کند.
 3. **Ban the AI tells:** em dashes (—), rule-of-three triads (سریع، آسان و مطمئن),
    نه تنها ... بلکه، tacked-on «که نشان‌دهنده‌ی ... است»، vague «کارشناسان معتقدند»،
-   generic «در دنیای امروز» openers, «در نهایت می‌توان گفت» closers.
+   generic «در دنیای امروز» openers, «در نهایت می‌توان گفت» closers, staged emphasis
+   («راز اصلی اینجاست»، a question answered in the next breath).
 4. **Hold one point of view.** Explain facts impersonally, address the reader
    directly (the verb carries it — don't repeat «شما»), and use «ما» only for
    what the organization actually did or is responsible for. Sliding between
@@ -262,6 +265,9 @@ every glyph is DejaVu tofu or disconnected letters.
 ## Documents: the rules that always apply
 
 Format-specific recipes live in the reference files. The universal ones:
+
+Reports in Word: contents list, English footnotes, dates that keep their order, and a text
+comparison against the approved version are ready in `scripts/` — docx-pdf.md §6.2.
 
 1. **RTL means START, not RIGHT.** In OOXML, with `bidirectional: true`,
    `AlignmentType.RIGHT` renders at the *visual left*. Always align `START`.
@@ -637,6 +643,22 @@ tell is the habit.
 - Hedging stacks: «ممکن است بتواند تا حدودی…» — one hedge says it. In a translation keep exactly
   the hedges the source has (the «Lexicon: idioms, terms, hedges» part).
 
+### T21. Staged emphasis
+(The first four from [lahne-man](https://github.com/RezaEsmailGol/lahne-man), Reza Esmail Gol, after
+Peter Yang's No AI Slop, MIT.) Say the thing without the drum roll:
+- **The fake secret:** «چیزی که کمتر کسی می‌داند»، «راز اصلی اینجاست»، «نکته‌ای که اغلب نادیده
+  گرفته می‌شود» → state the claim, with its reason if it needs one.
+- **The question that answers itself:** «اما چرا؟ پاسخ ساده است.»، «آیا این کافی است؟ قطعاً نه.»
+  → give the answer. A question the reader really has to think about stays.
+- **The dramatic colon:** «بهترین بخش: خودش یاد می‌گیرد.» → «خودش هم یاد می‌گیرد.» Colons before a
+  list, a quotation, a label or a definition are normal.
+- **«می‌تواند» in every sentence:** «می‌تواند کمک کند… می‌تواند باعث شود…» takes no position. If the
+  effect is certain, use the plain verb; if not, name the condition («اگر موجودی به‌روز باشد، …»).
+  In a translation or a paraphrased source keep the hedge as it is.
+
+> ❌ راز فروش بیشتر چیست؟ پاسخ ساده است: سرعت سایت می‌تواند همه‌چیز را تغییر دهد.
+> ✅ سایت که کند باشد، بخشی از مشتری‌ها قبل از دیدن قیمت می‌روند.
+
 ## Part 3: What NOT to flag
 
 - **Correct formal Persian is not a tell.** A contract in proper formal register
@@ -747,11 +769,22 @@ protect them through the rewrite.
 
 1. Identify register from context (Part 1). Academic → also read the «Academic writing (نگارش علمی)» part.
 2. Draft.
-3. Audit against T1–T18 and orthography (the «Orthography (نگارش و رسم‌الخط)» part; fix with
+3. Audit against T1–T21 and orthography (the «Orthography (نگارش و رسم‌الخط)» part; fix with
    the persian_cleanup script (full package; chat-only AIs apply the equivalent rules manually) --edit`, then lint with the fa_lint script (full package; chat-only AIs apply the equivalent rules manually) --check`).
 4. Ask: «اگه یه ایرانی اینو ببینه، اسکرین‌شات می‌گیره بنویسه "متن هوش مصنوعی"؟»
    Name the remaining tells honestly.
 5. Rewrite into the final. Deliver only the final unless asked for the audit.
+
+### Light edit: only when the user asks for it
+
+«فقط غلط‌هاش رو بگیر»، «کم‌ترین تغییر»، «لحن خودم بمونه»، "light edit": the text is the user's own
+and must stay theirs. Fix what is wrong (spelling, نیم‌فاصله, punctuation, grammar) and rewrite only
+the phrases that match a tell. Leave every other sentence word for word, including its humour,
+hesitation, slang and uneven rhythm. If a fix would change the meaning, ask or point it out. Without
+such a request, follow the process above.
+
+> «راستش این پروژه خیلی اذیتمون کرد. لازم به ذکر است که در نهایت به نتیجه رسید.»
+> → «راستش این پروژه خیلی اذیتمون کرد. در نهایت به نتیجه رسید.» Only the filler went.
 
 ### Worked example (formal-but-human — **website copy**, the loosest end of
 this register; a proposal would keep the same directness but formal vocabulary
@@ -2596,6 +2629,11 @@ number, or any signal about which Persian-speaking audience it serves.
   December 2026 is ۱۴۰۵. Never present a Gregorian year as the Iranian year.
 - Month names: فروردین، اردیبهشت، خرداد، تیر، مرداد، شهریور، مهر، آبان،
   آذر، دی، بهمن، اسفند.
+- **Never join a date with hyphens in Persian text.** After a Persian letter, «۱۴۰۵-۰۹-۲۹» is laid
+  out backwards (۲۹-۰۹-۱۴۰۵) wherever the Unicode bidi rules apply (browsers, chat, LibreOffice,
+  Word); use the slash. Where the hyphen is fixed (a phone number such as ۰۲۱-۱۲۳۴۵۶۷۸, a postal
+  code), wrap the number in U+200E marks, or `<bdi dir="ltr">` in HTML
+  (`docx_rtl.py keep_order()` in Word).
 - Written form in prose: «۲۹ آذر ۱۴۰۵». Numeric form: «۱۴۰۵/۰۹/۲۹»
   (year/month/day order; keep the string in one piece, and check it in the
   rendered output because mixed-direction numbers can reorder).
@@ -2820,7 +2858,9 @@ leading zeros matter.
   Numeric fields get `inputMode="numeric"` (`tel` for phones) and the right
   `autoComplete` (`tel`, `one-time-code`, `cc-number`).
 - Display groups: mobile «۰۹۱۲ ۳۴۵ ۶۷۸۹», card in fours, Sheba «IR۰۶ ۲۹۶۰ …»,
-  landline «۰۲۱-۱۲۳۴۵۶۷۸» (`iran_ids.py --format`).
+  landline «۰۲۱-۱۲۳۴۵۶۷۸» (`iran_ids.py --format`). Inside a Persian sentence a number with a
+  hyphen or spaces shows its groups in reverse order: isolate it (`<bdi dir="ltr">` in HTML,
+  U+200E marks in Word; the «Locale: dates, numbers, currency, politeness» part §4).
 - Address order: استان ← شهر ← خیابان / محله ← پلاک (building number) ← واحد
   ← کد پستی. Province and city from a list, not free text.
 - Mark optional fields «(اختیاری)» instead of starring every required one.
@@ -3103,7 +3143,135 @@ engineering, design, cooking — not just technology.
 
 ---
 
-# PART 15 — Academic writing (نگارش علمی)
+# PART 15 — Reports (گزارش، امکان‌سنجی، طرح کسب‌وکار)
+
+# Reports: structure, evidence and professional Persian
+
+> Adapted from [persian-docx](https://github.com/sadeghr64/persian-docx) by Sadegh Roozmand
+> (MIT; see `THIRD_PARTY_NOTICES.md`).
+
+Read this for گزارش فنی، مدیریتی، مالی، بازار، ممیزی، امکان‌سنجی and طرح کسب‌وکار. For papers and
+theses use the «Academic writing (نگارش علمی)» part; the register is formal-but-human (the «Writing style: registers & de-AI-ing» part Part 1); the Word
+file is the «Word/DOCX + PDF» part. The client's own template or numbering always wins over the outlines here.
+
+## 1. Before writing
+
+1. **Name the reader and the decision.** Who reads it, what will they decide, at what stage
+   (preliminary, detailed, monitoring)? Ask only when the answer changes the outline.
+2. **Choose the type by its job, not its title:**
+   - «این سرمایه‌گذاری در چه شرایطی قابل پیشبرد است؟» → امکان‌سنجی
+   - «کسب‌وکار چگونه اداره و تأمین مالی می‌شود؟» → طرح کسب‌وکار
+   - «چه تصمیمی اکنون لازم است؟» → یادداشت تصمیم
+3. **Plan each section in one line:** its question, the evidence it needs, its output. Leave out a
+   section with no question. Never print the plan in the report.
+4. **Write in this order:** scope, method and evidence, then analysis, then conclusion; the
+   خلاصه‌ی مدیریتی last, although it stands first.
+
+## 2. Ten report types
+
+| Type | Main path | It is complete when |
+|---|---|---|
+| گزارش فنی | مسئله و محدوده ← مبنای طراحی یا اندازه‌گیری ← روش و معیار ← عملکرد و انحراف | the result is set against its criterion; a small sample is not generalised |
+| ممیزی و بازرسی | جمع‌بندی ← دامنه و نمونه ← معیار ← یافته‌ها (معیار، وضعیت، شاهد، اثر) ← اولویت‌ها | each finding has a corrective action and a way to confirm it; no blame from inference |
+| پیشرفت و عملکرد | وضعیت کلی ← برنامه‌ی مبنا، عملکرد دوره و تجمعی، انحراف ← علت و اثر ← دوره‌ی بعد | actual and forecast are separate; the decision needed is stated |
+| یادداشت تصمیم | تصمیم مورد درخواست ← زمینه ← گزینه‌ها با معیار مشترک ← پیشنهاد و دلیل ← منابع لازم | a reader new to the subject can decide; a proposal is not called an approval |
+| کارشناسی و سیاستی | خلاصه ← وضع موجود ← شکاف ← شواهد و گروه‌های متأثر ← مقایسه‌ی گزینه‌ها | costs, benefits and preconditions of the chosen option are visible |
+| پژوهشی | the «Academic writing (نگارش علمی)» part | the answer stays within the population, period and design studied |
+| بازار | محصول، بخش مشتری و جغرافیا ← روش و دوره ← اندازه، تقاضا، رقبا، قیمت، کانال | supply seen, list price and real purchases are kept apart |
+| امکان‌سنجی | خلاصه ← گزینه‌ها ← بازار ← فنی ← مجوزها ← مالی ← ریسک و زمان‌بندی | it says go, go with conditions, study further, or stop, with thresholds |
+| طرح کسب‌وکار | مقصود ← مشتری و نیاز ← ارزش پیشنهادی و رقابت ← درآمد، فروش، عملیات ← تیم و مالی ← اجرا | the amount asked for, its use and the measures of progress are stated |
+| خبری و پایش رویداد | بازه و معیار گزینش ← رخدادها با تاریخ، منبع و پیامد | news rank and strength of evidence are separate |
+
+## 3. What each part must do
+
+| Part | Content | Voice |
+|---|---|---|
+| خلاصه‌ی مدیریتی | مسئله، نتیجه‌ی تعیین‌کننده، شرط مؤثر، تصمیم | stands alone; the key figure with its unit and period |
+| مقدمه | زمینه‌ی لازم، پرسش، مرز بررسی | starts from the real problem, not «در دنیای امروز» |
+| روش و مبانی | تاریخ مبنا، منبع داده، فرض‌ها، معیار | past tense for work done, future for work planned |
+| یافته‌ها | داده، مقایسه با معیار، محل و دوره | the finding before its interpretation; don't read the table aloud |
+| تحلیل | معنای یافته، توضیح اختلاف، گزینه‌ها | certainty no stronger than the evidence |
+| نتیجه و اقدام | پاسخ به پرسش آغازین، اقدام، شرط | nothing new; an owner or a date only if one is known |
+
+An پیوست holds detail the body can be read without. Local file paths, tool names, «طبق درخواست شما»
+and editing notes never appear in the report.
+
+## 4. Evidence and numbers
+
+- **Label what each statement is:** یافته، فرض، برآورد، تحلیل، پیشنهاد or تصمیم مصوب. Never let one
+  turn into another during editing.
+- **«تأیید نشده» is not «وجود ندارد».** Write what is known, then what data would settle it.
+- **Fix the basis before calculating:** period, boundary, unit, denominator, sign. Don't add figures
+  with different bases. Match the number of digits to the input's precision.
+- **A difference is not yet a loss, a fault or a breach.** Naming a cause needs evidence that rules
+  out the other explanations; pass or fail needs a criterion that applies.
+- **Percent and percentage point differ:** from ۱۰٪ to ۱۵٪ is «۵ واحد درصد», or a ۵۰٪ increase.
+- **A limit that changes the decision** is stated once, beside the result it affects.
+- **Missing figure, owner or date:** leave a visible gap («[تاریخ تحویل]») or say it is unknown.
+  Never fill it in.
+- Cite published sources by title, publisher and year or edition. An internal file is described as
+  «مبنای محاسبه», not listed as a source.
+
+## 5. Feasibility study and business plan
+
+**امکان‌سنجی**
+
+| فصل | Must contain | Common error |
+|---|---|---|
+| گزینه‌ها | the real options, including not investing | criteria that differ between options |
+| بازار | بخش مشتری، دوره، رقبا، شواهد قیمت، روش برآورد فروش | jumping from the whole market to the project's sales |
+| فنی | ظرفیت طراحی و عملیاتی، فناوری، تأمین، نیروی انسانی | capacity that doesn't match the sales forecast |
+| مجوزها | مرجع، وضعیت، پیش‌نیاز | treating an application as a permit |
+| مالی | سرمایه‌گذاری، سرمایه در گردش، جریان نقدی، شاخص‌ها | mixing accounting profit with cash; no base date or currency |
+| ریسک | فرض‌های حساس، سناریوی بدبینانه | a scenario with no link to the decision |
+
+**طرح کسب‌وکار:** what the customer buys and how they reach it; interest, signed orders and forecasts
+kept apart; income and cost per unit (سفارش، مشتری، محصول); who does what; how much money, when and
+for what; the assumption that would sink the plan and how it will be tested.
+
+**SWOT is optional.** Unless the template demands it, answer the decision directly: compare options
+on shared criteria, test the assumption with the largest effect (تحلیل حساسیت), or check a severe but
+plausible case. If SWOT is required, tie each item to evidence and an action.
+
+## 6. Report sentences
+
+- **Put the action in the verb.** Keep who, when, and how binding it is:
+
+<!-- fa-lint-ignore-start -->
+
+| Draft | Better | Kept |
+|---|---|---|
+| پیشنهاد می‌شود نسبت به بازنگری برنامه اقدام شود. | پیشنهاد می‌شود برنامه بازنگری شود. | still a proposal |
+| پایش ماهانه‌ی موجودی برای مسئول انبار الزامی است. | مسئول انبار موظف است موجودی را ماهانه پایش کند. | still a duty |
+| جمع ارقام مورد بررسی قرار گرفت. | جمع ارقام بررسی شد. | still done |
+| بررسی اولیه توسط گروه ارزیابی انجام گرفت. | گروه ارزیابی بررسی اولیه را انجام داد. | known agent |
+
+<!-- fa-lint-ignore-end -->
+
+- **Cut defensive negatives.** «این خبر آمار فروش سالانه را نشان نمی‌دهد» → «خبر به یک محموله مربوط
+  است؛ فروش سالانه از دفتر فروش استخراج می‌شود.» Keep a negative that is a prohibition, a test
+  result, a condition or a quotation.
+- **Never cut a limiting word** to shorten a sentence: فقط، حداقل، حداکثر، مگر، در صورت، احتمالاً.
+- **One term per concept** in text, headings and tables. بررسی، ارزیابی and تأیید are three acts;
+  پیشنهاد، تصمیم and تصویب are three stages.
+- **Specialist terms:** `python3 the lookup script (full package; chat-only AIs apply the equivalent rules manually) source.txt` (or `--reverse` for a Persian draft)
+  lists finance, market, production, stock, project and contract terms, each with the concept it is
+  easily confused with. A definition in the contract or standard wins.
+
+## 7. Before delivery
+
+1. Read only the headings and first sentences: do they answer the opening question?
+2. Trace every figure in the خلاصه to the body: same number, unit, period and certainty.
+3. Trace every recommendation back to a finding.
+4. Read once for language alone and once against the sources alone.
+5. In Word: contents list, page numbers and English footnotes from the «Word/DOCX + PDF» part §6.2. If the text
+   was approved before layout, run `python3 the compare_docx script (full package; chat-only AIs apply the equivalent rules manually) approved.docx final.docx`.
+
+
+
+---
+
+# PART 16 — Academic writing (نگارش علمی)
 
 # Persian academic writing (نگارش علمی فارسی)
 
@@ -3509,7 +3677,7 @@ evidence of having done the work — rather than trying to satisfy the tool.
 
 ---
 
-# PART 16 — Social channels: Telegram & Instagram
+# PART 17 — Social channels: Telegram & Instagram
 
 # Persian social channels: Telegram, Instagram, and repurposing
 
@@ -3775,7 +3943,7 @@ the fa_lint script (full package; chat-only AIs apply the equivalent rules manua
 
 ---
 
-# PART 17 — SEO writing & copywriting
+# PART 18 — SEO writing & copywriting
 
 # Persian SEO writing & copywriting
 
@@ -4015,7 +4183,7 @@ carry genuinely unique content (no doorway clones)?
 
 ---
 
-# PART 18 — Fonts
+# PART 19 — Fonts
 
 # Persian fonts: catalog, pairing, embedding
 
@@ -4138,7 +4306,7 @@ after the fact, but checking first is cheaper.
 
 ---
 
-# PART 19 — Word/DOCX + PDF
+# PART 20 — Word/DOCX + PDF
 
 # Persian DOCX + PDF: RTL and pagination recipes
 
@@ -4857,6 +5025,41 @@ automatically.
 
 ---
 
+### 6.2 Reports: contents list, English footnotes, dates, text check
+
+All in the docx_rtl script (full package; chat-only AIs apply the equivalent rules manually), tested through LibreOffice:
+
+```python
+from docx import Document
+from docx_rtl import (persianize_document, add_toc, add_paragraph, fill_paragraph,
+                      add_english_footnote, add_page_number, keep_order)
+doc = persianize_document(Document())
+add_toc(doc)                                          # «فهرست مطالب», Heading 1–3
+h = add_paragraph(doc, "یافته‌ها", style="Heading 1")
+h.paragraph_format.page_break_before = True           # start the body on a new page
+p = add_paragraph(doc, "تحلیل حساسیت")
+add_english_footnote(p, "Sensitivity Analysis")       # note at the foot of the page
+fill_paragraph(p, " نشان داد که قیمت مهم‌ترین فرض است.")
+add_paragraph(doc, "تلفن " + keep_order("۰۲۱-۱۲۳۴۵۶۷۸") + " است.")
+add_page_number(doc.sections[0])
+doc.save("report.docx")
+```
+
+- **Contents list.** Word builds it when the file opens and asks once whether to update the
+  fields: tell the user to answer yes. LibreOffice's `--convert-to pdf` does **not** build it, so
+  the PDF would show only the placeholder. Make the PDF with
+  `python3 the update_toc script (full package; chat-only AIs apply the equivalent rules manually) report.docx report.pdf`. Use it for documents with about four
+  headings or more; a two-page report doesn't need one.
+- **New page after the list:** `page_break_before` on the first body paragraph. A separate paragraph
+  that holds a page break leaves a blank page when the contents exactly fill theirs.
+- **English footnotes:** at the first use of a term the reader may not know; the numbering restarts
+  on each page (`restart_each_page=False` for a template that numbers through).
+- **Dates and grouped numbers:** `add_paragraph` keeps «۱۴۰۵/۰۹/۲۹» and «۱۴۰۵-۰۹-۲۹» in order by
+  itself. Wrap phone numbers and postal codes with `keep_order()`. Never wrap a range.
+- **Did layout change the text?** After moving an approved text into a template:
+  `python3 the compare_docx script (full package; chat-only AIs apply the equivalent rules manually) approved.docx final.docx` (or `approved.txt`, one paragraph per
+  line). It compares paragraphs, table cells and footnotes and ignores styling.
+
 ## 7. Equations: LaTeX → native Word OMML (`<m:oMath>`)
 
 Writing raw `$x^2 + y^2 = z^2$` into a Word run leaves literal dollar signs in
@@ -4926,7 +5129,7 @@ python3 the verify_docx script (full package; chat-only AIs apply the equivalent
 
 ---
 
-# PART 20 — PowerPoint
+# PART 21 — PowerPoint
 
 # Persian PowerPoint: RTL slides with python-pptx
 
@@ -5038,7 +5241,7 @@ bidi bugs in HTML pipelines show up as scrambled punctuation at line edges.
 
 ---
 
-# PART 21 — HTML / CSS / email
+# PART 22 — HTML / CSS / email
 
 # Persian HTML/CSS: RTL web pages, emails, and HTML→PDF
 
@@ -5210,7 +5413,7 @@ p { orphans: 2; widows: 2; }                   /* no lonely lines */
 
 ---
 
-# PART 22 — Images, reportlab PDFs, Excel
+# PART 23 — Images, reportlab PDFs, Excel
 
 # Persian patches for format-skill toolchains
 

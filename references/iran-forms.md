@@ -41,7 +41,9 @@ leading zeros matter.
   Numeric fields get `inputMode="numeric"` (`tel` for phones) and the right
   `autoComplete` (`tel`, `one-time-code`, `cc-number`).
 - Display groups: mobile «۰۹۱۲ ۳۴۵ ۶۷۸۹», card in fours, Sheba «IR۰۶ ۲۹۶۰ …»,
-  landline «۰۲۱-۱۲۳۴۵۶۷۸» (`iran_ids.py --format`).
+  landline «۰۲۱-۱۲۳۴۵۶۷۸» (`iran_ids.py --format`). Inside a Persian sentence a number with a
+  hyphen or spaces shows its groups in reverse order: isolate it (`<bdi dir="ltr">` in HTML,
+  U+200E marks in Word; `locale.md` §4).
 - Address order: استان ← شهر ← خیابان / محله ← پلاک (building number) ← واحد
   ← کد پستی. Province and city from a list, not free text.
 - Mark optional fields «(اختیاری)» instead of starring every required one.

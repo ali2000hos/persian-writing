@@ -39,11 +39,12 @@ verification. Bundled Vazirmatn and Lalezar fonts (SIL OFL).
 - `references/` — depth: writing-style, orthography, translation,
   translation-fa-en, chat-answers, lexicon, localization, styles,
   imla-academy, neutral-documentation, locale, market-copy, iran-forms,
-  academic,
+  reports, academic,
   seo-copywriting, fonts, docx-pdf, pptx, html-css, format-skills-fa,
   cleanup/ (paknevis+davat docs)
 - `scripts/` — persian_cleanup.py, fa_lint.py, verify_docx.py, verify_pdf.py,
   lookup.py (+ data/*.tsv), docx_rtl.py, latex_to_omml.py, iran_ids.py,
+  update_toc.py, compare_docx.py,
   install_fonts.sh, download_fonts.py, build_universal.py
 - `portable/` — short system prompt for custom-instruction fields
 - `assets/` — fonts/ (TTFs), persian_words.txt (453K-word frequency

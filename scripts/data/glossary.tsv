@@ -67,3 +67,68 @@ military assets	تجهیزات نظامی / توان نظامی	equipment, ships
 wit	شوخ‌طبعی / ظرافتِ کلام / حاضرجوابی	humour, finesse with words, quick replies	not «بدیهه»: that is improvisation
 grown-ups	آدم‌بزرگ‌ها	in The Little Prince	the canonical rendering in its Persian translations	\bgrown-?ups\b
 tame	اهلی کردن	in The Little Prince	the canonical rendering in its Persian translations	\btam(?:e|es|ed|ing)\b
+# Business and technical reports. Adapted from persian-docx by Sadegh Roozmand (MIT). NOTE = the near concept.
+business plan	طرح کسب‌وکار		not the same as «مدل کسب‌وکار» (business model)
+executive summary	خلاصه‌ی مدیریتی		an academic abstract is «چکیده»
+value proposition	ارزش پیشنهادی به مشتری		a concrete benefit, not a slogan
+go-to-market strategy	راهبرد ورود به بازار		say whether it covers price, channel or both	\bgo[- ]to[- ]market\b
+sales forecast	پیش‌بینی فروش		a target set by management is «هدف فروش»
+sales target	هدف فروش		an expected figure is «پیش‌بینی فروش»
+unit economics	درآمد و هزینه‌ی هر واحد		name the unit: سفارش، مشتری، محصول
+feasibility study	مطالعه‌ی امکان‌سنجی		the earlier screening study is «پیش‌امکان‌سنجی»	\b(?<!pre-)feasibility (?:study|studies)\b
+pre-feasibility study	مطالعه‌ی پیش‌امکان‌سنجی		screens options before the full study
+design capacity	ظرفیت طراحی		real operation is «ظرفیت عملیاتی»; neither is actual output
+working capital	سرمایه در گردش		an amount; the cash conversion cycle is a duration
+break-even point	نقطه‌ی سربه‌سر		say whether in units or money	\bbreak[- ]even\b
+payback period	دوره‌ی بازگشت سرمایه		say simple («ساده») or discounted («تنزیل‌شده»)
+net present value	ارزش فعلی خالص		give the discount rate and horizon	\bnet present value\b|\bNPV\b
+internal rate of return	نرخ بازده داخلی		project or shareholder view	\binternal rate of return\b|\bIRR\b
+sensitivity analysis	تحلیل حساسیت		one assumption changes, the rest fixed; several together: «تحلیل سناریو»
+scenario analysis	تحلیل سناریو		a consistent set of assumptions; one alone: «تحلیل حساسیت»
+revenue	درآمد		cash actually received is «دریافت نقدی»; درآمد is not سود
+cash receipts	دریافت نقدی		when money arrives, not when income is earned
+gross margin	حاشیه‌ی سود ناخالص		a share of the selling price; «markup» is a share of cost
+markup	درصد افزایش روی بها	pricing	a share of cost; «gross margin» is a share of price	\bmark[- ]?up\b(?! language)
+cash flow	جریان نقدی		not سود: a profitable firm can run out of cash
+balance sheet	ترازنامه		a position on one date; «صورت سود و زیان» covers a period
+income statement	صورت سود و زیان		covers a period; «ترازنامه» is one date
+accounts receivable	حساب‌های دریافتنی		what customers owe; what we owe is «حساب‌های پرداختنی»
+accounts payable	حساب‌های پرداختنی		what we owe; what customers owe is «حساب‌های دریافتنی»
+cost of goods sold	بهای تمام‌شده‌ی کالای فروش‌رفته		not all costs of the period	\bcost of goods sold\b|\bCOGS\b
+total addressable market	کل بازار بالقوه		the part we can serve or win is smaller: state which
+conversion rate	نرخ تبدیل		define the start and the end of the conversion
+customer acquisition cost	هزینه‌ی جذب مشتری		say which costs are counted
+market share	سهم بازار		share of total sales; «نرخ نفوذ» is share of the target population
+throughput	خروجی در واحد زمان	operations	the time of one cycle is «زمان چرخه»
+bottleneck	گلوگاه		the step that limits capacity, not any delay
+downtime	مدت توقف		say planned or unplanned
+rework	دوباره‌کاری		repaired output; discarded output is «ضایعات»
+quality assurance	تضمین کیفیت		preventing defects; finding them is «کنترل کیفیت»
+quality control	کنترل کیفیت		finding defects; preventing them is «تضمین کیفیت»
+proof of concept	اثبات امکان‌پذیری		shows it can work; «اجرای آزمایشی» (pilot) runs it in real conditions
+pilot	اجرای آزمایشی	a trial run	a person: «خلبان»	\bpilot (?:project|phase|run|study|programme|program)s?\b
+lead time	زمان تأمین		order to receipt; «مدت حمل» is only part of it
+safety stock	موجودی اطمینان		the reserve; the level that triggers an order is «نقطه‌ی سفارش مجدد»
+reorder point	نقطه‌ی سفارش مجدد		the trigger level; the reserve is «موجودی اطمینان»
+minimum order quantity	حداقل مقدار سفارش		the seller's limit; not the economic order quantity	\bminimum order quantit(?:y|ies)\b|\bMOQ\b
+inventory turnover	گردش موجودی		a ratio over a period
+stockout	کسری موجودی		no stock to meet demand
+customs clearance	ترخیص گمرکی		arrival, clearance and sale are three events
+shipment	محموله		count shipments and items separately
+deliverable	قلم تحویلی	project	a dated event is «نقطه‌ی عطف»
+milestone	نقطه‌ی عطف	project	a dated event; the thing handed over is «قلم تحویلی»
+critical path	مسیر بحرانی	project scheduling	only the scheduling concept, not "a critical route"
+contingency reserve	ذخیره‌ی احتیاطی		money or time held back; «اقدام کاهنده‌ی ریسک» is an action
+risk mitigation	کاهش ریسک		an action; the money held back is «ذخیره‌ی احتیاطی»
+acceptance criteria	معیارهای پذیرش			\bacceptance criteri(?:a|on)\b
+change order	دستور تغییر کار	contract	who may issue it depends on the contract
+effective date	تاریخ اثرگذاری	contract	may differ from the date of signature
+provisional acceptance	تحویل موقت	contract	«تحویل قطعی» comes later
+percentage point	واحد درصد		from ۱۰٪ to ۱۵٪: «۵ واحد درصد», not «۵ درصد»
+median	میانه	statistics	the mean is «میانگین»
+sample size	حجم نمونه		not the size of the population
+mass balance	موازنه‌ی جرمی		an unexplained difference is not yet a loss
+pressure drop	افت فشار		a difference between two points; one point: «فشار»
+rated capacity	ظرفیت اسمی		under stated conditions; not actual output
+service availability	دسترس‌پذیری خدمت		give the period and the excluded downtime
+response time	زمان پاسخ	support	first reply; the fix is «زمان رفع مشکل»

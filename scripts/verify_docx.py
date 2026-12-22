@@ -582,6 +582,12 @@ def check(path, expect_fonts):
         if n_latin_rtl:
             warnings.append(f'{n_latin_rtl} mostly-Latin paragraph(s) set right-to-left — '
                             f'punctuation lands on the wrong side; use <w:bidi w:val="0"/>')
+        hyphen_date = re.compile('[\u0620-\u064a\u066e-\u06d3][^0-9\u06f0-\u06f9A-Za-z\u200e\u2066]*'
+                                 '[0-9\u06f0-\u06f9]{4}-[0-9\u06f0-\u06f9]{1,2}-[0-9\u06f0-\u06f9]{1,2}')
+        n_dates = sum(1 for para in root.iter(w_ + 'p') if hyphen_date.search(_text(para)))
+        if n_dates:
+            warnings.append(f'{n_dates} paragraph(s) with a hyphenated date after Persian text — it shows '
+                            f'backwards (29-09-1405); use slashes or docx_rtl.keep_order()')
     if re.search(r'<w:t[^>]*>[^<]*[\u0600-\u06ff]', doc + styles) is not None:
         langs = set(re.findall(r'<w:lang\b[^>]*\bw:bidi="([^"]+)"', doc + styles))
         if not langs:
