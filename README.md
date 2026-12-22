@@ -62,7 +62,7 @@ portable package (`plugin.json` + `skills/persian-writing/`):
 hermes plugins install ali2000hos/persian-writing --enable
 ```
 Without `--enable`, run `hermes plugins enable persian-writing` later; check with
-`hermes plugins list`.
+`hermes plugins list`. (Package layout contributed by the AlirezaM02 fork.)
 
 **Cursor / Windsurf / other agents:** clone into your repo (e.g.
 `skills/persian-writing/`) and add one rule line:
