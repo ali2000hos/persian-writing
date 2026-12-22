@@ -251,9 +251,10 @@ direction of what surrounds them. So:
 
 <!-- fa-lint-ignore-end -->
 
-**Rule 1: lead with a Persian word.** Every sentence, bullet, heading, table
-cell, caption and message must start with a Persian word. The fix is almost
-always natural Persian anyway, because Persian names a thing by its kind:
+**Rule 1: lead with a Persian word.** Every paragraph, sentence, bullet,
+heading, table cell, caption and message must start with a Persian word — not
+Latin, a code span or a Latin digit. The fix is almost always natural Persian
+anyway, because Persian names a thing by its kind:
 
 <!-- fa-lint-ignore-start -->
 
@@ -288,14 +289,17 @@ python3 scripts/persian_cleanup.py --bidi --in text.md --out text.md
 python3 scripts/persian_cleanup.py --edit --bidi --in text.md --out text.md
 ```
 
-`--bidi` puts an invisible RIGHT-TO-LEFT MARK (U+200F, RLM) at the start of only
-those lines and table cells, after any Markdown marker (`- `, `## `, `> `,
-`1. `). A line counts as Persian when at least a quarter of its letters are
-Persian — so «Kubernetes چیست؟» gets the mark even though it has more Latin
-letters, while an English sentence that merely quotes a Persian word stays
-untouched. It skips code blocks, inline code, URLs and placeholders. Running it
-twice changes nothing. `fa_lint.py --check` reports the lines that need it as
-`bidi-start`.
+`--bidi` (and the chat-output wrapper `scripts/rtl_output.py`) puts an
+invisible RIGHT-TO-LEFT MARK (U+200F, RLM) at the start of only those lines and
+table cells, after any Markdown marker (`- `, `## `, `> `, `1. `). A line
+counts as Persian when at least a quarter of its letters are Persian and its
+Persian words are at least as many as its Latin words — so «Kubernetes چیست؟»
+gets the mark even though it has more Latin letters, while an English sentence
+that merely quotes a Persian word stays untouched. It skips code blocks, inline
+code, URLs and placeholders. Running it twice changes nothing. `fa_lint.py
+--check` reports the lines that need it as `bidi-start`; `rtl_output.py --check`
+does the same for a final chat reply and exits non-zero when a block needs the
+fallback mark.
 
 It is opt-in, not part of `--edit`, because invisible characters have costs:
 they break exact-match search, and pasted into code or a filename they cause

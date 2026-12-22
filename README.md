@@ -76,6 +76,7 @@ as knowledge (GPTs / Projects / Gems) — the whole skill in one self-contained 
 ```bash
 python3 scripts/persian_cleanup.py --edit --spellcheck --in draft.txt --out draft.txt  # fix + spell-check
 python3 scripts/fa_lint.py --check draft.txt                       # lint report
+python3 scripts/rtl_output.py --check reply.md                     # RLM for Persian blocks opening with Latin
 python3 scripts/latex_to_omml.py --docx out.docx                   # LaTeX → Word OMML math
 python3 scripts/verify_docx.py out.docx --fix --sanitize            # DOCX RTL + integrity
 python3 scripts/verify_pdf.py out.pdf --expect-font Vazirmatn      # PDF QA
@@ -98,9 +99,9 @@ AGENTS.md                guidance for any AI agent
 references/              writing-style, orthography, content-structures, academic,
                          social-channels, seo-copywriting, fonts, docx-pdf, pptx,
                          html-css, format-skills-fa, cleanup/
-scripts/                 persian_cleanup, fa_lint, latex_to_omml, verify_docx,
-                         verify_pdf, check_version, install_fonts, download_fonts,
-                         build_universal
+scripts/                 persian_cleanup, fa_lint, rtl_output, latex_to_omml,
+                         verify_docx, verify_pdf, check_version, install_fonts,
+                         download_fonts, build_universal
 assets/                  fonts (TTF) + 453K-word dictionary
 universal/               single-file edition for chat-only AIs
 .claude-plugin/          Claude Code plugin manifests
@@ -112,6 +113,13 @@ After editing SKILL.md or references, regenerate the single-file edition:
 
 ## Version history
 
+- **1.11.0** — Chat-output RTL fallback. New zero-dependency
+  `scripts/rtl_output.py` checks or wraps a Markdown reply so every Persian
+  block that still opens with Latin, a code span or a Latin digit gets an
+  invisible RLM; code, links, quotations and English lines are untouched.
+  SKILL.md, chat-answers.md and orthography.md state the block-level rule
+  (paragraph, sentence, bullet, heading, table cell, caption) and the
+  `--check`/pipe workflow. The universal edition is regenerated.
 - **1.10.0** — Content-safety hardening. Shared protection module
   (`scripts/fa_regions.py`) freezes code, math, URLs, placeholders, versions,
   identifiers, table rows, list markers and quotations before any edit;

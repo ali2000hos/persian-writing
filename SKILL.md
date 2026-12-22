@@ -8,7 +8,7 @@ description: >
   For mixed-language work, apply Persian conventions to Persian prose only.
   Arabic script alone does not establish the language.
 metadata:
-  version: 1.10.0
+  version: 1.11.0
   compatibility: >
     Any agent that reads Markdown skills (Claude, Claude Code, Cursor, Codex,
     custom harnesses; chat-only AIs via universal/persian-writing-universal.md).
@@ -189,15 +189,17 @@ Full rules in `references/orthography.md`. These apply to every deliverable:
    term, a button name, a title), use «گیومه», not bold — orthography.md §4.1.
    Spelling questions (hamza, joined/separate, سپاس‌گزار vs قانون‌گذار):
    imla-academy.md.
-7. **Never start a Persian line with a Latin word.** Chat apps, GitHub, Telegram
-   and most editors set each paragraph's direction from its FIRST letter, so
-   «React یک کتابخانه است.» renders left-to-right — wrong alignment, the period
-   on the wrong side, words scrambled. This covers every sentence, bullet,
-   heading, table cell and caption. Lead with a Persian word instead:
-   «کتابخانه‌ی React…»، «ابزار Docker…»، «دستور `npm install`…».
-   For plain-text output where a line must open with a name,
-   `persian_cleanup.py --bidi` adds an invisible direction mark. Full rules:
-   orthography.md §9.
+7. **Never start a Persian block with a Latin word, code span or Latin digit.**
+   Chat apps, GitHub, Telegram and most editors set each block's direction from
+   its FIRST strong character, so «React یک کتابخانه است.» renders
+   left-to-right — wrong alignment, the period on the wrong side, words
+   scrambled. This covers every paragraph, sentence, bullet, heading, table
+   cell and caption. Lead with a Persian word instead: «کتابخانه‌ی React…»،
+   «ابزار Docker…»، «دستور `npm install`…». For assistant/chat Markdown,
+   run `python3 scripts/rtl_output.py --check` (or pipe the final answer
+   through it) as the mechanical fallback: it prefixes an invisible RLM to
+   only the Persian blocks that still open with Latin, leaving code, URLs,
+   quotations and English lines untouched. Full rules: orthography.md §9.
 
 Two scripts enforce this mechanically — use both before delivering Persian text:
 
@@ -207,6 +209,8 @@ python3 scripts/persian_cleanup.py --edit --in text.md --out text.md
 # 2. LINT: report what still needs contextual judgment (dashes, میشود forms,
 #    fake tanvin, register issues) — fix these by hand
 python3 scripts/fa_lint.py --check text.md
+# For a chat/Markdown reply that may be shown on an auto-direction surface:
+python3 scripts/rtl_output.py --check reply.md
 #    options: --translationese (مورد…قرار، توسط، بر روی، نمودن), --json,
 #    --style khodemooni|mamooli|rasmi (را/رو and verb forms vs a named style)
 ```

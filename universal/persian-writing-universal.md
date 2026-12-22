@@ -200,15 +200,17 @@ Full rules in `the «Orthography (نگارش و رسم‌الخط)» part below`
    term, a button name, a title), use «گیومه», not bold — orthography.md §4.1.
    Spelling questions (hamza, joined/separate, سپاس‌گزار vs قانون‌گذار):
    imla-academy.md.
-7. **Never start a Persian line with a Latin word.** Chat apps, GitHub, Telegram
-   and most editors set each paragraph's direction from its FIRST letter, so
-   «React یک کتابخانه است.» renders left-to-right — wrong alignment, the period
-   on the wrong side, words scrambled. This covers every sentence, bullet,
-   heading, table cell and caption. Lead with a Persian word instead:
-   «کتابخانه‌ی React…»، «ابزار Docker…»، «دستور `npm install`…».
-   For plain-text output where a line must open with a name,
-   `persian_cleanup.py --bidi` adds an invisible direction mark. Full rules:
-   orthography.md §9.
+7. **Never start a Persian block with a Latin word, code span or Latin digit.**
+   Chat apps, GitHub, Telegram and most editors set each block's direction from
+   its FIRST strong character, so «React یک کتابخانه است.» renders
+   left-to-right — wrong alignment, the period on the wrong side, words
+   scrambled. This covers every paragraph, sentence, bullet, heading, table
+   cell and caption. Lead with a Persian word instead: «کتابخانه‌ی React…»،
+   «ابزار Docker…»، «دستور `npm install`…». For assistant/chat Markdown,
+   run `python3 scripts/rtl_output.py --check` (or pipe the final answer
+   through it) as the mechanical fallback: it prefixes an invisible RLM to
+   only the Persian blocks that still open with Latin, leaving code, URLs,
+   quotations and English lines untouched. Full rules: orthography.md §9.
 
 Two scripts enforce this mechanically — use both before delivering Persian text:
 
@@ -218,6 +220,8 @@ python3 scripts/persian_cleanup.py --edit --in text.md --out text.md
 # 2. LINT: report what still needs contextual judgment (dashes, میشود forms,
 #    fake tanvin, register issues) — fix these by hand
 python3 scripts/fa_lint.py --check text.md
+# For a chat/Markdown reply that may be shown on an auto-direction surface:
+python3 scripts/rtl_output.py --check reply.md
 #    options: --translationese (مورد…قرار، توسط، بر روی، نمودن), --json,
 #    --style khodemooni|mamooli|rasmi (را/رو and verb forms vs a named style)
 ```
@@ -1040,9 +1044,10 @@ direction of what surrounds them. So:
 
 <!-- fa-lint-ignore-end -->
 
-**Rule 1: lead with a Persian word.** Every sentence, bullet, heading, table
-cell, caption and message must start with a Persian word. The fix is almost
-always natural Persian anyway, because Persian names a thing by its kind:
+**Rule 1: lead with a Persian word.** Every paragraph, sentence, bullet,
+heading, table cell, caption and message must start with a Persian word — not
+Latin, a code span or a Latin digit. The fix is almost always natural Persian
+anyway, because Persian names a thing by its kind:
 
 <!-- fa-lint-ignore-start -->
 
@@ -1077,14 +1082,17 @@ python3 scripts/persian_cleanup.py --bidi --in text.md --out text.md
 python3 scripts/persian_cleanup.py --edit --bidi --in text.md --out text.md
 ```
 
-`--bidi` puts an invisible RIGHT-TO-LEFT MARK (U+200F, RLM) at the start of only
-those lines and table cells, after any Markdown marker (`- `, `## `, `> `,
-`1. `). A line counts as Persian when at least a quarter of its letters are
-Persian — so «Kubernetes چیست؟» gets the mark even though it has more Latin
-letters, while an English sentence that merely quotes a Persian word stays
-untouched. It skips code blocks, inline code, URLs and placeholders. Running it
-twice changes nothing. `fa_lint.py --check` reports the lines that need it as
-`bidi-start`.
+`--bidi` (and the chat-output wrapper `scripts/rtl_output.py`) puts an
+invisible RIGHT-TO-LEFT MARK (U+200F, RLM) at the start of only those lines and
+table cells, after any Markdown marker (`- `, `## `, `> `, `1. `). A line
+counts as Persian when at least a quarter of its letters are Persian and its
+Persian words are at least as many as its Latin words — so «Kubernetes چیست؟»
+gets the mark even though it has more Latin letters, while an English sentence
+that merely quotes a Persian word stays untouched. It skips code blocks, inline
+code, URLs and placeholders. Running it twice changes nothing. `fa_lint.py
+--check` reports the lines that need it as `bidi-start`; `rtl_output.py --check`
+does the same for a final chat reply and exits non-zero when a block needs the
+fallback mark.
 
 It is opt-in, not part of `--edit`, because invisible characters have costs:
 they break exact-match search, and pasted into code or a filename they cause
@@ -1453,9 +1461,13 @@ Short sentences, concrete words, active verbs. None of the AI shape in `writing-
 
 ## 3. Display: lines that render right-to-left
 
-- Start every line, bullet, heading and table cell with a Persian word. A line that starts with
-  an English word or a number in Latin script displays left-to-right in chat apps and on GitHub:
-  write «کتابخانهٔ React…», not «React یک کتابخانه است».
+- Start every block — paragraph, sentence, bullet, heading and table cell — with a Persian
+  word, not an English word, code span or Latin digit. A block that starts with a Latin
+  character displays left-to-right in chat apps and on GitHub: write «کتابخانهٔ React…», not
+  «React یک کتابخانه است».
+- Before sending a chat/Markdown answer, run `python3 scripts/rtl_output.py --check` (or pipe
+  the final answer through it). It adds an invisible RLM only to Persian blocks that still
+  open with Latin; it never touches code, links, quotations or English lines.
 - Put code, commands, file paths and URLs in code spans or code blocks.
 - In Markdown lists use `-` or Latin `1.`: a Persian «۱.» is not read as a list.
 - An inline path or endpoint with a leading or trailing slash can still move: wrap the whole code

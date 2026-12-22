@@ -20,9 +20,13 @@ Short sentences, concrete words, active verbs. None of the AI shape in `writing-
 
 ## 3. Display: lines that render right-to-left
 
-- Start every line, bullet, heading and table cell with a Persian word. A line that starts with
-  an English word or a number in Latin script displays left-to-right in chat apps and on GitHub:
-  write «کتابخانهٔ React…», not «React یک کتابخانه است».
+- Start every block — paragraph, sentence, bullet, heading and table cell — with a Persian
+  word, not an English word, code span or Latin digit. A block that starts with a Latin
+  character displays left-to-right in chat apps and on GitHub: write «کتابخانهٔ React…», not
+  «React یک کتابخانه است».
+- Before sending a chat/Markdown answer, run `python3 scripts/rtl_output.py --check` (or pipe
+  the final answer through it). It adds an invisible RLM only to Persian blocks that still
+  open with Latin; it never touches code, links, quotations or English lines.
 - Put code, commands, file paths and URLs in code spans or code blocks.
 - In Markdown lists use `-` or Latin `1.`: a Persian «۱.» is not read as a list.
 - An inline path or endpoint with a leading or trailing slash can still move: wrap the whole code
