@@ -134,10 +134,13 @@ _PUNCT_TO_FA = {
 # Common Persian verb prefixes that take ZWNJ
 _VERB_PREFIXES = ("می", "نمی", "بر", "باز", "بی", "می\u200c")  # last one is already-correct
 
-# Preverb particles that join the verb stem with ZWNJ removal (compound verbs).
-# 'در', 'بر', 'بی' are excluded because they are common prepositions/adjectives
-# (e.g. 'بی داشتن', 'در گفتن', 'بر داشتن') whose automatic joining corrupts prose.
-_COMPOUND_PREFIXES = ("فرا", "باز", "فرورد", "وا")
+# Match complete pairs. Combining every prefix with every stem would turn
+# ordinary phrases such as «در را باز کرد» into a single verb.
+_COMPOUND_VERB = re.compile(
+    r"\b(?:فرا[ \t]+(?:گرفتن|گرفت|گرفته|رسید|رسیدن|خواند|خواندن)"
+    r"|باز[ \t]+(?:گشتن|گشت|گشتم|گشته|یافت|یافتن|گرفتن|گرفت)"
+    r"|وا[ \t]+(?:گذاشت|گذاشتن|داشت|داشتن|ایستاد|ایستادن))\b"
+)
 
 # Suffixes that attach with ZWNJ
 _SUFFIXES = ("تر", "ترین", "ها", "های", "هایی", "هایی که", "ام", "ات", "اش")
@@ -169,7 +172,7 @@ _MD_LIST = re.compile(r"^\s*[-*+]\s+|^\s*\d+\.\s+", flags=re.MULTILINE)
 
 # Ellipsis regexes (3+ dots with optional spaces → single …)
 # We don't consume trailing whitespace — that's remove_extra_spaces's job.
-_ELLIPSIS_DOTS = re.compile(r"(?:\.\s*){2,}\.")        # ... or . . .
+_ELLIPSIS_DOTS = re.compile(r"(?:\.[ \t]*){2,}\.")        # ... or . . .
 _ELLIPSIS_MANY = re.compile(r"\.{4,}")                  # 4+ raw dots → …
 _ELLIPSIS_COLLAPSE = re.compile(r"\u2026{2,}")          # ……… → …
 
@@ -215,6 +218,8 @@ _PROTECTED_PATTERNS = (
     _FENCED_CODE,
     _TABLE_ROW,
     _INLINE_CODE,
+    # Two trailing spaces signal a Markdown hard line break.
+    re.compile(r"(?<=\S) {2,}(?=\r?\n)"),
     # LaTeX display and inline math (protected so digits, commas and quotes stay valid TeX;
     # inline $...$ follows Pandoc tex_math_dollars rules to avoid matching $100 currency)
     re.compile(r"\$\$[\s\S]+?\$\$"),
@@ -227,6 +232,8 @@ _PROTECTED_PATTERNS = (
     re.compile(r"https?://[^\s)\]}>\"'\u060c\u061b\u061f]+|www\.[^\s)\]}>\"'\u060c\u061b\u061f]+"),
     # Email addresses
     re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b"),
+    # Keep account handles intact, including digits after underscores.
+    re.compile(r"(?<!\w)@[A-Za-z0-9_]+"),
     # IBAN
     re.compile(r"\b[A-Z]{2}\d{2}[A-Za-z0-9]{12,30}\b"),
     # International phone numbers with + or 00
@@ -300,8 +307,7 @@ def restore_regions(text: str, tokens: Sequence[str]) -> str:
     return text
 
 # Collapsed-letter pattern: عااااللللیییی → عالی (3+ repeats → 1)
-_REPEATED_LETTER = re.compile(r"(.)\1{2,}")
-_REPEATED_LETTER_DICT = re.compile(r"(.)\1+")
+_REPEATED_LETTER = re.compile(r"([ء-غف-يپچژکگی])\1{2,}")
 
 # Common Persian misspellings → correct form (curated subset for spellcheck)
 # This is NOT a full dictionary — it covers frequent mistakes.
@@ -603,7 +609,7 @@ def remove_extra_spaces(text: str) -> str:
     # had one: files normally end with a newline, and dropping it shows up as a
     # spurious diff in every version-controlled document the tool touches.
     ends_with_newline = text.endswith("\n")
-    text = text.strip()
+    text = text.strip("\n")
     if ends_with_newline:
         text += "\n"
     return text
@@ -614,7 +620,7 @@ def remove_extra_spaces(text: str) -> str:
 # ---------------------------------------------------------------------------
 
 def fix_arabic_chars(text: str) -> str:
-    """Map Arabic ي/ك/ة/ؤ/إ/أ to their Persian equivalents."""
+    """Normalize Arabic letter variants while preserving أ and ؤ."""
     return text.translate(_ARABIC_TO_PERSIAN)
 
 
@@ -685,7 +691,7 @@ def fix_zwnj_verbs(text: str) -> str:
     """
     # Handle می / نمی followed by space then a verb stem (Persian letters).
     # The verb stem should be at least 2 letters and word-bounded.
-    text = re.sub(r"\b(ن?می)\s+([ء-ی]{2,})", r"\1" + ZWNJ + r"\2", text)
+    text = re.sub(r"\b(ن?می)[ \t]+([ء-غف-يپچژکگی]{2,})", r"\1" + ZWNJ + r"\2", text)
     return text
 
 
@@ -693,28 +699,29 @@ def fix_zwnj_compound_verbs(text: str) -> str:
     """Remove the space inside compound verbs formed from preverb + verb stem.
     'فرا گرفتن' → 'فراگرفتن', 'باز گشتن' → 'بازگشتن'.
     """
-    # We only join when followed by a known verb-stem pattern. Conservative:
-    # join prefix + space + stem when stem is a common verb root.
-    common_stems = (
-        "گرفتن|گرفت|می‌گیرم|گرفته|برداشتن|گشتن|گشت|گشتم|نشست|نشستن|ایستاد|ایستادن|"
-        "آمد|آمدن|رفت|رفتن|داشت|داشتن|شد|شدن|کرد|کردن|زد|زدن|خورد|خوردن|"
-        "یافت|یافتن|گذاشت|گذاشتن|داد|دادن|گفت|گفتن|دید|دیدن|دانست|دانستن"
-    )
-    pattern = re.compile(
-        r"\b(" + "|".join(_COMPOUND_PREFIXES) + r")\s+(" + common_stems + r")\b"
-    )
-    return pattern.sub(r"\1\2", text)
+    return _COMPOUND_VERB.sub(lambda m: "".join(m.group().split()), text)
 
+
+# Only undo a ZWNJ when both sides identify a familiar noun phrase.
+# A following «و» alone says nothing about the preceding comparative.
+_TAR_NOUNS = frozenset(
+    "خانه آشپزخانه اتاق میز پنجره صفحه سایت لباس کفش ظرف زمین کوزه "
+    "سبزی میوه گل نان شیرینی خیار سیب غذا آدم بچه پوست موی مو نسیم هوا".split()
+)
+_TAR_ADJECTIVES = frozenset(
+    "تمیز پاک مرتب تازه فرز خشک خالی چابک کثیف شاداب ترد باریک برشته "
+    "نرم براق شیرین خنک مرطوب".split()
+)
 
 _LEXICAL_COMPARATIVES = {"بهتر", "بیشتر", "کمتر", "پیشتر", "بدتر", "مهتر", "کهتر"}
-_COORD_COMP_AHEAD = re.compile(r"^\s+و\s+([ء-یء-۾]+)(?:\s+تر\b|\u200cتر\b)")
+_COORD_COMP_AHEAD = re.compile(r"^[ \t]+و[ \t]+([ء-غف-يپچژکگی]+)(?:[ \t]+تر\b|\u200cتر\b)")
 
 
 def _is_coord_comparative(tail: str) -> bool:
     """Check if ' و Y' represents a coordinated comparative (e.g. ' و پیچیده‌تر', ' و بهتر')."""
     if _COORD_COMP_AHEAD.match(tail):
         return True
-    m_lex = re.match(r"^\s+و\s+([ء-یء-۾]+)\b", tail)
+    m_lex = re.match(r"^[ \t]+و[ \t]+([ء-غف-يپچژکگی]+)\b", tail)
     return bool(m_lex and m_lex.group(1) in _LEXICAL_COMPARATIVES)
 
 
@@ -727,21 +734,22 @@ def fix_zwnj_suffixes(text: str) -> str:
       both 'تر' elements are comparative suffixes and receive ZWNJ.
     - Coordinated non-comparative compounds ('تر و تمیز', 'تر و تازه', 'تر و فرز', 'تر و خشک'):
       'تَر' is an independent adjective in a hendiadys compound; it stays detached.
-      Also un-joins any mistakenly attached 'X‌تر و Y' (e.g. 'سایت‌تر و تمیز' → 'سایت تر و تمیز').
+      Also un-joins recognized cases of 'X‌تر و Y' (e.g. 'سایت‌تر و تمیز' → 'سایت تر و تمیز').
     """
     # 1. plural suffixes: ها, های, هایی
-    text = re.sub(r"([ء-یء-۾]+)\s+(ها(?:ی|یی)?)\b", r"\1" + ZWNJ + r"\2", text)
+    text = re.sub(r"([ء-غف-يپچژکگی]+)[ \t]+(ها(?:ی|یی)?)\b", r"\1" + ZWNJ + r"\2", text)
     # 2. superlative suffix 'ترین' (always a suffix, never independent)
-    text = re.sub(r"([ء-یء-۾]{2,})\s+(ترین)\b", r"\1" + ZWNJ + r"\2", text)
+    text = re.sub(r"([ء-غف-يپچژکگی]{2,})[ \t]+(ترین)\b", r"\1" + ZWNJ + r"\2", text)
 
     # 3. un-join mistakenly attached 'تر' ONLY in non-comparative idioms (e.g. 'سایت‌تر و تمیز' → 'سایت تر و تمیز')
     def _unjoin_if_idiom(m):
-        w, tail = m.group(1), m.group(2)
-        if _is_coord_comparative(" و " + tail):
-            return m.group(0)  # Keep joined: سخت‌تر و پیچیده‌تر
-        return f"{w} تر و {tail}"
+        if m[1] not in _TAR_NOUNS or m[2] not in _TAR_ADJECTIVES:
+            return m[0]
+        if _is_coord_comparative(text[m.end():m.end() + 40]):
+            return m[0]
+        return m[1] + " تر"
 
-    text = re.sub(r"([ء-یء-۾]+)" + ZWNJ + r"تر\s+و\s+([ء-یء-۾]+)", _unjoin_if_idiom, text)
+    text = re.sub(r"\b([ء-غف-يپچژکگی]+)‌تر(?= و ([ء-غف-يپچژکگی]+)\b)", _unjoin_if_idiom, text)
 
     # 4. comparative suffix 'تر':
     def _join_tar(m):
@@ -753,7 +761,7 @@ def fix_zwnj_suffixes(text: str) -> str:
             return m.group(0)  # Keep detached: تر و تمیز
         return w + ZWNJ + "تر"
 
-    text = re.sub(r"([ء-یء-۾]{2,})\s+تر\b", _join_tar, text)
+    text = re.sub(r"([ء-غف-يپچژکگی]{2,})[ \t]+تر\b", _join_tar, text)
     return text
 
 
@@ -762,7 +770,7 @@ def fix_zwnj_possessives(text: str) -> str:
     'خانه ام' → 'خانه‌ام', 'کتابت' (no space — already joined correctly).
     """
     pattern = re.compile(
-        r"([ء-یء-۾][ء-یء-۾]*?)\s+(" + "|".join(_POSSESSIVES) + r")\b"
+        r"([ء-غف-يپچژکگی]+?)[ \t]+(" + "|".join(_POSSESSIVES) + r")\b"
     )
     return pattern.sub(r"\1" + ZWNJ + r"\2", text)
 
@@ -808,7 +816,11 @@ def normalize_persian(
 
     # 3-4. Diacritics + keshide removal
     for d in _DIACRITICS:
-        text = text.replace(d, "")
+        if d == "\u0654":
+            # Keep ezafe on final heh, including on a second normalization.
+            text = re.sub(r"(?<!ه)\u0654", "", text)
+        else:
+            text = text.replace(d, "")
     text = text.replace("\u0640", "")  # tatweel/keshide
 
     # 5. Digits → Persian
@@ -867,8 +879,8 @@ def _dict_aware_collapse(text: str, dictionary: set) -> str:
         if core in dictionary:
             return w
         # Build candidates from least to most aggressive
-        c_4to2 = re.sub(r"(.)\1{3,}", r"\1\1", core)         # 4+ → 2
-        c_3to2 = re.sub(r"(.)\1{2,}", r"\1\1", core)         # 3+ → 2
+        c_4to2 = re.sub(r"([ء-غف-يپچژکگی])\1{3,}", r"\1\1", core)         # 4+ → 2
+        c_3to2 = re.sub(r"([ء-غف-يپچژکگی])\1{2,}", r"\1\1", core)         # 3+ → 2
         c_3to1 = _REPEATED_LETTER.sub(r"\1", core)             # 3+ → 1
         for c in (c_4to2, c_3to2, c_3to1):
             if c != core and c in dictionary:

@@ -194,9 +194,9 @@ def fix_safe(text):
         return m.group(0) if w in ENCLITIC_BLACKLIST else w + ZWNJ + m.group(2)
     text = re.sub(r'\b(' + FA_LETTER + r'+ه) (ام|ات|اش|ای|اید|اند)\b', _encl, text)
     # Latin punctuation in Persian context
-    text = re.sub(r'(?<=[' + PERSIAN + r'])\s*\?', '؟', text)
-    text = re.sub(r'(?<=[' + PERSIAN + r'])\s*,\s*(?=[' + PERSIAN + r'])', '، ', text)
-    text = re.sub(r'(?<=[' + PERSIAN + r'])\s*;\s*(?=[' + PERSIAN + r'])', '؛ ', text)
+    text = re.sub(r'(?<=[' + PERSIAN + r'])[ \t]*\?', '؟', text)
+    text = re.sub(r'(?<=[' + PERSIAN + r'])[ \t]*,[ \t]*(?=[' + PERSIAN + r'])', '، ', text)
+    text = re.sub(r'(?<=[' + PERSIAN + r'])[ \t]*;[ \t]*(?=[' + PERSIAN + r'])', '؛ ', text)
     # Spacing hygiene: no space before Persian punctuation, one after.
     # The space must belong to a WORD, not to Markdown structure: a bullet
     # «- ! ...», a table cell «| ؟ |» or an indent are separators, and gluing
@@ -223,7 +223,7 @@ def fix_aggressive(text):
             return m.group(0)
         return w + ZWNJ + "تر"
 
-    text = re.sub(r'(' + FA_LETTER + r'{2,})\s+تر\b', _join_tar, text)
+    text = re.sub(r'(' + FA_LETTER + r'{2,})[ \t]+تر\b', _join_tar, text)
     # straight quotes wrapping Persian → گیومه
     text = re.sub(r'"([^"\n]*' + FA_LETTER + r'[^"\n]*)"', r'«\1»', text)
     return text

@@ -12,6 +12,7 @@ from scripts.fa_lint import (
     check_remaining,
     find_hekasre,
     fix_safe,
+    fix_aggressive,
     rhythm_report,
 )
 from scripts.persian_cleanup import protect_regions, restore_regions
@@ -60,6 +61,11 @@ class TestFaLint(unittest.TestCase):
         report = rhythm_report(tech_text)
         no_long = [item for item in report if item[0] == "no-long-sentence"]
         self.assertEqual(len(no_long), 0, "Technical text should not be penalized for short concise sentences.")
+
+    def test_fixes_do_not_join_lines(self):
+        for text in ("اول,\nدوم", "اول;\n\nدوم", "سؤال\n?", "ساده\nتر"):
+            with self.subTest(text=text):
+                self.assertEqual(fix_aggressive(fix_safe(text)), text)
 
     def test_fa_lint_tar_behavior(self):
         """Linter must flag un-joined coordinated comparatives, while ignoring coordinated 'تر و Y' idioms."""

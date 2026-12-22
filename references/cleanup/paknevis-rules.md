@@ -41,11 +41,11 @@ any separator** (not even ZWNJ).
 | `فرا گرفت` | `فراگرفت` |
 | `باز گشتن` | `بازگشتن` |
 | `باز گشت` | `بازگشت` |
-| `در یافت` | `دریافت` |
 | `وا گذاشت` | `واگذاشت` |
 
-The function joins a known preverb (`فرا`, `باز`, `در`, `بر`, `بی`, `وا`)
-to a known verb stem when separated by a space.
+Join only recognized pairs on the same line. Keep «در را باز کرد» and
+«پنجره باز شد» separate. When «باز» means «دوباره», check the sentence
+before accepting an edit. The tool cannot infer intent from a verb alone.
 
 ---
 
@@ -183,15 +183,9 @@ Note: this function does **not** convert English `?` to Persian `؟`. Use
 
 ## 12. Extra-space removal — `remove_extra_spaces`
 
-Collapses multiple spaces/tabs into one, trims trailing spaces per line,
-and strips leading/trailing whitespace from the whole string. Preserves
-newlines.
-
-| Before | After |
-|--------|-------|
-| `سلام  دنیا` | `سلام دنیا` |
-| `سلام\tدنیا` | `سلام دنیا` |
-| `  سلام  ` | `سلام` |
+Collapse runs of two to four spaces or tabs inside a line. Preserve
+indentation and wide gaps used for signatures. The default editorial pass
+also protects Markdown hard breaks (two or more spaces before a newline).
 
 ---
 

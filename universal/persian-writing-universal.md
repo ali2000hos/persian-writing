@@ -220,21 +220,24 @@ Two scripts enforce this mechanically — use both before delivering Persian tex
 
 ```bash
 # 1. FIX: paknevis-style editorial pass (ZWNJ, chars, digits, punctuation, گیومه)
-python3 the persian_cleanup script (full package; chat-only AIs apply the equivalent rules manually) --edit --in text.md --out text.md
+python3 the persian_cleanup script (full package; chat-only AIs apply the equivalent rules manually) --edit --in text.md --out edited.md
 # 2. LINT: report what still needs contextual judgment (dashes, میشود forms,
 #    fake tanvin, register issues) — fix these by hand
-python3 the fa_lint script (full package; chat-only AIs apply the equivalent rules manually) --check text.md
+python3 the fa_lint script (full package; chat-only AIs apply the equivalent rules manually) --check edited.md
 #    options: --translationese (مورد…قرار، توسط، بر روی، نمودن), --json,
 #    --style khodemooni|mamooli|rasmi (را/رو and verb forms vs a named style)
 ```
 
 Use `--edit` for prose and Markdown. It skips recognized code spans, fenced
-blocks, table rows, IPv4 endpoints and placeholders such as `%1$s` and `{0}`.
+blocks, table rows, account handles, IPv4 endpoints and placeholders such as `%1$s` and `{0}`.
 For JSON, PO and templates, extract only translatable values first. Preserve
 keys, escapes, markup and all format arguments. Reparse the result and compare
 the placeholder names, counts and types with the source before delivery.
-When editing prose, keep factual claims, uncertainty and the writer’s tone
-intact. If a proposed correction changes meaning, flag it separately.
+Compare the edited draft with the original before delivery. Check numbers,
+units, negation, quoted text and paragraph breaks. Read ambiguous verbs in
+context. Keep «باز کرد» separate in «در را باز کرد». In the sentence
+«به خانه بازگشت» the prefix is part of the verb. Keep the writer’s tone and degree of certainty.
+If a proposed correction changes meaning, flag it separately.
 
 `persian_cleanup.py` is a full toolkit (paknevis + davat merged): aggressive
 cleaning for NLP (`--preset persian`), single functions (`--fn convert_digits`),

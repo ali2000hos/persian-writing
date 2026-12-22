@@ -14,11 +14,38 @@ from scripts.persian_cleanup import (
     fix_persian_punctuation,
     fix_zwnj_compound_verbs,
     fix_zwnj_suffixes,
+    normalize_persian,
     remove_extra_spaces,
 )
 
 
 class TestPersianCleanup(unittest.TestCase):
+    def test_edit_preserves_line_boundaries(self):
+        for text in ("می\nروم", "کتاب\n\nها", "خانه\nام", "فرا\nگرفت",
+                     "بهترین\nتر", "بزرگ\nترین", "الف.\n.\n.", "می ۲۰۲۵"):
+            with self.subTest(text=text):
+                self.assertEqual(edit_persian(text), text)
+
+    def test_markdown_layout_and_handles(self):
+        text = "    كاربر @test_456  \n    3 پیام دارد"
+        expected = "    کاربر @test_456  \n    ۳ پیام دارد"
+        self.assertEqual(edit_persian(text), expected)
+        self.assertEqual(edit_persian(expected), expected)
+
+    def test_ambiguous_verbs_and_comparatives(self):
+        for text in ("در را باز کرد", "پنجره باز شد", "باز گفت که نمی‌آید",
+                     "راه ساده‌تر و کم‌هزینه است", "سریع‌تر و امن", "بهتر و سریع‌تر و دقیق‌تر"):
+            with self.subTest(text=text):
+                self.assertEqual(edit_persian(text), text)
+
+    def test_normalization_preserves_numbers_markup_and_ezafe(self):
+        for use_dict in (True, False):
+            def norm(s):
+                return normalize_persian(s, use_dictionary=use_dict, dictionary={"عالی"})
+            expected = "### هزینهٔ ساخت ۱۰۰۰۰۰ تومان\n---\nعالی"
+            self.assertEqual(norm("### هزینه‌ی ساخت 100000 تومان\n---\nعاااالی"), expected)
+            self.assertEqual(norm(expected), expected)
+
     def test_localized_message(self):
         for token in ("192.168.1.10:8080", "127.0.0.1", "%1$s", "%2$d", "{0}"):
             with self.subTest(token=token):
