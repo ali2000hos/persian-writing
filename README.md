@@ -147,17 +147,18 @@ After editing SKILL.md or references, regenerate the single-file edition:
   (from the h3sam fork). Agent Plugins v1 package for Hermes Agent: root
   `plugin.json` and `skills/persian-writing/` as symlinks, which also gives the
   Claude Code plugin its `skills/` folder (from the AlirezaM02 fork).
-- **1.7.0** — spelling, documentation, locale and market copy. New
-  references: `imla-academy.md` (Academy دستور خط, hamza, tanvin, homophone
-  traps), `neutral-documentation.md` (plain docs, UI strings, error
-  messages), `locale.md` (Solar Hijri dates, تومان/ریال, separators, weekend,
-  تعارف), `market-copy.md` (claims check, payment/OTP/delivery microcopy) and
-  `styles.md` (خودمونی / معمولی / رسمی as named styles on request; register
-  detection still decides when none is named). «گیومه» marks key terms, UI
-  names and titles inside Persian sentences instead of bold
-  (orthography.md §4.1). Translation rules P65–P68 and a terminology sheet.
-  `fa_lint.py` gains `--translationese`, `--json`, `--style` and a کشیده
-  (tatweel) check. Three new evals.
+- **1.7.0** — spelling, documentation, locale and market copy, with ideas from
+  a community fork (MIT). New references: `imla-academy.md` (Academy دستور خط,
+  hamza, tanvin, homophone traps), `neutral-documentation.md` (plain docs, UI
+  strings, error messages), `locale.md` (Solar Hijri dates, تومان/ریال,
+  separators, weekend, تعارف), `market-copy.md` (claims check,
+  payment/OTP/delivery microcopy) and `styles.md` (خودمونی / معمولی / رسمی as
+  named styles on request; register detection still decides when none is
+  named), all from the areeskandari fork. «گیومه» marks key terms, UI names and
+  titles inside Persian sentences instead of bold (orthography.md §4.1), and
+  translation rules P65–P68 with a terminology sheet (from the areeskandari
+  fork). `fa_lint.py` gains `--translationese`, `--json`, `--style` and a کشیده
+  (tatweel) check (from the areeskandari fork). Three new evals.
 - **1.6.0** — translation and localization, adapted from
   [persian-skill](https://github.com/Mojtaba-Alehosseini/persian-skill) by
   Mojtaba Alehosseini (MIT, see `THIRD_PARTY_NOTICES.md`). New references:
@@ -307,7 +308,9 @@ Translation, lexicon, localization and parts of the Word/PDF checks adapted from
 [persian-skill](https://github.com/Mojtaba-Alehosseini/persian-skill) by Mojtaba
 Alehosseini (MIT) — see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-Fork contributions: [@AlirezaHossaini79](https://github.com/AlirezaHossaini79)
+Fork contributions: [@areeskandari](https://github.com/areeskandari)
+(Academy spelling, plain documentation, locale, market copy, named styles,
+translationese checks), [@AlirezaHossaini79](https://github.com/AlirezaHossaini79)
 (chat and Markdown bidi procedure), [@h3sam](https://github.com/h3sam)
 (coursework, field terminology, Persian page numbers),
 [@AlirezaM02](https://github.com/AlirezaM02) (Agent Plugins / Hermes package).
