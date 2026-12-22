@@ -31,7 +31,7 @@ tutorial. One rule fixes it:
 Supporting rules:
 
 - **Don't repeat «شما».** Persian verb endings already encode the person.
-  «شما می‌توانید فایل را حذف کنید» → «می‌توانید فایل را حذف کنید». Repetition
+  «شما می‌توانید فایل را حذف کنید» ← «می‌توانید فایل را حذف کنید». Repetition
   reads as translated-from-English.
 - **Don't switch POV inside a short section** without a reason. If a paragraph
   starts impersonal, finishing it with «ما» makes the reader re-parse it.
@@ -115,8 +115,8 @@ Use this order and delete any section that has nothing real to say:
    nothing new and does not restate the article.
 
 For a comprehensive article, the internal progression that works is:
-**تعریف → نحوه‌ی کار → کاربردها → اجزا یا ویژگی‌ها → مزایا و محدودیت‌ها →
-مقایسه → مخاطب مناسب → آموزش عملی → جمع‌بندی → پرسش‌های متداول.**
+**تعریف ← نحوه‌ی کار ← کاربردها ← اجزا یا ویژگی‌ها ← مزایا و محدودیت‌ها ←
+مقایسه ← مخاطب مناسب ← آموزش عملی ← جمع‌بندی ← پرسش‌های متداول.**
 General before specific; understanding before action.
 
 Three questions carry almost any explanatory piece: **«چیست؟»،
@@ -143,16 +143,16 @@ absolute winner is almost always a sign the comparison was rigged. If two
 options are complementary rather than rival, say so and explain when to use
 both.
 
-**تعریف مفهوم (concept).** تعریف ساده → نحوه‌ی کار → کاربرد → مزیت و محدودیت
-→ مثال → زمان مناسب استفاده.
+**تعریف مفهوم (concept).** تعریف ساده ← نحوه‌ی کار ← کاربرد ← مزیت و محدودیت
+← مثال ← زمان مناسب استفاده.
 
-**مسئله و راه‌حل (troubleshooting).** نشانه → علت‌های محتمل → بررسی از
-ساده‌ترین و کم‌ریسک‌ترین اقدام → راهکار → نتیجه‌ی مورد انتظار → نقطه‌ای که
+**مسئله و راه‌حل (troubleshooting).** نشانه ← علت‌های محتمل ← بررسی از
+ساده‌ترین و کم‌ریسک‌ترین اقدام ← راهکار ← نتیجه‌ی مورد انتظار ← نقطه‌ای که
 باید سراغ پشتیبانی یا متخصص رفت. Ordering diagnostics from cheapest and safest
 outward is what makes troubleshooting content actually usable.
 
-**معرفی محصول یا قابلیت.** نیاز → راهکار → کاربرد → مخاطب مناسب → قابلیت
-مرتبط → محدودیت و پیش‌نیاز → تفاوت با نزدیک‌ترین گزینه → مسیر بررسی بیشتر.
+**معرفی محصول یا قابلیت.** نیاز ← راهکار ← کاربرد ← مخاطب مناسب ← قابلیت
+مرتبط ← محدودیت و پیش‌نیاز ← تفاوت با نزدیک‌ترین گزینه ← مسیر بررسی بیشتر.
 Never open with adjectives; open with the need.
 
 ## 6. Specialist terminology and proper names
@@ -187,7 +187,7 @@ engineering, design, cooking — not just technology.
 - One idea per paragraph; typically 2–5 sentences.
 - Keep chronological and logical order intact.
 - Cut redundant phrases, heavy nominalisation (اسم‌سازی: «انجام بررسی را به عمل
-  آورد» → «بررسی کرد»), ambiguous pronouns, and translationese.
+  آورد» ← «بررسی کرد»), ambiguous pronouns, and translationese.
 - Replace a vague phrase with the precise word.
 - Keep the text scannable on a phone — but scannable is not the same as
   fragmented; don't chop prose into disconnected lines.

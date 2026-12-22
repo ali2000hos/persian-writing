@@ -115,7 +115,7 @@ Check these when you build or audit the page:
 > رقیبتان را اما پیدا می‌کند — با سایتی که ساعت ۲ شب هم سفارش می‌گیرد. (تشدید) <!-- fa-lint-ignore -->
 > سایت فروشگاهی شما در ۴۵ روز آماده می‌شود؛ از طراحی تا اولین سفارش. (راه‌حل)
 
-**AIDA** for longer landing pages: hook → مزیت‌های ملموس → اثبات → CTA.
+**AIDA** for longer landing pages: hook ← مزیت‌های ملموس ← اثبات ← CTA.
 
 **Headline patterns (تیتر):**
 - عددی: «۷ اشتباهی که فروش سایتتان را می‌خورد»
@@ -168,7 +168,7 @@ One primary CTA per artifact; repeat it, don't multiply it.
 
 1. هدلاین — the one promise, in the reader's words
 2. زیرتیتر — how, in one sentence
-3. ۳ مزیت — concrete, feature→benefit translated
+3. ۳ مزیت — concrete, feature←benefit translated
 4. اثبات — real نمونه‌کار / real numbers / real testimonial (with permission)
 5. رفع اعتراض — سوالات متداول: قیمت، زمان، پشتیبانی، «اگر راضی نبودم؟» <!-- fa-lint-ignore -->
 6. CTA — repeated after each scroll-depth section, same verb each time

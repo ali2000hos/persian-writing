@@ -28,7 +28,7 @@ recommended by CLDR alongside the Academy rules.
 | را | always separate | کتاب را. Exception: مرا، ترا (تو را preferred) |
 | enclitic است | after ا/و may join as ـست; otherwise separate | داناست، خسته است، خوب است |
 | ای (indefinite/adjective) after ه | ZWNJ | خانه‌ای، حرفه‌ای |
-| Arabic compounds | write as used | انشاءالله → ان‌شاءالله، بنابراین، علی‌الخصوص |
+| Arabic compounds | write as used | انشاءالله ← ان‌شاءالله، بنابراین، علی‌الخصوص |
 
 <!-- fa-lint-ignore-end -->
 
@@ -76,8 +76,8 @@ non-Arabic words:
 
 <!-- fa-lint-ignore-start -->
 
-- ة → ه or ت: «علاقه»، «رحمت»، «دولت». Keep ة only in fixed Arabic phrases.
-- ى (alef maqsura) at the end → ا: «موسیقی»؛ «عیسی، موسی، مصطفی» keep the
+- ة ← ه or ت: «علاقه»، «رحمت»، «دولت». Keep ة only in fixed Arabic phrases.
+- ى (alef maqsura) at the end ← ا: «موسیقی»؛ «عیسی، موسی، مصطفی» keep the
   ی-shaped alef by convention (Academy allows).
 - Never ي/ك (see orthography.md).
 

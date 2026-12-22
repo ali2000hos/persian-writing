@@ -52,7 +52,7 @@ means the same thing every time it appears.
 
 ### Structure
 
-عنوان → شروع مستقیم → زمینه‌ی لازم → بدنه → نکته/محدودیت/هشدار → جمع‌بندی →
+عنوان ← شروع مستقیم ← زمینه‌ی لازم ← بدنه ← نکته/محدودیت/هشدار ← جمع‌بندی ←
 اقدام یا لینک در صورت نیاز.
 
 Don't let a post become a truncated article, a compressed ad, or a loose pile
@@ -93,15 +93,15 @@ benefits marked, a highlighted final result. A closing «تذکر مهم» block
 names the *plausible but wrong* conclusions a reader might draw and corrects
 them is unusually valuable: it is where content earns trust rather than clicks.
 
-**اطلاعیه‌ی قابلیت جدید** — greeting (if the channel uses one) → clear headline
+**اطلاعیه‌ی قابلیت جدید** — greeting (if the channel uses one) ← clear headline
 → short explanation of what it does → benefits or use cases as separate items →
 how to use it, in steps → link to official documentation.
 
-**خبر** — headline carrying the actual event → the news and its source, briefly
+**خبر** — headline carrying the actual event ← the news and its source, briefly
 → details as separate items → practical implications or steps if any → source
 link → the misreading-correction block.
 
-**هشدار** — an imperative headline naming the required action → what happened,
+**هشدار** — an imperative headline naming the required action ← what happened,
 why it matters, and the source → the conditions that make a reader affected →
 required actions as ordered steps → source → misreading correction.
 
@@ -134,12 +134,12 @@ takeaway per reel.
 difference, result, warning, or exact number of points. No vagueness, no fear
 bait, no exaggeration, no withheld answer.
 
-**General path:** هوک → زمینه‌ی ضروری → آموزش یا پاسخ → محدودیت یا هشدار → <!-- fa-lint-ignore -->
-نتیجه → اقدام مرتبط در صورت نیاز.
+**General path:** هوک ← زمینه‌ی ضروری ← آموزش یا پاسخ ← محدودیت یا هشدار ← <!-- fa-lint-ignore -->
+نتیجه ← اقدام مرتبط در صورت نیاز.
 
 ### Carousel
 
-کاور → اسلاید زمینه → اسلایدهای میانی → هشدار یا مثال → جمع‌بندی → CTA.
+کاور ← اسلاید زمینه ← اسلایدهای میانی ← هشدار یا مثال ← جمع‌بندی ← CTA.
 
 - **Cover:** short direct title, one subject, visible value, understandable
   *without* the caption. No paragraph, no extra promise.
@@ -158,7 +158,7 @@ bait, no exaggeration, no withheld answer.
 
 ### Reels
 
-هوک → مسئله → توضیح یا نمایش → مثال یا راهکار → محدودیت → جمع‌بندی → CTA.
+هوک ← مسئله ← توضیح یا نمایش ← مثال یا راهکار ← محدودیت ← جمع‌بندی ← CTA.
 
 - Open directly with the subject; no greeting or long introduction.
 - One idea per sentence, one function per scene.
@@ -172,7 +172,7 @@ bait, no exaggeration, no withheld answer.
 
 ### Stories
 
-- **Single frame:** one message — عنوان/پیام → توضیح کوتاه → اقدام یا لینک. <!-- fa-lint-ignore -->
+- **Single frame:** one message — عنوان/پیام ← توضیح کوتاه ← اقدام یا لینک. <!-- fa-lint-ignore -->
   Understandable at a glance; not several paragraphs.
 - **Sequence:** frame 1 the subject or question, frame 2 the context, middle
   frames one point each, a limitation frame if needed, a final frame with the
@@ -187,8 +187,8 @@ bait, no exaggeration, no withheld answer.
 ### Captions and hashtags
 
 The caption complements the visual, it doesn't repeat it:
-جمله‌ی آغازین مشخص → زمینه → توضیح تکمیلی یا مراحل یا مثال → محدودیت →
-جمع‌بندی → CTA و منبع در صورت نیاز.
+جمله‌ی آغازین مشخص ← زمینه ← توضیح تکمیلی یا مراحل یا مثال ← محدودیت ←
+جمع‌بندی ← CTA و منبع در صورت نیاز.
 
 Short paragraphs, one idea each. Don't put essential information only in the
 caption. Avoid generic openings and endings that carry no information.
@@ -207,14 +207,14 @@ promotional. Brand hashtags follow the brand's own fixed policy, if it has one.
 
 ## 4. Announcements and product introductions
 
-**Announcement (change, incident, event):** موضوع → زمان → دامنه‌ی اثر →
-وضعیت فعلی → اقدام انجام‌شده → اقدام لازم مخاطب → مسیر به‌روزرسانی.
+**Announcement (change, incident, event):** موضوع ← زمان ← دامنه‌ی اثر ←
+وضعیت فعلی ← اقدام انجام‌شده ← اقدام لازم مخاطب ← مسیر به‌روزرسانی.
 State incomplete information as incomplete, and announce a definite resolution
 time only when it is actually confirmed. Under-promising here is credibility;
 over-promising is a support ticket.
 
-**Product or capability introduction:** نیاز → راهکار → کاربرد → مخاطب مناسب →
-قابلیت مرتبط → محدودیت و پیش‌نیاز → تفاوت با نزدیک‌ترین گزینه → مسیر جزئیات.
+**Product or capability introduction:** نیاز ← راهکار ← کاربرد ← مخاطب مناسب ←
+قابلیت مرتبط ← محدودیت و پیش‌نیاز ← تفاوت با نزدیک‌ترین گزینه ← مسیر جزئیات.
 Verify price, capacity and any changeable condition before publishing, and
 don't let a purchase invitation replace the explanation of *who this is
 actually for*.

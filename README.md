@@ -113,6 +113,14 @@ After editing SKILL.md or references, regenerate the single-file edition:
 
 ## Version history
 
+- **1.13.0** — Arrows in RTL text. A rightwards arrow `→` between Persian words
+  or a Latin/code pair in a Persian-led line reads backwards; `fa_lint.py`
+  reports it as `bidi-arrow`, and `rtl_output.py --fix` flips Persian-word
+  arrows to `←` and isolates LTR token pairs (version ranges) with LRI…PDI.
+  Balanced LRI…PDI pairs around LTR tokens are allowed by the bidi-control
+  check; the rule is stated in SKILL.md, orthography.md §9, chat-answers.md
+  and the injected OpenCode rule; skill docs and the universal edition use
+  correct arrow direction.
 - **1.12.0** — RTL-safe text blocks and trees. `rtl_output.py --check` now
   reports Persian-dominant fenced code blocks (trees or prose; real code is
   ignored) and `--fix` rewrites them: an ASCII tree becomes a nested Markdown

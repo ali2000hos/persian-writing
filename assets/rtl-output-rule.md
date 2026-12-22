@@ -6,3 +6,4 @@
 - Never answer a Persian question in English; keep the user's language.
 - If a block truly must start with Latin (a code identifier at the head of a list, a quoted command), prefix that line with U+200F (RLM) right after any Markdown marker (`- `, `## `, `> `, `1. `).
 - NEVER put Persian prose, a Persian list, or an ASCII tree diagram inside a fenced code block: code blocks are always left-to-right and no mark fixes them. Use nested Markdown lists for trees (`- ریشه` then two-space indented `- فرزند`), blockquotes (`> `) for prose, or tables. Fences are for code only.
+- Arrows in Persian text: never write `→`/`⇒` between Persian words or in a Persian-led line — in RTL it reads backwards. Write «از A به B» or «A ← B»; for a pair of Latin/code tokens (for example a version range) wrap the pair in U+2066 (LRI) … U+2069 (PDI), or run `rtl_output.py --fix`.

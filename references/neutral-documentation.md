@@ -68,7 +68,7 @@ always «کردن».
   ends with the verb: «۳. در بخش تنظیمات، گزینه‌ی «پشتیبان‌گیری» را روشن کنید.»
 - Condition before action: «اگر خطا دیدید، برنامه را دوباره باز کنید.»
 - Drop needless possessives (an English habit): «دستگاه شما برای راه‌اندازی
-  حساب شما…» → «دستگاه برای راه‌اندازی حساب…». (Microsoft guide §4.1.3)
+  حساب شما…» ← «دستگاه برای راه‌اندازی حساب…». (Microsoft guide §4.1.3)
 - Answer first. The first paragraph says what the page lets the reader do.
 
 ## 4. Document skeleton

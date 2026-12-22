@@ -93,10 +93,10 @@ Little Prince*, the skill made drafts more natural but not more accurate: they d
   table).
 
 From the test:
-- *He can say to himself* → ✓ «می‌تواند با خودش بگوید» ✗ «با خودش می‌گوید» (drops "can")
-- *it is enough to make him happy just to look at the stars* → ✓ «کافی است فقط به ستاره‌ها نگاه کند تا خوشحال شود» ✗ «همین‌که به ستاره‌ها نگاه کند خوشحال می‌شود» (drops "enough" and "just")
+- *He can say to himself* ← ✓ «می‌تواند با خودش بگوید» ✗ «با خودش می‌گوید» (drops "can")
+- *it is enough to make him happy just to look at the stars* ← ✓ «کافی است فقط به ستاره‌ها نگاه کند تا خوشحال شود» ✗ «همین‌که به ستاره‌ها نگاه کند خوشحال می‌شود» (drops "enough" and "just")
 - *If it is only a sprout of radish* → ✓ «اگر فقط جوانهٔ تربچه باشد» ✗ «اگر جوانهٔ تربچه باشد» (drops "only")
-- *will begin to push a sprig upward* → ✓ «شروع می‌کند جوانه‌ای را بالا بفرستد» ✗ «جوانه‌ای را بالا می‌فرستد» (drops "begin")
+- *will begin to push a sprig upward* ← ✓ «شروع می‌کند جوانه‌ای را بالا بفرستد» ✗ «جوانه‌ای را بالا می‌فرستد» (drops "begin")
 
 ## P1 · English it-clefts: usually a plain sentence
 English "It was X that Y" often marks only mild emphasis. A mechanical «این … است که …» reads
@@ -160,7 +160,7 @@ The native Persian frame, and it keeps the order of events.
 - "the music disappeared/stopped" → ✓ موسیقی قطع شد (not موسیقی ناپدید شد)
 
 ## P13 · Stock exclamations and suggestion frames: use the Persian idiom
-- "Perfect timing" → ✓ چه به‌موقع! (not «زمان‌بندی عالی»)
+- "Perfect timing" ← ✓ چه به‌موقع! (not «زمان‌بندی عالی»)
 - "How about [doing X]?" (a suggestion) → ✓ موافقی…؟ / چطوره…؟ (not «نظرت چیست که…») <!-- fa-lint-ignore -->
 - "tell each other", in dialogue → ✓ به هم بگوییم. In written prose «به یکدیگر» is right too.
 
@@ -197,13 +197,13 @@ rule.
 Converting a unit changes the text, so it is a translation decision; the unit policy is in the workflow above. With
 no policy from the user: keep the source unit, add the metric value in parentheses at the first
 mention, and say so in your note.
-- "three feet of snow" → ✓ سه فوت (حدود ۹۰ سانتی‌متر) برف
+- "three feet of snow" ← ✓ سه فوت (حدود ۹۰ سانتی‌متر) برف
 - metric only, when the user chose it: حدود یک متر برف
 
 ## P20 · Dialogue tags in fiction: «گفت» unless the verb carries meaning
 English fiction varies its tags for style (*suggested, recalled, added*); Persian narration repeats
-«گفت» without strain. Keep the verb when it adds content: *announced* → «اعلام کرد», *conceded* →
-«قبول کرد», *whispered* → «آهسته گفت». In news, legal and academic text keep every reporting
+«گفت» without strain. Keep the verb when it adds content: *announced* ← «اعلام کرد», *conceded* ←
+«قبول کرد», *whispered* ← «آهسته گفت». In news, legal and academic text keep every reporting
 verb's meaning: *claimed*, *said* and *confirmed* are different claims.
 
 ## P21 · Spoken-register immediate intention: «… رفتم»
@@ -221,7 +221,7 @@ error or an omission.
 - observed: "the Charles" (a river) → «خیابان چارلز» (a street); "missing teeth" → «دندان… درنیامده»
 
 ## P28 · Colloquial speech markers (casual dialogue register)
-- «یارو» = *the guy*; intensifier «حسابی» (*knew it well* → «حسابی بلد بود»)
+- «یارو» = *the guy*; intensifier «حسابی» (*knew it well* ← «حسابی بلد بود»)
 - frame «از آن …هایی که» = *one of those … who*; casual loanwords are fine in speech («کپی کردن»)
 
 ## P29 · Emotional scenes: dignified and clear, not ornate
@@ -265,7 +265,7 @@ English: "…," he said, brushing salt from his beard. Persian often leads with 
 - Related: name symbols and gestures. "drawing an X" → «ضربدر کشید»
 
 ## P37 · Anchor a floating English possessive idiom to a Persian idiom
-- "ten dollars **to my name**" → ✓ «همهٔ دار و ندارم ده دلار بود» (not «ده دلار پول»)
+- "ten dollars **to my name**" ← ✓ «همهٔ دار و ندارم ده دلار بود» (not «ده دلار پول»)
 - Don't invent a referent the source doesn't have (a bank account, a wallet). Use the Persian idiom
   for "all I own": «دار و ندار».
 
@@ -298,7 +298,7 @@ English: "…," he said, brushing salt from his beard. Persian often leads with 
 ## P52 · "X was new to me" → «X برایم تازگی داشت»
 
 ## P53 · Weld "her voice was [manner]" into the speech verb; use the Persian phone idiom
-- "Who is speaking?" → «بله، شما؟» / «بفرمایید؟»
+- "Who is speaking?" ← «بله، شما؟» / «بفرمایید؟»
 - "her voice bold and clamorous" → «با صدای بلند و بی‌پروا گفت». Keep the manner: the published «با صدای خشک جیغ کشید» changes it.
 
 ## P54 · Assign تو vs شما by the social dynamic, not the phrase's dictionary register
@@ -317,7 +317,7 @@ time meant is the same, so this is not a tense change (P59).
 ## P58 · Address term or endearment fronts service talk
 In Persian service dialogue the endearment leads and the offer follows. Don't bury «عزیزم / جانم»
 mid-sentence.
-- "What can I get you, honey?" → ✓ «عزیزم، چی برات بیارم؟» (formal: «عزیزم، چه میل دارید؟»)
+- "What can I get you, honey?" ← ✓ «عزیزم، چی برات بیارم؟» (formal: «عزیزم، چه میل دارید؟»)
 - ✗ «چه چیزی می‌توانم برایتان بیاورم، عزیزم؟» (calques English word order, flat register)
 
 ## P60 · Famous works: keep the canonical terms of the established translation
@@ -349,13 +349,13 @@ Don't copy the sound: «اوه» in Persian means "whoa, that much!", so an "Oh!
 Drafts tend to make a scene more vivid than the source. Keep the source's vagueness and its level
 of emotion (P59).
 - *Somewhere, my flower is there* → ✓ «گل من یک جایی آنجاست» ✗ «… یک جایی آن بالاست» (adds "up")
-- *they rush about* → ✓ «این‌طرف و آن‌طرف می‌دوند» ✗ «هول می‌شوند» (adds panic)
-- *mere holes dug in the sand* → ✓ «فقط گودال‌هایی هستند که در شن کنده‌اند» ✗ «فقط چند حفره‌اند» (*mere* became *a few*)
+- *they rush about* ← ✓ «این‌طرف و آن‌طرف می‌دوند» ✗ «هول می‌شوند» (adds panic)
+- *mere holes dug in the sand* ← ✓ «فقط گودال‌هایی هستند که در شن کنده‌اند» ✗ «فقط چند حفره‌اند» (*mere* became *a few*)
 
 ## P63 · English images that Persian doesn't use: re-express, don't copy
 A metaphor that works in English can read as nonsense, or as another image, in Persian. Keep the
 meaning (P59) and change the picture, or use plain words.
-- *hands back words combed and shiny* → ✓ «کلمه‌ها را مرتب و تر و تمیز تحویل می‌دهد» ✗ «کلمه‌ها را شانه‌زده و براق …» 
+- *hands back words combed and shiny* ← ✓ «کلمه‌ها را مرتب و تر و تمیز تحویل می‌دهد» ✗ «کلمه‌ها را شانه‌زده و براق …» 
 - Keep the image when Persian uses the same one: *a heart of stone* → «دلی از سنگ».
 - Abstract words need the same check: *wit* (quick, clever use of words) → «ظرافت کلام» or «بذله‌گویی», not «بدیهه» (improvisation).
 
@@ -365,19 +365,19 @@ story (earlier mentions, names, the family tree). If it is truly unknown, choose
 the same in the whole text.
 - uncle: father's brother «عمو», mother's brother «دایی»; aunt: «عمه» (father's side), «خاله» (mother's side)
 - cousin: «پسرعمو»، «دخترخاله»، … by side and sex
-- *great-grandfather* → «پدرِ پدربزرگ» (or «جدّ»), not «پدربزرگِ پدربزرگ»
+- *great-grandfather* ← «پدرِ پدربزرگ» (or «جدّ»), not «پدربزرگِ پدربزرگ»
 - *brother-in-law* → «برادرزن»، «برادرشوهر»، «شوهرخواهر» or «باجناق», by who is married to whom
 - Afghan and Persian forms in an English source (*Kaka, Khala, Agha*) stay as «کاکا»، «خاله»، «آغا».
 
 ## P65 · Fossil helpers and prepositional bloat
 Officialese that translations inherit from older translated prose. `fa_lint.py --check
 --translationese` flags these.
-- «مورد استفاده قرار گرفت» → «استفاده شد»; «مورد بررسی قرار دادیم» → «بررسی کردیم»
-- «نمودن» → «کردن»; «گردید» → «شد»; «اقدام به ارسال نمود» → «فرستاد» <!-- fa-lint-ignore -->
-- «بر روی» → «روی»; «به منظور» → «برای»; «در خصوص» → «درباره‌ی»
+- «مورد استفاده قرار گرفت» ← «استفاده شد»; «مورد بررسی قرار دادیم» ← «بررسی کردیم»
+- «نمودن» ← «کردن»; «گردید» ← «شد»; «اقدام به ارسال نمود» ← «فرستاد» <!-- fa-lint-ignore -->
+- «بر روی» ← «روی»; «به منظور» ← «برای»; «در خصوص» ← «درباره‌ی»
 
 ## P66 · English noun stacks: unpack from the right
-*customer data protection policy update* → «به‌روزرسانی سیاست حفاظت از داده‌های مشتریان».
+*customer data protection policy update* ← «به‌روزرسانی سیاست حفاظت از داده‌های مشتریان».
 Start from the last English noun, join with the ezafe, and add «از / برای» where Persian needs a
 relation the English stack only implied.
 
@@ -502,7 +502,7 @@ Each entry gives the faithful default.
 - Naming a foreign concept with its established Persian term is not a liberty: *graduate dormitory* → «خوابگاه دانشجویان تحصیلات تکمیلی»; *comic books* → «کتاب‌های کمیک / مصور» («طنز» is wrong).
 
 ## P39 · Adding a motion or gathering verb
-- Seen: *ate on a table* → «دور میز حلقه می‌زدیم و با دست می‌خوردیم» (adds the circle)
+- Seen: *ate on a table* ← «دور میز حلقه می‌زدیم و با دست می‌خوردیم» (adds the circle)
 - Default: «سر میز غذا می‌خوردیم»
 
 ## P41 · Unpacking a phrasal verb into extra actions

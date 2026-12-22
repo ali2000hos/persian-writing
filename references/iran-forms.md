@@ -27,7 +27,7 @@ leading zeros matter.
 | کد ملی (national ID) | 10 digits | weights 10…2 on the first nine digits, `r = sum % 11`; the 10th digit is `r` if `r < 2`, else `11 - r`. Reject ten identical digits | Companies have an 11-digit «شناسه ملی» with a different rule: don't validate it as a personal ID |
 | شماره موبایل | `09` + 9 digits; `+98…` and `0098…` accepted | shape only | Store one form consistently (local or E.164). The operator from the prefix is a label hint, never a reason to reject: new ranges appear |
 | تلفن ثابت | `0` + 2-digit area code + 8 digits (Tehran `021`) | shape only | Don't apply the mobile rule |
-| شماره شبا (IBAN) | `IR` + 24 digits (26 characters); accept it without `IR` | ISO 13616 mod-97: move the first four characters to the end, `I`→18, `R`→27, the number mod 97 must be 1 | The 3 digits after the check digits identify the bank: map them from a table for a label, show nothing when unknown |
+| شماره شبا (IBAN) | `IR` + 24 digits (26 characters); accept it without `IR` | ISO 13616 mod-97: move the first four characters to the end, ⁦`I`→18,⁩ ⁦`R`→27,⁩ the number mod 97 must be 1 | The 3 digits after the check digits identify the bank: map them from a table for a label, show nothing when unknown |
 | شماره کارت | 16 digits | Luhn | The first 6 digits (BIN) identify the issuing bank, for a label or logo only. Never store full card numbers; show the last four |
 | کد پستی | 10 digits, often «۱۲۳۴۵-۶۷۸۹۰» | length and digits only | Don't invent structural rules |
 | پلاک خودرو | «۱۲ ب ۳۴۵ ایران ۱۱»: 2 digits, a Persian letter, 3 digits, 2-digit region code | letter from a fixed list (a select, not free text) | Motorcycle and special plates differ: ask <!-- fa-lint-ignore --> |

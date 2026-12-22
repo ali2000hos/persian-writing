@@ -31,6 +31,9 @@ Short sentences, concrete words, active verbs. None of the AI shape in `writing-
   a Persian list or an ASCII tree inside a code block — fences are always LTR. Use nested Markdown
   lists for trees (two spaces per level), `>` blockquotes for prose lines, or a table.
 - In Markdown lists use `-` or Latin `1.`: a Persian «۱.» is not read as a list.
+- Never use `→` in Persian prose: it points backwards in RTL. Write «از … به …» or «←»;
+  for a pair of Latin/code tokens (a version range, a mapping) wrap the pair in U+2066 … U+2069
+  (LRI…PDI) so it keeps its left-to-right order.
 - An inline path or endpoint with a leading or trailing slash can still move: wrap the whole code
   span in U+2066 … U+2069 (outside the backticks), or put it on its own line. Full procedure:
   `orthography.md` §9, "Chat and Markdown procedure".

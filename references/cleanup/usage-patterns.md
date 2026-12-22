@@ -93,7 +93,7 @@ For mixed-language text, this preserves non-digit characters.
 
 ```bash
 python3 persian_cleanup.py --fn fix_persian_punctuation 'او گفت "سلام"?'
-# → او گفت «سلام»؟
+# ← او گفت «سلام»؟
 ```
 
 ---
@@ -104,7 +104,7 @@ python3 persian_cleanup.py --fn fix_persian_punctuation 'او گفت "سلام"?
 
 ```bash
 python3 persian_cleanup.py --steps "fix_zwnj_verbs,fix_zwnj_suffixes,fix_zwnj_possessives,fix_zwnj_compound_verbs" "من می روم و خانه ام و کثیف تر"
-# → من می‌روم و خانه‌ام و کثیف‌تر
+# ← من می‌روم و خانه‌ام و کثیف‌تر
 ```
 
 ---
@@ -149,7 +149,7 @@ curl -L https://raw.githubusercontent.com/shahind/Persian-Words-Database/master/
 
 ```bash
 python3 persian_cleanup.py --normalize --use-dictionary "اللله موسسسسسه تردددد"
-# → الله موسسه تردد
+# ← الله موسسه تردد
 ```
 
 Without `--use-dictionary`, the same input becomes `اله موسه ترد` — broken.
@@ -163,7 +163,7 @@ they're part of the tweet content.
 
 ```bash
 python3 persian_cleanup.py --edit "سلام @user! چطوری? #هشتگ https://x.com"
-# → سلام @user! چطوری؟ #هشتگ https://x.com
+# ← سلام @user! چطوری؟ #هشتگ https://x.com
 #   (only the ? → ؟ conversion happens, content preserved)
 ```
 

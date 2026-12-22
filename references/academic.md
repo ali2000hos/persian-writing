@@ -14,8 +14,8 @@ Do NOT invent creative headings here; the convention IS the genre.
 
 **Essay/report format (تحلیل، گزارش، مطالعه موردی):** descriptive headings <!-- fa-lint-ignore -->
 that preview content beat generic labels:
-- Instead of «مقدمه» → «داکر و تغییر معنای استقرار نرم‌افزار»
-- Instead of «نتیجه‌گیری» → «آنچه از مهاجرت پایگاه‌داده بدون توقف آموختیم»
+- Instead of «مقدمه» ← «داکر و تغییر معنای استقرار نرم‌افزار»
+- Instead of «نتیجه‌گیری» ← «آنچه از مهاجرت پایگاه‌داده بدون توقف آموختیم»
 
 ## 2. The academic register
 
@@ -62,7 +62,7 @@ paragraphs. When information is genuinely a list, embed it:
 bibliography, not a پیشینه. Synthesize: group by idea, show the line of
 development, name the disagreement, end at the gap your work fills.
 
-**A4. Generic claims where numbers belong.** «دقت قابل توجهی حاصل شد» → «دقت
+**A4. Generic claims where numbers belong.** «دقت قابل توجهی حاصل شد» ← «دقت
 از ۸۴٪ به ۹۱٪ رسید (جدول ۲)». If you don't have the number, don't imply it.
 
 **A5. The empty «چالش‌ها و چشم‌انداز آینده» section.** Limitations must be

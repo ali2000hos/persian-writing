@@ -12,7 +12,7 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from scripts.persian_cleanup import fix_bidi, RLM
-from scripts.rtl_output import changed_lines, fix_persian_fences, persian_fences
+from scripts.rtl_output import changed_lines, fix_arrows, fix_persian_fences, persian_fences, arrow_is_backwards
 
 SCRIPT = os.path.join(ROOT, "scripts", "rtl_output.py")
 
@@ -110,6 +110,32 @@ class TestRtlOutput(unittest.TestCase):
         self.assertIn(RLM + "React", out1)
         second = subprocess.run([sys.executable, "-B", SCRIPT, "--fix"], input=out1.encode(), capture_output=True)
         self.assertEqual(second.stdout.decode(), out1)
+
+    def test_arrow_between_persian_words_flips(self):
+        self.assertEqual(fix_arrows("مقدمه → روش → نتیجه"), "مقدمه ← روش ← نتیجه")
+
+    def test_arrow_between_latin_code_tokens_is_isolated(self):
+        out = fix_arrows("- `1.9.1` → `1.10.0`: سخت‌سازی")
+        self.assertEqual(out, "- \u2066`1.9.1` → `1.10.0`\u2069: سخت‌سازی")
+        self.assertEqual(fix_arrows(out), out)
+
+    def test_arrows_in_english_and_code_untouched(self):
+        for text in ["English A → B sentence.", "`a → b` کد است.", "- out of the blue → «یک‌دفعه»"]:
+            self.assertFalse(arrow_is_backwards(text))
+            self.assertEqual(fix_arrows(text), text)
+
+    def test_cli_check_reports_arrow(self):
+        r = subprocess.run([sys.executable, "-B", SCRIPT, "--check", "--json"],
+                           input="مقدمه → روش".encode(), capture_output=True)
+        self.assertEqual(r.returncode, 1)
+        import json
+        payload = json.loads(r.stdout.decode())
+        self.assertEqual(len(payload["arrows"]), 1)
+
+    def test_cli_fix_handles_arrow(self):
+        r = subprocess.run([sys.executable, "-B", SCRIPT, "--fix"], input="- `1.9.1` → `1.10.0`: ارتقا".encode(),
+                           capture_output=True)
+        self.assertIn("\u2066`1.9.1` → `1.10.0`\u2069", r.stdout.decode())
 
     def test_cli_wrap_is_idempotent(self):
         first = subprocess.run([sys.executable, "-B", SCRIPT], input="## API چیست؟".encode(), capture_output=True)

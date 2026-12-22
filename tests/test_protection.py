@@ -152,6 +152,9 @@ class TestLintHardening(unittest.TestCase):
         self.assertIn("decimal-separator", self.kinds("عدد ۱۲.۵ است."))
         self.assertIn("persian-list-marker", self.kinds("۱. یک مورد"))
         self.assertIn("attached-mi", self.kinds("میشود این کار را کرد."))
+        self.assertIn("bidi-arrow", self.kinds("مقدمه → روش"))
+        self.assertIn("bidi-arrow", self.kinds("- `1.9.1` → `1.10.0`: ارتقا"))
+        self.assertNotIn("bidi-arrow", self.kinds("English A → B sentence."))
 
     def test_bidi_per_line_not_document(self):
         # A Persian line led by Latin is flagged even in an English document.

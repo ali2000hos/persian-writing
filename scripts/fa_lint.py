@@ -350,6 +350,25 @@ def _is_fa_dominant(line):
     latin = len(re.findall(r'[A-Za-z]', line))
     return fa > latin
 
+def _persian_prose_line(line):
+    """Persian prose (not an English guide line that quotes Persian).
+
+    Same rule as rtl_output.py: Persian is at least a quarter of the letters
+    and there are at least as many Persian words as Latin words. An entry like
+    «- out of the blue → «یک‌دفعه …»» is English prose and keeps its arrow.
+    """
+    fa = len(re.findall(r'[\u0600-\u06FF]', line))
+    latin = len(re.findall(r'[A-Za-z\u00c0-\u024f]', line))
+    if not (fa >= 3 and fa * 4 >= fa + latin):
+        return False
+    return len(re.findall(r'[\u0600-\u06FF\u200c]+', line)) >= len(re.findall(r'[A-Za-z\u00c0-\u024f]+', line))
+
+
+def _arrow_is_backwards(line):
+    from scripts.rtl_output import arrow_is_backwards
+    return arrow_is_backwards(line)
+
+
 def _neighbours(line, idx, length=1):
     """The whitespace-delimited words immediately left and right of a mark."""
     left = line[:idx].split()
@@ -415,6 +434,15 @@ def check_remaining(text, ignored=None):
                    'Telegram. Start with a Persian word («کتابخانه‌ی React…»), or '
                    'run persian_cleanup.py --bidi for plain-text output')
         fa_line = _is_fa_dominant(line)
+        # Arrows in RTL prose: the reading direction is right-to-left, so a
+        # rightwards arrow between two tokens points backwards visually
+        # («1.9.1 → 1.10.0» shows «1.10.0 → 1.9.1»). Code spans and explicit
+        # LRI…PDI isolates are skipped: inside them LTR order is intended.
+        if _arrow_is_backwards(line):
+            record('bidi-arrow', i, line,
+                   'rightwards arrow in RTL prose points backwards («A → B» reads B → A); '
+                   'use «←» or «از … به …», or isolate an LTR token sequence with '
+                   'U+2066…U+2069 (rtl_output.py --fix)')
         # Invisible and bidi-control characters: a doubled ZWNJ, a zero-width
         # space, a BOM in the middle of a file or an explicit override mark
         # break words or silently flip direction, and none of them is visible
@@ -426,7 +454,13 @@ def check_remaining(text, ignored=None):
                    'ZWSP U+200B: replace with ZWNJ (\u200c) or a space')
         if '\ufeff' in line and i > 1:
             record('invisible-char', i, line, 'BOM U+FEFF inside the file: remove it')
-        bidi_ctrl = re.search(r'[\u202a-\u202e\u2066-\u2069]', line)
+        bidi_ctrl = re.search(r'[\u202a-\u202e]', line)
+        if not bidi_ctrl:
+            # A balanced LRI…PDI pair around an LTR token sequence is the
+            # documented way to keep paths/versions in order inside RTL text;
+            # any other isolate (RLI/FSI, stray LRI or PDI) is a defect.
+            stripped = re.sub(r'\u2066[^\u2066\u2069]*\u2069', '', line)
+            bidi_ctrl = re.search(r'[\u2066-\u2069]', stripped)
         if bidi_ctrl:
             record('bidi-control', i, line,
                    f'bidi control U+{ord(bidi_ctrl.group(0)):04X}: remove it and fix '

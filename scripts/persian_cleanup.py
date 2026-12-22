@@ -100,7 +100,7 @@ except ImportError:
 # Constants
 # ---------------------------------------------------------------------------
 
-__version__ = "1.12.0"  # keep in sync with SKILL.md and .claude-plugin/plugin.json
+__version__ = "1.13.0"  # keep in sync with SKILL.md and .claude-plugin/plugin.json
 
 # Zero-Width Non-Joiner (نیم‌فاصله) — the heart of Persian typography
 ZWNJ = "\u200c"

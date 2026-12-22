@@ -97,10 +97,10 @@ ceremony; real professional writing is closer to a smart person talking carefull
 unprofessional to exactly the client you're trying to win. In proposals,
 contracts, invoices, official letters and reports, these do NOT belong:
 
-- Colloquial idioms: «جور بودن» (→ مناسب بودن/هم‌راستا بودن)، «ردیفه/حله»، <!-- fa-lint-ignore -->
-  «رهایتان نمی‌کنیم» (→ همراهتان می‌مانیم)، «نه آخر کار» (→ و به پایان پروژه
-  موکول نمی‌شود)، «پیش خودتان می‌ماند» (→ در اختیار خودتان باقی می‌ماند)
-- Spoken sentence shapes: «همین هفته یک جلسه بگذاریم» → «پیشنهاد می‌کنیم همین
+- Colloquial idioms: «جور بودن» (← مناسب بودن/هم‌راستا بودن)، «ردیفه/حله»، <!-- fa-lint-ignore -->
+  «رهایتان نمی‌کنیم» (← همراهتان می‌مانیم)، «نه آخر کار» (← و به پایان پروژه
+  موکول نمی‌شود)، «پیش خودتان می‌ماند» (← در اختیار خودتان باقی می‌ماند)
+- Spoken sentence shapes: «همین هفته یک جلسه بگذاریم» ← «پیشنهاد می‌کنیم همین
   هفته جلسه‌ای کوتاه برگزار شود» — the suggestion stays, the register rises.
 - Where warmth in a formal document actually comes from: short clear sentences،
   concrete numbers، direct «شما»، and ONE warm line in the closing. Not chatty
@@ -122,16 +122,16 @@ usually means light inside a product, full in a feed. Sound shifts like ان →
 ون (خونه، نون) belong to full colloquial only, and never touch proper nouns or
 abstract words (ایران، زبان، سازمان stay as they are).
 
-- **Verb forms:** است → ـه (خوبه)، می‌خواهم → می‌خوام، می‌روم → میرم، <!-- fa-lint-ignore -->
-  می‌شود → میشه، بگذار → بذار <!-- fa-lint-ignore -->
-- **را → رو** (after the object): «اون فایل رو فرستادم»
-- **آن/این → اون/این**، آن‌ها → اونا
+- **Verb forms:** است ← ـه (خوبه)، می‌خواهم ← می‌خوام، می‌روم ← میرم، <!-- fa-lint-ignore -->
+  می‌شود ← میشه، بگذار ← بذار <!-- fa-lint-ignore -->
+- **را ← رو** (after the object): «اون فایل رو فرستادم»
+- **آن/این ← اون/این**، آن‌ها ← اونا
 - **Particles that carry the music:** دیگه (already/come on)، که (emphasis:
   «گفتم که»)، ها (attention: «بیا ها»)، مگه (surprise: «مگه میشه؟»)، خب، اصلاً <!-- fa-lint-ignore -->
 - **Fillers where a person would breathe:** راستش، یعنی، حالا، بعدش، چیز
 - **Reactions:** جدی؟ واقعاً؟ وای! عجب! دمت گرم! آفرین! خخخ/هاهاها in chat <!-- fa-lint-ignore -->
-- **Expressive vocabulary, not safe vocabulary:** خوب → عالی، خفن، توپ؛
-  بد → افتضاح، گند زد؛ خیلی → کلی، یه عالمه
+- **Expressive vocabulary, not safe vocabulary:** خوب ← عالی، خفن، توپ؛
+  بد ← افتضاح، گند زد؛ خیلی ← کلی، یه عالمه
 - **تو vs شما:** تو for friends/peers/followers spoken to as one person;
   شما for strangers, elders, customers, and often mixed politeness online
   (شما + colloquial verbs: «شما بگید» is normal and warm). Overusing تو with
@@ -197,7 +197,7 @@ Openers: در دنیای امروز، در عصر دیجیتال، امروزه 
 انتظار. Start with the actual point; end with a concrete fact or next step.
 
 ### T5. «در راستای» abuse
-در راستای، در همین راستا، در جهت نیل به → usually just «برای».
+در راستای، در همین راستا، در جهت نیل به ← usually just «برای».
 
 ### T6. Promotional emptiness
 بی‌نظیر، فوق‌العاده، مثال‌زدنی، برترین، منحصربه‌فرد، تجربه‌ای متفاوت،
@@ -235,9 +235,9 @@ is a hard tell. Use «،»، «؛»، parentheses، or a new sentence. (This fil
 one for contrast; your deliverables get zero.)
 
 ### T13. Calque phrases (translationese)
-در پایان روز (at the end of the day) → آخرش، در نهایت؛
-نگاهی بیندازیم به (let's take a look) → ببینیم؛
-شایسته است بدانید → cut. If a phrase only exists as an English idiom's shadow,
+در پایان روز (at the end of the day) ← آخرش، در نهایت؛
+نگاهی بیندازیم به (let's take a look) ← ببینیم؛
+شایسته است بدانید ← cut. If a phrase only exists as an English idiom's shadow,
 an Iranian didn't write it.
 
 ### T14. همچنین pileup
@@ -271,24 +271,24 @@ brand names mid-Persian is fine, but no ALL-CAPS shouting.
 ### T19. Calques of English function words
 (From persian-skill's AI-tells list, Mojtaba Alehosseini, MIT.) Each is native Persian once; the
 tell is the habit.
-- **«یک» on every singular noun**, above all in a predicate: «او یک معلم خوب است» → «معلم
+- **«یک» on every singular noun**, above all in a predicate: «او یک معلم خوب است» ← «معلم
   خوبی است». «یک» and «ی» are both native indefinites («یک روز» or «روزی», «یه» in speech).
-- **«به عنوان» for *as*, line after line** → «در مقام پدر»، «من که پدرم».
+- **«به عنوان» for *as*, line after line** ← «در مقام پدر»، «من که پدرم».
 - **«این امر / این موضوع / این مسئله»** as a sentence subject (English *this*): name the thing.
-- **«را تجربه کنید»** (*experience X*) → «لذت ببرید / حس کنید / ببینید».
+- **«را تجربه کنید»** (*experience X*) ← «لذت ببرید / حس کنید / ببینید».
 - **«را فراهم می‌کند / ارائه می‌دهد / تضمین می‌کند»** (*provides / offers / ensures*): say what
   it actually does.
-- **«اجازه دهید»** for *Let's…* → «بیایید», or just start.
-- **«اطمینان حاصل کنید»** (*make sure*) → «مطمئن شوید / حواستان باشد».
-- **A reflexive Persian doesn't need:** «دستان خود را شست» → «دستش را شست» (`translation.md` P10).
-- **Helper-verb officialese:** «مورد استفاده قرار می‌گیرد» → «استفاده می‌شود»; «دارای سه اتاق
-  است» → «سه اتاق دارد»; «به عمل آورد / صورت گرفت / انجام پذیرفت» → «کرد / شد / انجام شد»;
-  «توسط» + agent → an active sentence.
+- **«اجازه دهید»** for *Let's…* ← «بیایید», or just start.
+- **«اطمینان حاصل کنید»** (*make sure*) ← «مطمئن شوید / حواستان باشد».
+- **A reflexive Persian doesn't need:** «دستان خود را شست» ← «دستش را شست» (`translation.md` P10).
+- **Helper-verb officialese:** «مورد استفاده قرار می‌گیرد» ← «استفاده می‌شود»; «دارای سه اتاق
+  است» ← «سه اتاق دارد»; «به عمل آورد / صورت گرفت / انجام پذیرفت» ← «کرد / شد / انجام شد»;
+  «توسط» + agent ← an active sentence.
 
 ### T20. Register slips
 - «شما» and full written verbs inside casual dialogue where «تو» and spoken forms belong.
 - Literary diction («لیکن»، «همانا»، «می‌نماید») on a neutral source.
-- Arabic broken plurals where a Persian plural is normal: «اطبا» → «پزشکان»، «کتب» → «کتاب‌ها»
+- Arabic broken plurals where a Persian plural is normal: «اطبا» ← «پزشکان»، «کتب» ← «کتاب‌ها»
   (established ones such as «طلاب» or «علما» in their own context are fine).
 - Hedging stacks: «ممکن است بتواند تا حدودی…» — one hedge says it. In a translation keep exactly
   the hedges the source has (`lexicon.md`).

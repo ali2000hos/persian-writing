@@ -143,7 +143,7 @@ strips all punctuation, «» included: never run it on text meant for readers.
 <!-- fa-lint-ignore-next-line -->
 ## 5. Ezafe (کسره‌ی اضافه)
 
-The unwritten -e linking noun+modifier is usually implicit (کتابِ خوب → کتاب خوب).
+The unwritten -e linking noun+modifier is usually implicit (کتابِ خوب ← کتاب خوب).
 Write it explicitly only where the host word demands it:
 - After silent ه: خانه‌ی من / خانهٔ من <!-- fa-lint-ignore -->
 - After ا and و: صدای بلند، عموی من (the ی is mandatory) <!-- fa-lint-ignore -->
@@ -166,8 +166,8 @@ nonsense, you need a kasre (and usually write nothing at all).
 
 <!-- fa-lint-ignore-start -->
 
-- «این کتابه» ← «این کتاب است» ✓ → «ـه» correct
-- «کتابه من» ← «کتاب است من» ✗ → ezafe needed: **کتابِ من** (or plain «کتاب من»)
+- «این کتابه» ← «این کتاب است» ✓ ← «ـه» correct
+- «کتابه من» ← «کتاب است من» ✗ ← ezafe needed: **کتابِ من** (or plain «کتاب من»)
 
 **Wrong → right:**
 
@@ -246,8 +246,8 @@ direction of what surrounds them. So:
 | React یک کتابخانه است. | R of React → LTR | left-aligned, period jumps, words reorder |
 | - Docker لازم است. | D → LTR | the bullet flips sides |
 | ## API چیست؟ | A → LTR | the heading flips sides |
-| ۲۰۲۶ سال خوبی بود. | digits are neutral → سال → RTL | correct |
-| کتابخانه‌ی React را نصب کنید. | ک → RTL | correct |
+| ۲۰۲۶ سال خوبی بود. | digits are neutral ← سال ← RTL | correct |
+| کتابخانه‌ی React را نصب کنید. | ک ← RTL | correct |
 
 <!-- fa-lint-ignore-end -->
 
@@ -274,6 +274,16 @@ Useful leading words: ابزار، کتابخانه‌ی، فریم‌ورک، �
 شرکت، برند، زبان، افزونه‌ی، پلتفرم، سامانه‌ی، رابط. If the term has a common
 Persian form, prefer it (سئو، ایمیل، اینستاگرام) and keep the Latin in
 parentheses on first mention.
+
+**Arrows point along the reading direction.** In Persian prose the visual
+flow is right-to-left, so a rightwards arrow `→` between two Persian words
+reads backwards («مقدمه → روش» shows روش → مقدمه). Write «←» instead
+(«مقدمه ← روش»), or use words: «از مقدمه به روش». The same trap catches a
+version range such as `1.9.1` → `1.10.0` in a Persian-led line: the two code
+spans swap sides while the arrow keeps pointing right. Wrap the pair in
+U+2066 (LRI) … U+2069 (PDI) so it stays left-to-right, or write «از نسخهٔ
+`1.9.1` به `1.10.0`». `fa_lint.py --check` reports both cases as `bidi-arrow`
+and `rtl_output.py --fix` flips or isolates them.
 
 **Rule 2: keep each Latin run whole.** A Latin run stays left-to-right inside
 the Persian line, so «نسخه‌ی Python 3.11» is fine. Problems come from splitting a

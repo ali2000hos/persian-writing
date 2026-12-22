@@ -106,7 +106,7 @@ Full guide in `the «Writing style: registers & de-AI-ing» part below`. The cor
      short sentences, concrete claims. Human ≠ خودمونی: proposals/contracts keep
      formal vocabulary (no «جور است»-style idioms); warmth comes from clarity,
      numbers, and one warm closing line (writing-style.md, "warmth trap").
-   - نامه اداری → formal + letter conventions (honorifics, «با سلام و احترام؛»
+   - نامه اداری ← formal + letter conventions (honorifics, «با سلام و احترام؛»
      — writing-style.md).
    - Instagram/Telegram, chat, friendly email → **colloquial written Persian**
      (محاوره‌نویسی): میشه، می‌خوام، رو، particles like دیگه/که/مگه. <!-- fa-lint-ignore -->
@@ -215,7 +215,10 @@ Full rules in `the «Orthography (نگارش و رسم‌الخط)» part below`
    --check` (or `--fix`) on the final answer as the mechanical fallback: it
    prefixes an invisible RLM to Persian blocks that still open with Latin and
    rewrites Persian-dominant fences (trees → nested lists, prose → blockquote),
-   leaving real code, URLs, quotations and English lines untouched. Full
+   leaving real code, URLs, quotations and English lines untouched. Never put
+   a rightwards arrow `→` in Persian prose: in RTL it reads backwards; write
+   «از … به …» or «←», and for a Latin/code pair like a version range wrap it
+   in U+2066…U+2069 (LRI…PDI) or let `rtl_output.py --fix` do it. Full
    rules: orthography.md §9.
 
 Two scripts enforce this mechanically — use both before delivering Persian text:
@@ -456,10 +459,10 @@ ceremony; real professional writing is closer to a smart person talking carefull
 unprofessional to exactly the client you're trying to win. In proposals,
 contracts, invoices, official letters and reports, these do NOT belong:
 
-- Colloquial idioms: «جور بودن» (→ مناسب بودن/هم‌راستا بودن)، «ردیفه/حله»، <!-- fa-lint-ignore -->
-  «رهایتان نمی‌کنیم» (→ همراهتان می‌مانیم)، «نه آخر کار» (→ و به پایان پروژه
-  موکول نمی‌شود)، «پیش خودتان می‌ماند» (→ در اختیار خودتان باقی می‌ماند)
-- Spoken sentence shapes: «همین هفته یک جلسه بگذاریم» → «پیشنهاد می‌کنیم همین
+- Colloquial idioms: «جور بودن» (← مناسب بودن/هم‌راستا بودن)، «ردیفه/حله»، <!-- fa-lint-ignore -->
+  «رهایتان نمی‌کنیم» (← همراهتان می‌مانیم)، «نه آخر کار» (← و به پایان پروژه
+  موکول نمی‌شود)، «پیش خودتان می‌ماند» (← در اختیار خودتان باقی می‌ماند)
+- Spoken sentence shapes: «همین هفته یک جلسه بگذاریم» ← «پیشنهاد می‌کنیم همین
   هفته جلسه‌ای کوتاه برگزار شود» — the suggestion stays, the register rises.
 - Where warmth in a formal document actually comes from: short clear sentences،
   concrete numbers، direct «شما»، and ONE warm line in the closing. Not chatty
@@ -481,16 +484,16 @@ usually means light inside a product, full in a feed. Sound shifts like ان →
 ون (خونه، نون) belong to full colloquial only, and never touch proper nouns or
 abstract words (ایران، زبان، سازمان stay as they are).
 
-- **Verb forms:** است → ـه (خوبه)، می‌خواهم → می‌خوام، می‌روم → میرم، <!-- fa-lint-ignore -->
-  می‌شود → میشه، بگذار → بذار <!-- fa-lint-ignore -->
-- **را → رو** (after the object): «اون فایل رو فرستادم»
-- **آن/این → اون/این**، آن‌ها → اونا
+- **Verb forms:** است ← ـه (خوبه)، می‌خواهم ← می‌خوام، می‌روم ← میرم، <!-- fa-lint-ignore -->
+  می‌شود ← میشه، بگذار ← بذار <!-- fa-lint-ignore -->
+- **را ← رو** (after the object): «اون فایل رو فرستادم»
+- **آن/این ← اون/این**، آن‌ها ← اونا
 - **Particles that carry the music:** دیگه (already/come on)، که (emphasis:
   «گفتم که»)، ها (attention: «بیا ها»)، مگه (surprise: «مگه میشه؟»)، خب، اصلاً <!-- fa-lint-ignore -->
 - **Fillers where a person would breathe:** راستش، یعنی، حالا، بعدش، چیز
 - **Reactions:** جدی؟ واقعاً؟ وای! عجب! دمت گرم! آفرین! خخخ/هاهاها in chat <!-- fa-lint-ignore -->
-- **Expressive vocabulary, not safe vocabulary:** خوب → عالی، خفن، توپ؛
-  بد → افتضاح، گند زد؛ خیلی → کلی، یه عالمه
+- **Expressive vocabulary, not safe vocabulary:** خوب ← عالی، خفن، توپ؛
+  بد ← افتضاح، گند زد؛ خیلی ← کلی، یه عالمه
 - **تو vs شما:** تو for friends/peers/followers spoken to as one person;
   شما for strangers, elders, customers, and often mixed politeness online
   (شما + colloquial verbs: «شما بگید» is normal and warm). Overusing تو with
@@ -556,7 +559,7 @@ Openers: در دنیای امروز، در عصر دیجیتال، امروزه 
 انتظار. Start with the actual point; end with a concrete fact or next step.
 
 ### T5. «در راستای» abuse
-در راستای، در همین راستا، در جهت نیل به → usually just «برای».
+در راستای، در همین راستا، در جهت نیل به ← usually just «برای».
 
 ### T6. Promotional emptiness
 بی‌نظیر، فوق‌العاده، مثال‌زدنی، برترین، منحصربه‌فرد، تجربه‌ای متفاوت،
@@ -594,9 +597,9 @@ is a hard tell. Use «،»، «؛»، parentheses، or a new sentence. (This fil
 one for contrast; your deliverables get zero.)
 
 ### T13. Calque phrases (translationese)
-در پایان روز (at the end of the day) → آخرش، در نهایت؛
-نگاهی بیندازیم به (let's take a look) → ببینیم؛
-شایسته است بدانید → cut. If a phrase only exists as an English idiom's shadow,
+در پایان روز (at the end of the day) ← آخرش، در نهایت؛
+نگاهی بیندازیم به (let's take a look) ← ببینیم؛
+شایسته است بدانید ← cut. If a phrase only exists as an English idiom's shadow,
 an Iranian didn't write it.
 
 ### T14. همچنین pileup
@@ -630,24 +633,24 @@ brand names mid-Persian is fine, but no ALL-CAPS shouting.
 ### T19. Calques of English function words
 (From persian-skill's AI-tells list, Mojtaba Alehosseini, MIT.) Each is native Persian once; the
 tell is the habit.
-- **«یک» on every singular noun**, above all in a predicate: «او یک معلم خوب است» → «معلم
+- **«یک» on every singular noun**, above all in a predicate: «او یک معلم خوب است» ← «معلم
   خوبی است». «یک» and «ی» are both native indefinites («یک روز» or «روزی», «یه» in speech).
-- **«به عنوان» for *as*, line after line** → «در مقام پدر»، «من که پدرم».
+- **«به عنوان» for *as*, line after line** ← «در مقام پدر»، «من که پدرم».
 - **«این امر / این موضوع / این مسئله»** as a sentence subject (English *this*): name the thing.
-- **«را تجربه کنید»** (*experience X*) → «لذت ببرید / حس کنید / ببینید».
+- **«را تجربه کنید»** (*experience X*) ← «لذت ببرید / حس کنید / ببینید».
 - **«را فراهم می‌کند / ارائه می‌دهد / تضمین می‌کند»** (*provides / offers / ensures*): say what
   it actually does.
-- **«اجازه دهید»** for *Let's…* → «بیایید», or just start.
-- **«اطمینان حاصل کنید»** (*make sure*) → «مطمئن شوید / حواستان باشد».
-- **A reflexive Persian doesn't need:** «دستان خود را شست» → «دستش را شست» (`translation.md` P10).
-- **Helper-verb officialese:** «مورد استفاده قرار می‌گیرد» → «استفاده می‌شود»; «دارای سه اتاق
-  است» → «سه اتاق دارد»; «به عمل آورد / صورت گرفت / انجام پذیرفت» → «کرد / شد / انجام شد»;
-  «توسط» + agent → an active sentence.
+- **«اجازه دهید»** for *Let's…* ← «بیایید», or just start.
+- **«اطمینان حاصل کنید»** (*make sure*) ← «مطمئن شوید / حواستان باشد».
+- **A reflexive Persian doesn't need:** «دستان خود را شست» ← «دستش را شست» (`translation.md` P10).
+- **Helper-verb officialese:** «مورد استفاده قرار می‌گیرد» ← «استفاده می‌شود»; «دارای سه اتاق
+  است» ← «سه اتاق دارد»; «به عمل آورد / صورت گرفت / انجام پذیرفت» ← «کرد / شد / انجام شد»;
+  «توسط» + agent ← an active sentence.
 
 ### T20. Register slips
 - «شما» and full written verbs inside casual dialogue where «تو» and spoken forms belong.
 - Literary diction («لیکن»، «همانا»، «می‌نماید») on a neutral source.
-- Arabic broken plurals where a Persian plural is normal: «اطبا» → «پزشکان»، «کتب» → «کتاب‌ها»
+- Arabic broken plurals where a Persian plural is normal: «اطبا» ← «پزشکان»، «کتب» ← «کتاب‌ها»
   (established ones such as «طلاب» or «علما» in their own context are fine).
 - Hedging stacks: «ممکن است بتواند تا حدودی…» — one hedge says it. In a translation keep exactly
   the hedges the source has (`lexicon.md`).
@@ -942,7 +945,7 @@ strips all punctuation, «» included: never run it on text meant for readers.
 <!-- fa-lint-ignore-next-line -->
 ## 5. Ezafe (کسره‌ی اضافه)
 
-The unwritten -e linking noun+modifier is usually implicit (کتابِ خوب → کتاب خوب).
+The unwritten -e linking noun+modifier is usually implicit (کتابِ خوب ← کتاب خوب).
 Write it explicitly only where the host word demands it:
 - After silent ه: خانه‌ی من / خانهٔ من <!-- fa-lint-ignore -->
 - After ا and و: صدای بلند، عموی من (the ی is mandatory) <!-- fa-lint-ignore -->
@@ -965,8 +968,8 @@ nonsense, you need a kasre (and usually write nothing at all).
 
 <!-- fa-lint-ignore-start -->
 
-- «این کتابه» ← «این کتاب است» ✓ → «ـه» correct
-- «کتابه من» ← «کتاب است من» ✗ → ezafe needed: **کتابِ من** (or plain «کتاب من»)
+- «این کتابه» ← «این کتاب است» ✓ ← «ـه» correct
+- «کتابه من» ← «کتاب است من» ✗ ← ezafe needed: **کتابِ من** (or plain «کتاب من»)
 
 **Wrong → right:**
 
@@ -1045,8 +1048,8 @@ direction of what surrounds them. So:
 | React یک کتابخانه است. | R of React → LTR | left-aligned, period jumps, words reorder |
 | - Docker لازم است. | D → LTR | the bullet flips sides |
 | ## API چیست؟ | A → LTR | the heading flips sides |
-| ۲۰۲۶ سال خوبی بود. | digits are neutral → سال → RTL | correct |
-| کتابخانه‌ی React را نصب کنید. | ک → RTL | correct |
+| ۲۰۲۶ سال خوبی بود. | digits are neutral ← سال ← RTL | correct |
+| کتابخانه‌ی React را نصب کنید. | ک ← RTL | correct |
 
 <!-- fa-lint-ignore-end -->
 
@@ -1073,6 +1076,16 @@ Useful leading words: ابزار، کتابخانه‌ی، فریم‌ورک، �
 شرکت، برند، زبان، افزونه‌ی، پلتفرم، سامانه‌ی، رابط. If the term has a common
 Persian form, prefer it (سئو، ایمیل، اینستاگرام) and keep the Latin in
 parentheses on first mention.
+
+**Arrows point along the reading direction.** In Persian prose the visual
+flow is right-to-left, so a rightwards arrow `→` between two Persian words
+reads backwards («مقدمه → روش» shows روش → مقدمه). Write «←» instead
+(«مقدمه ← روش»), or use words: «از مقدمه به روش». The same trap catches a
+version range such as `1.9.1` → `1.10.0` in a Persian-led line: the two code
+spans swap sides while the arrow keeps pointing right. Wrap the pair in
+U+2066 (LRI) … U+2069 (PDI) so it stays left-to-right, or write «از نسخهٔ
+`1.9.1` به `1.10.0`». `fa_lint.py --check` reports both cases as `bidi-arrow`
+and `rtl_output.py --fix` flips or isolates them.
 
 **Rule 2: keep each Latin run whole.** A Latin run stays left-to-right inside
 the Persian line, so «نسخه‌ی Python 3.11» is fine. Problems come from splitting a
@@ -1257,7 +1270,7 @@ warm, never vulgar or full of slang.
   توانستن ← می‌تونم، دانستن ← می‌دونم، آمدن ← میام، شدن ← میشه، گذاشتن ← میذارم.
   Pick one spelling of «می» (attached or ZWNJ) and keep it; the skill's default
   is ZWNJ (می‌رم) except in the very common short forms میشه، میاد، میگه.
-- «است» → «ـه» after consonants («خوبه»، «سخته»)، «ـست» after vowels
+- «است» ← «ـه» after consonants («خوبه»، «سخته»)، «ـست» after vowels
   («اینجاست»)، «هست» for emphasis. Watch هکسره: «کتابِ من»، not «کتابه من».
 - Plurals: «ـا» is OK in خودمونی: «بچه‌ها»، «کتابا». Keep «ها» after silent ه.
 - Pronoun forms: «بهش»، «ازش»، «باهاش»، «براتون»، «واسه» (sparingly).
@@ -1351,7 +1364,7 @@ recommended by CLDR alongside the Academy rules.
 | را | always separate | کتاب را. Exception: مرا، ترا (تو را preferred) |
 | enclitic است | after ا/و may join as ـست; otherwise separate | داناست، خسته است، خوب است |
 | ای (indefinite/adjective) after ه | ZWNJ | خانه‌ای، حرفه‌ای |
-| Arabic compounds | write as used | انشاءالله → ان‌شاءالله، بنابراین، علی‌الخصوص |
+| Arabic compounds | write as used | انشاءالله ← ان‌شاءالله، بنابراین، علی‌الخصوص |
 
 <!-- fa-lint-ignore-end -->
 
@@ -1399,8 +1412,8 @@ non-Arabic words:
 
 <!-- fa-lint-ignore-start -->
 
-- ة → ه or ت: «علاقه»، «رحمت»، «دولت». Keep ة only in fixed Arabic phrases.
-- ى (alef maqsura) at the end → ا: «موسیقی»؛ «عیسی، موسی، مصطفی» keep the
+- ة ← ه or ت: «علاقه»، «رحمت»، «دولت». Keep ة only in fixed Arabic phrases.
+- ى (alef maqsura) at the end ← ا: «موسیقی»؛ «عیسی، موسی، مصطفی» keep the
   ی-shaped alef by convention (Academy allows).
 - Never ي/ك (see orthography.md).
 
@@ -1501,6 +1514,9 @@ Short sentences, concrete words, active verbs. None of the AI shape in `writing-
   a Persian list or an ASCII tree inside a code block — fences are always LTR. Use nested Markdown
   lists for trees (two spaces per level), `>` blockquotes for prose lines, or a table.
 - In Markdown lists use `-` or Latin `1.`: a Persian «۱.» is not read as a list.
+- Never use `→` in Persian prose: it points backwards in RTL. Write «از … به …» or «←»;
+  for a pair of Latin/code tokens (a version range, a mapping) wrap the pair in U+2066 … U+2069
+  (LRI…PDI) so it keeps its left-to-right order.
 - An inline path or endpoint with a leading or trailing slash can still move: wrap the whole code
   span in U+2066 … U+2069 (outside the backticks), or put it on its own line. Full procedure:
   `orthography.md` §9, "Chat and Markdown procedure".
@@ -1635,10 +1651,10 @@ Little Prince*, the skill made drafts more natural but not more accurate: they d
   table).
 
 From the test:
-- *He can say to himself* → ✓ «می‌تواند با خودش بگوید» ✗ «با خودش می‌گوید» (drops "can")
-- *it is enough to make him happy just to look at the stars* → ✓ «کافی است فقط به ستاره‌ها نگاه کند تا خوشحال شود» ✗ «همین‌که به ستاره‌ها نگاه کند خوشحال می‌شود» (drops "enough" and "just")
+- *He can say to himself* ← ✓ «می‌تواند با خودش بگوید» ✗ «با خودش می‌گوید» (drops "can")
+- *it is enough to make him happy just to look at the stars* ← ✓ «کافی است فقط به ستاره‌ها نگاه کند تا خوشحال شود» ✗ «همین‌که به ستاره‌ها نگاه کند خوشحال می‌شود» (drops "enough" and "just")
 - *If it is only a sprout of radish* → ✓ «اگر فقط جوانهٔ تربچه باشد» ✗ «اگر جوانهٔ تربچه باشد» (drops "only")
-- *will begin to push a sprig upward* → ✓ «شروع می‌کند جوانه‌ای را بالا بفرستد» ✗ «جوانه‌ای را بالا می‌فرستد» (drops "begin")
+- *will begin to push a sprig upward* ← ✓ «شروع می‌کند جوانه‌ای را بالا بفرستد» ✗ «جوانه‌ای را بالا می‌فرستد» (drops "begin")
 
 ## P1 · English it-clefts: usually a plain sentence
 English "It was X that Y" often marks only mild emphasis. A mechanical «این … است که …» reads
@@ -1702,7 +1718,7 @@ The native Persian frame, and it keeps the order of events.
 - "the music disappeared/stopped" → ✓ موسیقی قطع شد (not موسیقی ناپدید شد)
 
 ## P13 · Stock exclamations and suggestion frames: use the Persian idiom
-- "Perfect timing" → ✓ چه به‌موقع! (not «زمان‌بندی عالی»)
+- "Perfect timing" ← ✓ چه به‌موقع! (not «زمان‌بندی عالی»)
 - "How about [doing X]?" (a suggestion) → ✓ موافقی…؟ / چطوره…؟ (not «نظرت چیست که…») <!-- fa-lint-ignore -->
 - "tell each other", in dialogue → ✓ به هم بگوییم. In written prose «به یکدیگر» is right too.
 
@@ -1739,13 +1755,13 @@ rule.
 Converting a unit changes the text, so it is a translation decision; the unit policy is in the workflow above. With
 no policy from the user: keep the source unit, add the metric value in parentheses at the first
 mention, and say so in your note.
-- "three feet of snow" → ✓ سه فوت (حدود ۹۰ سانتی‌متر) برف
+- "three feet of snow" ← ✓ سه فوت (حدود ۹۰ سانتی‌متر) برف
 - metric only, when the user chose it: حدود یک متر برف
 
 ## P20 · Dialogue tags in fiction: «گفت» unless the verb carries meaning
 English fiction varies its tags for style (*suggested, recalled, added*); Persian narration repeats
-«گفت» without strain. Keep the verb when it adds content: *announced* → «اعلام کرد», *conceded* →
-«قبول کرد», *whispered* → «آهسته گفت». In news, legal and academic text keep every reporting
+«گفت» without strain. Keep the verb when it adds content: *announced* ← «اعلام کرد», *conceded* ←
+«قبول کرد», *whispered* ← «آهسته گفت». In news, legal and academic text keep every reporting
 verb's meaning: *claimed*, *said* and *confirmed* are different claims.
 
 ## P21 · Spoken-register immediate intention: «… رفتم»
@@ -1763,7 +1779,7 @@ error or an omission.
 - observed: "the Charles" (a river) → «خیابان چارلز» (a street); "missing teeth" → «دندان… درنیامده»
 
 ## P28 · Colloquial speech markers (casual dialogue register)
-- «یارو» = *the guy*; intensifier «حسابی» (*knew it well* → «حسابی بلد بود»)
+- «یارو» = *the guy*; intensifier «حسابی» (*knew it well* ← «حسابی بلد بود»)
 - frame «از آن …هایی که» = *one of those … who*; casual loanwords are fine in speech («کپی کردن»)
 
 ## P29 · Emotional scenes: dignified and clear, not ornate
@@ -1807,7 +1823,7 @@ English: "…," he said, brushing salt from his beard. Persian often leads with 
 - Related: name symbols and gestures. "drawing an X" → «ضربدر کشید»
 
 ## P37 · Anchor a floating English possessive idiom to a Persian idiom
-- "ten dollars **to my name**" → ✓ «همهٔ دار و ندارم ده دلار بود» (not «ده دلار پول»)
+- "ten dollars **to my name**" ← ✓ «همهٔ دار و ندارم ده دلار بود» (not «ده دلار پول»)
 - Don't invent a referent the source doesn't have (a bank account, a wallet). Use the Persian idiom
   for "all I own": «دار و ندار».
 
@@ -1840,7 +1856,7 @@ English: "…," he said, brushing salt from his beard. Persian often leads with 
 ## P52 · "X was new to me" → «X برایم تازگی داشت»
 
 ## P53 · Weld "her voice was [manner]" into the speech verb; use the Persian phone idiom
-- "Who is speaking?" → «بله، شما؟» / «بفرمایید؟»
+- "Who is speaking?" ← «بله، شما؟» / «بفرمایید؟»
 - "her voice bold and clamorous" → «با صدای بلند و بی‌پروا گفت». Keep the manner: the published «با صدای خشک جیغ کشید» changes it.
 
 ## P54 · Assign تو vs شما by the social dynamic, not the phrase's dictionary register
@@ -1859,7 +1875,7 @@ time meant is the same, so this is not a tense change (P59).
 ## P58 · Address term or endearment fronts service talk
 In Persian service dialogue the endearment leads and the offer follows. Don't bury «عزیزم / جانم»
 mid-sentence.
-- "What can I get you, honey?" → ✓ «عزیزم، چی برات بیارم؟» (formal: «عزیزم، چه میل دارید؟»)
+- "What can I get you, honey?" ← ✓ «عزیزم، چی برات بیارم؟» (formal: «عزیزم، چه میل دارید؟»)
 - ✗ «چه چیزی می‌توانم برایتان بیاورم، عزیزم؟» (calques English word order, flat register)
 
 ## P60 · Famous works: keep the canonical terms of the established translation
@@ -1891,13 +1907,13 @@ Don't copy the sound: «اوه» in Persian means "whoa, that much!", so an "Oh!
 Drafts tend to make a scene more vivid than the source. Keep the source's vagueness and its level
 of emotion (P59).
 - *Somewhere, my flower is there* → ✓ «گل من یک جایی آنجاست» ✗ «… یک جایی آن بالاست» (adds "up")
-- *they rush about* → ✓ «این‌طرف و آن‌طرف می‌دوند» ✗ «هول می‌شوند» (adds panic)
-- *mere holes dug in the sand* → ✓ «فقط گودال‌هایی هستند که در شن کنده‌اند» ✗ «فقط چند حفره‌اند» (*mere* became *a few*)
+- *they rush about* ← ✓ «این‌طرف و آن‌طرف می‌دوند» ✗ «هول می‌شوند» (adds panic)
+- *mere holes dug in the sand* ← ✓ «فقط گودال‌هایی هستند که در شن کنده‌اند» ✗ «فقط چند حفره‌اند» (*mere* became *a few*)
 
 ## P63 · English images that Persian doesn't use: re-express, don't copy
 A metaphor that works in English can read as nonsense, or as another image, in Persian. Keep the
 meaning (P59) and change the picture, or use plain words.
-- *hands back words combed and shiny* → ✓ «کلمه‌ها را مرتب و تر و تمیز تحویل می‌دهد» ✗ «کلمه‌ها را شانه‌زده و براق …» 
+- *hands back words combed and shiny* ← ✓ «کلمه‌ها را مرتب و تر و تمیز تحویل می‌دهد» ✗ «کلمه‌ها را شانه‌زده و براق …» 
 - Keep the image when Persian uses the same one: *a heart of stone* → «دلی از سنگ».
 - Abstract words need the same check: *wit* (quick, clever use of words) → «ظرافت کلام» or «بذله‌گویی», not «بدیهه» (improvisation).
 
@@ -1907,19 +1923,19 @@ story (earlier mentions, names, the family tree). If it is truly unknown, choose
 the same in the whole text.
 - uncle: father's brother «عمو», mother's brother «دایی»; aunt: «عمه» (father's side), «خاله» (mother's side)
 - cousin: «پسرعمو»، «دخترخاله»، … by side and sex
-- *great-grandfather* → «پدرِ پدربزرگ» (or «جدّ»), not «پدربزرگِ پدربزرگ»
+- *great-grandfather* ← «پدرِ پدربزرگ» (or «جدّ»), not «پدربزرگِ پدربزرگ»
 - *brother-in-law* → «برادرزن»، «برادرشوهر»، «شوهرخواهر» or «باجناق», by who is married to whom
 - Afghan and Persian forms in an English source (*Kaka, Khala, Agha*) stay as «کاکا»، «خاله»، «آغا».
 
 ## P65 · Fossil helpers and prepositional bloat
 Officialese that translations inherit from older translated prose. `fa_lint.py --check
 --translationese` flags these.
-- «مورد استفاده قرار گرفت» → «استفاده شد»; «مورد بررسی قرار دادیم» → «بررسی کردیم»
-- «نمودن» → «کردن»; «گردید» → «شد»; «اقدام به ارسال نمود» → «فرستاد» <!-- fa-lint-ignore -->
-- «بر روی» → «روی»; «به منظور» → «برای»; «در خصوص» → «درباره‌ی»
+- «مورد استفاده قرار گرفت» ← «استفاده شد»; «مورد بررسی قرار دادیم» ← «بررسی کردیم»
+- «نمودن» ← «کردن»; «گردید» ← «شد»; «اقدام به ارسال نمود» ← «فرستاد» <!-- fa-lint-ignore -->
+- «بر روی» ← «روی»; «به منظور» ← «برای»; «در خصوص» ← «درباره‌ی»
 
 ## P66 · English noun stacks: unpack from the right
-*customer data protection policy update* → «به‌روزرسانی سیاست حفاظت از داده‌های مشتریان».
+*customer data protection policy update* ← «به‌روزرسانی سیاست حفاظت از داده‌های مشتریان».
 Start from the last English noun, join with the ezafe, and add «از / برای» where Persian needs a
 relation the English stack only implied.
 
@@ -2044,7 +2060,7 @@ Each entry gives the faithful default.
 - Naming a foreign concept with its established Persian term is not a liberty: *graduate dormitory* → «خوابگاه دانشجویان تحصیلات تکمیلی»; *comic books* → «کتاب‌های کمیک / مصور» («طنز» is wrong).
 
 ## P39 · Adding a motion or gathering verb
-- Seen: *ate on a table* → «دور میز حلقه می‌زدیم و با دست می‌خوردیم» (adds the circle)
+- Seen: *ate on a table* ← «دور میز حلقه می‌زدیم و با دست می‌خوردیم» (adds the circle)
 - Default: «سر میز غذا می‌خوردیم»
 
 ## P41 · Unpacking a phrasal verb into extra actions
@@ -2246,10 +2262,10 @@ clause; a word-for-word copy reads foreign unless Persian uses the same image (`
 A wrong idiom is worse than a plain clause.
 
 ## High-value idiom patterns
-- to my name → «دار و ندار»: «همهٔ دار و ندارم ده دلار بود» (P37)
+- to my name ← «دار و ندار»: «همهٔ دار و ندارم ده دلار بود» (P37)
 - establish ourselves / make it → «به جایی رسیدن» (not «خود را تثبیت کردن») (P40)
-- my turn came → «نوبت به من رسید» (P42)
-- on a budget → «حواسم به خرجم بود» / «با پول کم» (P44)
+- my turn came ← «نوبت به من رسید» (P42)
+- on a budget ← «حواسم به خرجم بود» / «با پول کم» (P44)
 - perfect timing → «چه به‌موقع!»; how about …? → «موافقی…؟ / چطوره…؟» (P13)
 - lose your temper → «از کوره در رفتن»
 - out of the blue → «یک‌دفعه / بی‌مقدمه / بی‌هوا»
@@ -2260,7 +2276,7 @@ A wrong idiom is worse than a plain clause.
 - under the weather → «ناخوش بودن» (physically unwell; «دمغ» means sulky)
 - no pain, no gain → «نابرده رنج گنج میسر نمی‌شود» (Saadi; the standard equivalent)
 - speak of the devil → «حلال‌زاده است»
-- cost an arm and a leg → «کمرشکن بود» / «کلی آب خورد». The idiom «قیمت خون باباش را می‌خواهد»
+- cost an arm and a leg ← «کمرشکن بود» / «کلی آب خورد». The idiom «قیمت خون باباش را می‌خواهد»
   (asks an outrageous price) is real and common. Only the invented first-person form is wrong:
   «به قیمت خون پدرم تمام شد».
 
@@ -2273,7 +2289,7 @@ A wrong idiom is worse than a plain clause.
 - recital → «شعرخوانی» for poetry, «رسیتال / اجرا» for music (P14)
 - artichoke → «کنگر فرنگی»; plum → «آلو»; «آلوچه» is the small sour plum (P23)
 - artificial intelligence / AI → «هوش مصنوعی» (the Persian Academy's term and the common one)
-- omen → «نشانه / فال» · bad omen → «بدشگون / بدیمن»
+- omen ← «نشانه / فال» · bad omen ← «بدشگون / بدیمن»
 - statistically significant → «معنادار», not «قابل توجه» (next section)
 
 ## Hedges and claim strength (science, medicine, law)
@@ -2304,7 +2320,7 @@ Four drifts to check before you deliver a scientific, medical or legal text:
 - **Rounding.** 47.3% stays «۴۷٫۳ درصد», not «نزدیک به نیمی». Keep *approximately* where the <!-- fa-lint-ignore -->
   source has it, and don't add it where the source has an exact number.
 - **Hardening.** *suggests* → «نشان می‌دهد» · *may reduce* → «کاهش می‌دهد» · *associated with* → «باعث».
-- **Softening.** *causes* → «ممکن است باعث شود» · *shall* → «می‌تواند» · *must* → «بهتر است».
+- **Softening.** *causes* ← «ممکن است باعث شود» · *shall* ← «می‌تواند» · *must* ← «بهتر است».
 - **Scope creep.** The claim leaves its population or condition: *in mice* or *in adults over 65*
   dropped, *some patients* → «بیماران», a result *in this sample* stated as general, an open list
   (*including*) turned into a closed one.
@@ -2528,7 +2544,7 @@ always «کردن».
   ends with the verb: «۳. در بخش تنظیمات، گزینه‌ی «پشتیبان‌گیری» را روشن کنید.»
 - Condition before action: «اگر خطا دیدید، برنامه را دوباره باز کنید.»
 - Drop needless possessives (an English habit): «دستگاه شما برای راه‌اندازی
-  حساب شما…» → «دستگاه برای راه‌اندازی حساب…». (Microsoft guide §4.1.3)
+  حساب شما…» ← «دستگاه برای راه‌اندازی حساب…». (Microsoft guide §4.1.3)
 - Answer first. The first paragraph says what the page lets the reader do.
 
 ## 4. Document skeleton
@@ -2879,7 +2895,7 @@ leading zeros matter.
 | کد ملی (national ID) | 10 digits | weights 10…2 on the first nine digits, `r = sum % 11`; the 10th digit is `r` if `r < 2`, else `11 - r`. Reject ten identical digits | Companies have an 11-digit «شناسه ملی» with a different rule: don't validate it as a personal ID |
 | شماره موبایل | `09` + 9 digits; `+98…` and `0098…` accepted | shape only | Store one form consistently (local or E.164). The operator from the prefix is a label hint, never a reason to reject: new ranges appear |
 | تلفن ثابت | `0` + 2-digit area code + 8 digits (Tehran `021`) | shape only | Don't apply the mobile rule |
-| شماره شبا (IBAN) | `IR` + 24 digits (26 characters); accept it without `IR` | ISO 13616 mod-97: move the first four characters to the end, `I`→18, `R`→27, the number mod 97 must be 1 | The 3 digits after the check digits identify the bank: map them from a table for a label, show nothing when unknown |
+| شماره شبا (IBAN) | `IR` + 24 digits (26 characters); accept it without `IR` | ISO 13616 mod-97: move the first four characters to the end, ⁦`I`→18,⁩ ⁦`R`→27,⁩ the number mod 97 must be 1 | The 3 digits after the check digits identify the bank: map them from a table for a label, show nothing when unknown |
 | شماره کارت | 16 digits | Luhn | The first 6 digits (BIN) identify the issuing bank, for a label or logo only. Never store full card numbers; show the last four |
 | کد پستی | 10 digits, often «۱۲۳۴۵-۶۷۸۹۰» | length and digits only | Don't invent structural rules |
 | پلاک خودرو | «۱۲ ب ۳۴۵ ایران ۱۱»: 2 digits, a Persian letter, 3 digits, 2-digit region code | letter from a fixed list (a select, not free text) | Motorcycle and special plates differ: ask <!-- fa-lint-ignore --> |
@@ -2953,7 +2969,7 @@ tutorial. One rule fixes it:
 Supporting rules:
 
 - **Don't repeat «شما».** Persian verb endings already encode the person.
-  «شما می‌توانید فایل را حذف کنید» → «می‌توانید فایل را حذف کنید». Repetition
+  «شما می‌توانید فایل را حذف کنید» ← «می‌توانید فایل را حذف کنید». Repetition
   reads as translated-from-English.
 - **Don't switch POV inside a short section** without a reason. If a paragraph
   starts impersonal, finishing it with «ما» makes the reader re-parse it.
@@ -3037,8 +3053,8 @@ Use this order and delete any section that has nothing real to say:
    nothing new and does not restate the article.
 
 For a comprehensive article, the internal progression that works is:
-**تعریف → نحوه‌ی کار → کاربردها → اجزا یا ویژگی‌ها → مزایا و محدودیت‌ها →
-مقایسه → مخاطب مناسب → آموزش عملی → جمع‌بندی → پرسش‌های متداول.**
+**تعریف ← نحوه‌ی کار ← کاربردها ← اجزا یا ویژگی‌ها ← مزایا و محدودیت‌ها ←
+مقایسه ← مخاطب مناسب ← آموزش عملی ← جمع‌بندی ← پرسش‌های متداول.**
 General before specific; understanding before action.
 
 Three questions carry almost any explanatory piece: **«چیست؟»،
@@ -3065,16 +3081,16 @@ absolute winner is almost always a sign the comparison was rigged. If two
 options are complementary rather than rival, say so and explain when to use
 both.
 
-**تعریف مفهوم (concept).** تعریف ساده → نحوه‌ی کار → کاربرد → مزیت و محدودیت
-→ مثال → زمان مناسب استفاده.
+**تعریف مفهوم (concept).** تعریف ساده ← نحوه‌ی کار ← کاربرد ← مزیت و محدودیت
+← مثال ← زمان مناسب استفاده.
 
-**مسئله و راه‌حل (troubleshooting).** نشانه → علت‌های محتمل → بررسی از
-ساده‌ترین و کم‌ریسک‌ترین اقدام → راهکار → نتیجه‌ی مورد انتظار → نقطه‌ای که
+**مسئله و راه‌حل (troubleshooting).** نشانه ← علت‌های محتمل ← بررسی از
+ساده‌ترین و کم‌ریسک‌ترین اقدام ← راهکار ← نتیجه‌ی مورد انتظار ← نقطه‌ای که
 باید سراغ پشتیبانی یا متخصص رفت. Ordering diagnostics from cheapest and safest
 outward is what makes troubleshooting content actually usable.
 
-**معرفی محصول یا قابلیت.** نیاز → راهکار → کاربرد → مخاطب مناسب → قابلیت
-مرتبط → محدودیت و پیش‌نیاز → تفاوت با نزدیک‌ترین گزینه → مسیر بررسی بیشتر.
+**معرفی محصول یا قابلیت.** نیاز ← راهکار ← کاربرد ← مخاطب مناسب ← قابلیت
+مرتبط ← محدودیت و پیش‌نیاز ← تفاوت با نزدیک‌ترین گزینه ← مسیر بررسی بیشتر.
 Never open with adjectives; open with the need.
 
 ## 6. Specialist terminology and proper names
@@ -3109,7 +3125,7 @@ engineering, design, cooking — not just technology.
 - One idea per paragraph; typically 2–5 sentences.
 - Keep chronological and logical order intact.
 - Cut redundant phrases, heavy nominalisation (اسم‌سازی: «انجام بررسی را به عمل
-  آورد» → «بررسی کرد»), ambiguous pronouns, and translationese.
+  آورد» ← «بررسی کرد»), ambiguous pronouns, and translationese.
 - Replace a vague phrase with the precise word.
 - Keep the text scannable on a phone — but scannable is not the same as
   fragmented; don't chop prose into disconnected lines.
@@ -3195,8 +3211,8 @@ Do NOT invent creative headings here; the convention IS the genre.
 
 **Essay/report format (تحلیل، گزارش، مطالعه موردی):** descriptive headings <!-- fa-lint-ignore -->
 that preview content beat generic labels:
-- Instead of «مقدمه» → «داکر و تغییر معنای استقرار نرم‌افزار»
-- Instead of «نتیجه‌گیری» → «آنچه از مهاجرت پایگاه‌داده بدون توقف آموختیم»
+- Instead of «مقدمه» ← «داکر و تغییر معنای استقرار نرم‌افزار»
+- Instead of «نتیجه‌گیری» ← «آنچه از مهاجرت پایگاه‌داده بدون توقف آموختیم»
 
 ## 2. The academic register
 
@@ -3243,7 +3259,7 @@ paragraphs. When information is genuinely a list, embed it:
 bibliography, not a پیشینه. Synthesize: group by idea, show the line of
 development, name the disagreement, end at the gap your work fills.
 
-**A4. Generic claims where numbers belong.** «دقت قابل توجهی حاصل شد» → «دقت
+**A4. Generic claims where numbers belong.** «دقت قابل توجهی حاصل شد» ← «دقت
 از ۸۴٪ به ۹۱٪ رسید (جدول ۲)». If you don't have the number, don't imply it.
 
 **A5. The empty «چالش‌ها و چشم‌انداز آینده» section.** Limitations must be
@@ -3640,7 +3656,7 @@ means the same thing every time it appears.
 
 ### Structure
 
-عنوان → شروع مستقیم → زمینه‌ی لازم → بدنه → نکته/محدودیت/هشدار → جمع‌بندی →
+عنوان ← شروع مستقیم ← زمینه‌ی لازم ← بدنه ← نکته/محدودیت/هشدار ← جمع‌بندی ←
 اقدام یا لینک در صورت نیاز.
 
 Don't let a post become a truncated article, a compressed ad, or a loose pile
@@ -3681,15 +3697,15 @@ benefits marked, a highlighted final result. A closing «تذکر مهم» block
 names the *plausible but wrong* conclusions a reader might draw and corrects
 them is unusually valuable: it is where content earns trust rather than clicks.
 
-**اطلاعیه‌ی قابلیت جدید** — greeting (if the channel uses one) → clear headline
+**اطلاعیه‌ی قابلیت جدید** — greeting (if the channel uses one) ← clear headline
 → short explanation of what it does → benefits or use cases as separate items →
 how to use it, in steps → link to official documentation.
 
-**خبر** — headline carrying the actual event → the news and its source, briefly
+**خبر** — headline carrying the actual event ← the news and its source, briefly
 → details as separate items → practical implications or steps if any → source
 link → the misreading-correction block.
 
-**هشدار** — an imperative headline naming the required action → what happened,
+**هشدار** — an imperative headline naming the required action ← what happened,
 why it matters, and the source → the conditions that make a reader affected →
 required actions as ordered steps → source → misreading correction.
 
@@ -3722,12 +3738,12 @@ takeaway per reel.
 difference, result, warning, or exact number of points. No vagueness, no fear
 bait, no exaggeration, no withheld answer.
 
-**General path:** هوک → زمینه‌ی ضروری → آموزش یا پاسخ → محدودیت یا هشدار → <!-- fa-lint-ignore -->
-نتیجه → اقدام مرتبط در صورت نیاز.
+**General path:** هوک ← زمینه‌ی ضروری ← آموزش یا پاسخ ← محدودیت یا هشدار ← <!-- fa-lint-ignore -->
+نتیجه ← اقدام مرتبط در صورت نیاز.
 
 ### Carousel
 
-کاور → اسلاید زمینه → اسلایدهای میانی → هشدار یا مثال → جمع‌بندی → CTA.
+کاور ← اسلاید زمینه ← اسلایدهای میانی ← هشدار یا مثال ← جمع‌بندی ← CTA.
 
 - **Cover:** short direct title, one subject, visible value, understandable
   *without* the caption. No paragraph, no extra promise.
@@ -3746,7 +3762,7 @@ bait, no exaggeration, no withheld answer.
 
 ### Reels
 
-هوک → مسئله → توضیح یا نمایش → مثال یا راهکار → محدودیت → جمع‌بندی → CTA.
+هوک ← مسئله ← توضیح یا نمایش ← مثال یا راهکار ← محدودیت ← جمع‌بندی ← CTA.
 
 - Open directly with the subject; no greeting or long introduction.
 - One idea per sentence, one function per scene.
@@ -3760,7 +3776,7 @@ bait, no exaggeration, no withheld answer.
 
 ### Stories
 
-- **Single frame:** one message — عنوان/پیام → توضیح کوتاه → اقدام یا لینک. <!-- fa-lint-ignore -->
+- **Single frame:** one message — عنوان/پیام ← توضیح کوتاه ← اقدام یا لینک. <!-- fa-lint-ignore -->
   Understandable at a glance; not several paragraphs.
 - **Sequence:** frame 1 the subject or question, frame 2 the context, middle
   frames one point each, a limitation frame if needed, a final frame with the
@@ -3775,8 +3791,8 @@ bait, no exaggeration, no withheld answer.
 ### Captions and hashtags
 
 The caption complements the visual, it doesn't repeat it:
-جمله‌ی آغازین مشخص → زمینه → توضیح تکمیلی یا مراحل یا مثال → محدودیت →
-جمع‌بندی → CTA و منبع در صورت نیاز.
+جمله‌ی آغازین مشخص ← زمینه ← توضیح تکمیلی یا مراحل یا مثال ← محدودیت ←
+جمع‌بندی ← CTA و منبع در صورت نیاز.
 
 Short paragraphs, one idea each. Don't put essential information only in the
 caption. Avoid generic openings and endings that carry no information.
@@ -3795,14 +3811,14 @@ promotional. Brand hashtags follow the brand's own fixed policy, if it has one.
 
 ## 4. Announcements and product introductions
 
-**Announcement (change, incident, event):** موضوع → زمان → دامنه‌ی اثر →
-وضعیت فعلی → اقدام انجام‌شده → اقدام لازم مخاطب → مسیر به‌روزرسانی.
+**Announcement (change, incident, event):** موضوع ← زمان ← دامنه‌ی اثر ←
+وضعیت فعلی ← اقدام انجام‌شده ← اقدام لازم مخاطب ← مسیر به‌روزرسانی.
 State incomplete information as incomplete, and announce a definite resolution
 time only when it is actually confirmed. Under-promising here is credibility;
 over-promising is a support ticket.
 
-**Product or capability introduction:** نیاز → راهکار → کاربرد → مخاطب مناسب →
-قابلیت مرتبط → محدودیت و پیش‌نیاز → تفاوت با نزدیک‌ترین گزینه → مسیر جزئیات.
+**Product or capability introduction:** نیاز ← راهکار ← کاربرد ← مخاطب مناسب ←
+قابلیت مرتبط ← محدودیت و پیش‌نیاز ← تفاوت با نزدیک‌ترین گزینه ← مسیر جزئیات.
 Verify price, capacity and any changeable condition before publishing, and
 don't let a purchase invitation replace the explanation of *who this is
 actually for*.
@@ -3969,7 +3985,7 @@ Check these when you build or audit the page:
 > رقیبتان را اما پیدا می‌کند — با سایتی که ساعت ۲ شب هم سفارش می‌گیرد. (تشدید) <!-- fa-lint-ignore -->
 > سایت فروشگاهی شما در ۴۵ روز آماده می‌شود؛ از طراحی تا اولین سفارش. (راه‌حل)
 
-**AIDA** for longer landing pages: hook → مزیت‌های ملموس → اثبات → CTA.
+**AIDA** for longer landing pages: hook ← مزیت‌های ملموس ← اثبات ← CTA.
 
 **Headline patterns (تیتر):**
 - عددی: «۷ اشتباهی که فروش سایتتان را می‌خورد»
@@ -4022,7 +4038,7 @@ One primary CTA per artifact; repeat it, don't multiply it.
 
 1. هدلاین — the one promise, in the reader's words
 2. زیرتیتر — how, in one sentence
-3. ۳ مزیت — concrete, feature→benefit translated
+3. ۳ مزیت — concrete, feature←benefit translated
 4. اثبات — real نمونه‌کار / real numbers / real testimonial (with permission)
 5. رفع اعتراض — سوالات متداول: قیمت، زمان، پشتیبانی، «اگر راضی نبودم؟» <!-- fa-lint-ignore -->
 6. CTA — repeated after each scroll-depth section, same verb each time

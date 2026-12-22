@@ -64,7 +64,7 @@ warm, never vulgar or full of slang.
   توانستن ← می‌تونم، دانستن ← می‌دونم، آمدن ← میام، شدن ← میشه، گذاشتن ← میذارم.
   Pick one spelling of «می» (attached or ZWNJ) and keep it; the skill's default
   is ZWNJ (می‌رم) except in the very common short forms میشه، میاد، میگه.
-- «است» → «ـه» after consonants («خوبه»، «سخته»)، «ـست» after vowels
+- «است» ← «ـه» after consonants («خوبه»، «سخته»)، «ـست» after vowels
   («اینجاست»)، «هست» for emphasis. Watch هکسره: «کتابِ من»، not «کتابه من».
 - Plurals: «ـا» is OK in خودمونی: «بچه‌ها»، «کتابا». Keep «ها» after silent ه.
 - Pronoun forms: «بهش»، «ازش»، «باهاش»، «براتون»، «واسه» (sparingly).

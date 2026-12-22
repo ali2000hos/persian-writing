@@ -8,7 +8,7 @@ description: >
   For mixed-language work, apply Persian conventions to Persian prose only.
   Arabic script alone does not establish the language.
 metadata:
-  version: 1.12.0
+  version: 1.13.0
   compatibility: >
     Any agent that reads Markdown skills (Claude, Claude Code, Cursor, Codex,
     custom harnesses; chat-only AIs via universal/persian-writing-universal.md).
@@ -95,7 +95,7 @@ Full guide in `references/writing-style.md`. The core moves:
      short sentences, concrete claims. Human ≠ خودمونی: proposals/contracts keep
      formal vocabulary (no «جور است»-style idioms); warmth comes from clarity,
      numbers, and one warm closing line (writing-style.md, "warmth trap").
-   - نامه اداری → formal + letter conventions (honorifics, «با سلام و احترام؛»
+   - نامه اداری ← formal + letter conventions (honorifics, «با سلام و احترام؛»
      — writing-style.md).
    - Instagram/Telegram, chat, friendly email → **colloquial written Persian**
      (محاوره‌نویسی): میشه، می‌خوام، رو، particles like دیگه/که/مگه. <!-- fa-lint-ignore -->
@@ -204,7 +204,10 @@ Full rules in `references/orthography.md`. These apply to every deliverable:
    --check` (or `--fix`) on the final answer as the mechanical fallback: it
    prefixes an invisible RLM to Persian blocks that still open with Latin and
    rewrites Persian-dominant fences (trees → nested lists, prose → blockquote),
-   leaving real code, URLs, quotations and English lines untouched. Full
+   leaving real code, URLs, quotations and English lines untouched. Never put
+   a rightwards arrow `→` in Persian prose: in RTL it reads backwards; write
+   «از … به …» or «←», and for a Latin/code pair like a version range wrap it
+   in U+2066…U+2069 (LRI…PDI) or let `rtl_output.py --fix` do it. Full
    rules: orthography.md §9.
 
 Two scripts enforce this mechanically — use both before delivering Persian text:

@@ -20,10 +20,10 @@ clause; a word-for-word copy reads foreign unless Persian uses the same image (`
 A wrong idiom is worse than a plain clause.
 
 ## High-value idiom patterns
-- to my name → «دار و ندار»: «همهٔ دار و ندارم ده دلار بود» (P37)
+- to my name ← «دار و ندار»: «همهٔ دار و ندارم ده دلار بود» (P37)
 - establish ourselves / make it → «به جایی رسیدن» (not «خود را تثبیت کردن») (P40)
-- my turn came → «نوبت به من رسید» (P42)
-- on a budget → «حواسم به خرجم بود» / «با پول کم» (P44)
+- my turn came ← «نوبت به من رسید» (P42)
+- on a budget ← «حواسم به خرجم بود» / «با پول کم» (P44)
 - perfect timing → «چه به‌موقع!»; how about …? → «موافقی…؟ / چطوره…؟» (P13)
 - lose your temper → «از کوره در رفتن»
 - out of the blue → «یک‌دفعه / بی‌مقدمه / بی‌هوا»
@@ -34,7 +34,7 @@ A wrong idiom is worse than a plain clause.
 - under the weather → «ناخوش بودن» (physically unwell; «دمغ» means sulky)
 - no pain, no gain → «نابرده رنج گنج میسر نمی‌شود» (Saadi; the standard equivalent)
 - speak of the devil → «حلال‌زاده است»
-- cost an arm and a leg → «کمرشکن بود» / «کلی آب خورد». The idiom «قیمت خون باباش را می‌خواهد»
+- cost an arm and a leg ← «کمرشکن بود» / «کلی آب خورد». The idiom «قیمت خون باباش را می‌خواهد»
   (asks an outrageous price) is real and common. Only the invented first-person form is wrong:
   «به قیمت خون پدرم تمام شد».
 
@@ -47,7 +47,7 @@ A wrong idiom is worse than a plain clause.
 - recital → «شعرخوانی» for poetry, «رسیتال / اجرا» for music (P14)
 - artichoke → «کنگر فرنگی»; plum → «آلو»; «آلوچه» is the small sour plum (P23)
 - artificial intelligence / AI → «هوش مصنوعی» (the Persian Academy's term and the common one)
-- omen → «نشانه / فال» · bad omen → «بدشگون / بدیمن»
+- omen ← «نشانه / فال» · bad omen ← «بدشگون / بدیمن»
 - statistically significant → «معنادار», not «قابل توجه» (next section)
 
 ## Hedges and claim strength (science, medicine, law)
@@ -78,7 +78,7 @@ Four drifts to check before you deliver a scientific, medical or legal text:
 - **Rounding.** 47.3% stays «۴۷٫۳ درصد», not «نزدیک به نیمی». Keep *approximately* where the <!-- fa-lint-ignore -->
   source has it, and don't add it where the source has an exact number.
 - **Hardening.** *suggests* → «نشان می‌دهد» · *may reduce* → «کاهش می‌دهد» · *associated with* → «باعث».
-- **Softening.** *causes* → «ممکن است باعث شود» · *shall* → «می‌تواند» · *must* → «بهتر است».
+- **Softening.** *causes* ← «ممکن است باعث شود» · *shall* ← «می‌تواند» · *must* ← «بهتر است».
 - **Scope creep.** The claim leaves its population or condition: *in mice* or *in adults over 65*
   dropped, *some patients* → «بیماران», a result *in this sample* stated as general, an open list
   (*including*) turned into a closed one.
