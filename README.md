@@ -113,6 +113,12 @@ After editing SKILL.md or references, regenerate the single-file edition:
 
 ## Version history
 
+- **1.12.0** — RTL-safe text blocks and trees. `rtl_output.py --check` now
+  reports Persian-dominant fenced code blocks (trees or prose; real code is
+  ignored) and `--fix` rewrites them: an ASCII tree becomes a nested Markdown
+  list, list-like lines become a list, prose becomes a blockquote. SKILL.md,
+  orthography.md §9, chat-answers.md and the OpenCode rule state that Persian
+  prose, lists and trees never go inside code fences, which are always LTR.
 - **1.11.0** — Chat-output RTL fallback. New zero-dependency
   `scripts/rtl_output.py` checks or wraps a Markdown reply so every Persian
   block that still opens with Latin, a code span or a Latin digit gets an

@@ -12,7 +12,7 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from scripts.persian_cleanup import fix_bidi, RLM
-from scripts.rtl_output import changed_lines
+from scripts.rtl_output import changed_lines, fix_persian_fences, persian_fences
 
 SCRIPT = os.path.join(ROOT, "scripts", "rtl_output.py")
 
@@ -56,6 +56,60 @@ class TestRtlOutput(unittest.TestCase):
         good = subprocess.run([sys.executable, "-B", SCRIPT, "--check"], input="کتابخانه‌ی React خوب است.".encode(),
                               capture_output=True)
         self.assertEqual(good.returncode, 0)
+
+    def test_persian_tree_fence_becomes_nested_list(self):
+        fence = (
+            "```\n"
+            "پیام کاربر\n"
+            "├─ session.hook(\"prompt\")\n"
+            "│  └─ افزونهٔ skill-router\n"
+            "└─ پاسخ مدل\n"
+            "```"
+        )
+        out, count = fix_persian_fences(fence)
+        self.assertEqual(count, 1)
+        self.assertNotIn("```", out)
+        self.assertNotIn("├", out)
+        self.assertEqual(
+            out.split("\n"),
+            [
+                "- پیام کاربر",
+                "  - session.hook(\"prompt\")",
+                "    - افزونهٔ skill-router",
+                "  - پاسخ مدل",
+            ],
+        )
+
+    def test_persian_prose_fence_becomes_blockquote(self):
+        fence = "```text\nخط اول فارسی است.\nخط دوم فارسی است.\n```"
+        out, count = fix_persian_fences(fence)
+        self.assertEqual(count, 1)
+        self.assertEqual(out, "> خط اول فارسی است.  \n> خط دوم فارسی است.")
+
+    def test_real_code_fence_with_persian_comment_untouched(self):
+        fence = "```python\n# این یک کامنت فارسی است\ndef f(x):\n    return x + 1\n```"
+        out, count = fix_persian_fences(fence)
+        self.assertEqual(count, 0)
+        self.assertEqual(out, fence)
+
+    def test_check_reports_persian_fence(self):
+        r = subprocess.run([sys.executable, "-B", SCRIPT, "--check", "--json"],
+                           input="```\nپیام کاربر\n└─ پاسخ مدل\n```".encode(), capture_output=True)
+        self.assertEqual(r.returncode, 1)
+        import json
+        payload = json.loads(r.stdout.decode())
+        self.assertTrue(payload["needs_rtl"])
+        self.assertEqual(payload["fences"][0]["kind"], "tree")
+
+    def test_fix_cli_is_idempotent(self):
+        text = "```\nپیام کاربر\n└─ پاسخ مدل\n```\nReact یک کتابخانه است."
+        first = subprocess.run([sys.executable, "-B", SCRIPT, "--fix"], input=text.encode(), capture_output=True)
+        out1 = first.stdout.decode()
+        self.assertNotIn("```", out1)
+        self.assertIn("- پیام کاربر", out1)
+        self.assertIn(RLM + "React", out1)
+        second = subprocess.run([sys.executable, "-B", SCRIPT, "--fix"], input=out1.encode(), capture_output=True)
+        self.assertEqual(second.stdout.decode(), out1)
 
     def test_cli_wrap_is_idempotent(self):
         first = subprocess.run([sys.executable, "-B", SCRIPT], input="## API چیست؟".encode(), capture_output=True)

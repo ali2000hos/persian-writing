@@ -290,6 +290,28 @@ python3 scripts/persian_cleanup.py --bidi --in text.md --out text.md
 python3 scripts/persian_cleanup.py --edit --bidi --in text.md --out text.md
 ```
 
+**Code fences are always LTR.** OpenCode Desktop, GitHub and most renderers
+give every fenced code block `dir="ltr"`; no RLM inside the fence fixes the
+alignment. So Persian prose, a Persian list or an ASCII tree diagram must never
+be delivered inside a fence:
+
+<!-- fa-lint-ignore-start -->
+
+| Instead of a fence | Write |
+|---|---|
+| Persian paragraph lines | a blockquote (`> `) or a normal paragraph |
+| Persian bullet/numbered lines | a Markdown list (`- `, `1. `) |
+| ASCII tree (`├─`, `└─`, `│`) | nested Markdown lists: `- ریشه`, then `  - فرزند` per level |
+| Table of Persian text | a Markdown table |
+
+<!-- fa-lint-ignore-end -->
+
+`rtl_output.py --check` reports a Persian-dominant fence (Persian prose or a
+tree; real code with a Persian comment is ignored) and `--fix` rewrites it:
+a tree becomes a nested list, list-like lines become a list, prose becomes a
+blockquote. Keep the root and item labels starting with a Persian word so the
+list itself resolves RTL.
+
 `--bidi` (and the chat-output wrapper `scripts/rtl_output.py`) puts an
 invisible RIGHT-TO-LEFT MARK (U+200F, RLM) at the start of only those lines and
 table cells, after any Markdown marker (`- `, `## `, `> `, `1. `). A line

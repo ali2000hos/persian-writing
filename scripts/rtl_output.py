@@ -2,21 +2,25 @@
 # -*- coding: utf-8 -*-
 """rtl_output.py — deterministic RTL pass for Persian chat/Markdown output.
 
-Weak models sometimes open a Persian block with a Latin product name, code
-span or number even when the prompt says not to. Most chat surfaces choose a
-block's direction from its first strong character, so such a block renders
-left-to-right. This script is the mechanical fallback: it prefixes an
-invisible RIGHT-TO-LEFT MARK (U+200F) to every Persian-bearing line and table
-cell whose first strong character is Latin, after any Markdown marker.
+Two rendering failures are mechanical, not editorial:
 
-It is intentionally limited to text meant to be read. Code fences, inline
-code, URLs, placeholders, quotations and English lines are left untouched.
-The output is idempotent. Prefer rewriting the sentence to start with a
-Persian word; use this pass when a block must begin with a name or code.
+1. A Persian block that opens with a Latin word, bold Latin label, code span or
+   Latin digit renders left-to-right on surfaces that choose direction from the
+   first strong character. This pass prefixes an invisible RIGHT-TO-LEFT MARK
+   (U+200F) after any Markdown marker, leaving code, links, quotations and
+   English lines untouched.
+
+2. Persian prose or an ASCII tree inside a fenced code block is always
+   left-to-right: code blocks are explicitly LTR in OpenCode Desktop, GitHub and
+   most renderers, so no mark inside the fence fixes the alignment. `--fix`
+   rewrites a Persian-dominant fence into RTL-safe Markdown: a tree becomes a
+   nested list, list-like lines become a list, prose becomes a blockquote.
+   Real code fences (Latin-dominant or code syntax) are never touched.
 
 Usage:
-    python3 scripts/rtl_output.py --check answer.md   # exit 1 if a mark is needed
-    python3 scripts/rtl_output.py --in answer.md --out answer.md
+    python3 scripts/rtl_output.py --check answer.md   # exit 1 if anything needs work
+    python3 scripts/rtl_output.py --fix --in answer.md --out answer.md
+    python3 scripts/rtl_output.py --in answer.md --out answer.md   # RLM only
     cat answer.md | python3 scripts/rtl_output.py
 """
 from __future__ import annotations
@@ -24,6 +28,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 from typing import List, Tuple
 
@@ -33,30 +38,165 @@ except ImportError:
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from persian_cleanup import fix_bidi
 
+_FA_LETTER = re.compile(r"[\u0600-\u06FF]")
+_LATIN_LETTER = re.compile(r"[A-Za-z\u00c0-\u024f]")
+_FA_WORD = re.compile(r"[\u0600-\u06FF\u200c]+")
+_LATIN_WORD = re.compile(r"[A-Za-z\u00c0-\u024f]+")
+
+# Box-drawing glyphs used in ASCII trees (light and heavy variants).
+TREE_CHARS = set("├└│─┌┐┘┤┬┼┣┫┳┻╋┃━┏┓┗┛╭╮╰╯")
+_TREE_PREFIX = re.compile(r"^[ \t\u00a0" + re.escape("".join(sorted(TREE_CHARS))) + r"]*")
+_LIST_MARKER = re.compile(r"^[ \t]*(?:[-*•]|\d+[.)]|[۰-۹]+[.)])[ \t]+")
+_FENCE = re.compile(r"^([ \t]*)(`{3,}|~{3,})(.*)$")
+# Fences with these info strings hold prose, not code; a fence tagged with a
+# programming language is never rewritten as prose.
+_PROSE_LANGS = {"", "text", "txt", "plain", "plaintext", "md", "markdown", "fa", "persian"}
+_CODE_LINE = re.compile(
+    r"^\s*(?:def|class|function|import|from|return|const|let|var|if|for|while|switch|package|func|#include)\b"
+    r"|[;{}]\s*$|=>"
+)
+
 
 def changed_lines(text: str) -> List[Tuple[int, str, str]]:
     """(1-based line number, before, after) for lines fix_bidi would change."""
     before = text.split("\n")
     after = fix_bidi(text).split("\n")
-    if len(before) != len(after):
-        # fix_bidi never adds lines; guard against a future change.
-        return [(i + 1, b, a) for i, (b, a) in enumerate(zip(before, after)) if b != a]
     return [(i + 1, b, a) for i, (b, a) in enumerate(zip(before, after)) if b != a]
+
+
+def _persian_dominant(content: str) -> bool:
+    """True when the fence's prose is Persian, not code with a few Persian words.
+
+    Same share rule as needs_rlm: Persian is at least a quarter of the letters
+    and there are at least as many Persian words as Latin words. A code snippet
+    with a Persian comment fails the word-count test.
+    """
+    fa = len(_FA_LETTER.findall(content))
+    latin = len(_LATIN_LETTER.findall(content))
+    if not (fa >= 3 and fa * 4 >= fa + latin):
+        return False
+    fa_words = len(_FA_WORD.findall(content))
+    latin_words = len(_LATIN_WORD.findall(content))
+    return fa_words >= latin_words
+
+
+def _is_tree(lines: List[str]) -> bool:
+    return any(any(ch in TREE_CHARS for ch in line) for line in lines)
+
+
+def _tree_to_list(lines: List[str]) -> List[str]:
+    """Turn an ASCII tree into nested Markdown list items (depth from the prefix)."""
+    out: List[str] = []
+    prev_depth = 0
+    for raw in lines:
+        line = raw.rstrip()
+        if not line.strip():
+            continue
+        prefix = _TREE_PREFIX.match(line).group(0)
+        body = line[len(prefix):].strip()
+        if not body:
+            continue
+        depth = prefix.count("│") + prefix.count("┃")
+        if any(ch in prefix for ch in "├└┣┗╰╭"):
+            depth += 1
+        if depth > prev_depth + 1:
+            depth = prev_depth + 1
+        prev_depth = depth
+        out.append("  " * depth + "- " + body)
+    return out
+
+
+def _prose_to_markdown(lines: List[str]) -> List[str]:
+    """Convert a Persian prose fence to a blockquote or list, keeping line breaks."""
+    content = [ln.rstrip() for ln in lines if ln.strip()]
+    if not content:
+        return []
+    if all(_LIST_MARKER.match(ln) for ln in content):
+        return ["- " + _LIST_MARKER.sub("", ln).strip() for ln in content]
+    out = []
+    for i, ln in enumerate(content):
+        hard_break = "  " if i < len(content) - 1 else ""
+        out.append("> " + ln.strip() + hard_break)
+    return out
+
+
+def persian_fences(text: str) -> List[dict]:
+    """Persian-dominant fenced blocks: [{'start', 'end', 'lang', 'kind', 'lines'}]."""
+    lines = text.split("\n")
+    found: List[dict] = []
+    i = 0
+    while i < len(lines):
+        m = _FENCE.match(lines[i])
+        if not m:
+            i += 1
+            continue
+        indent, fence, info = m.group(1), m.group(2), m.group(3).strip()
+        j = i + 1
+        body: List[str] = []
+        while j < len(lines):
+            m2 = _FENCE.match(lines[j])
+            if m2 and m2.group(2)[0] == fence[0] and len(m2.group(2)) >= len(fence) and not m2.group(3).strip():
+                break
+            body.append(lines[j])
+            j += 1
+        if j >= len(lines):
+            i += 1
+            continue  # unclosed fence: leave it alone
+        content = "\n".join(body)
+        lang = info.split()[0] if info else ""
+        if _persian_dominant(content):
+            if _is_tree(body):
+                kind = "tree"
+            elif lang.lower() in _PROSE_LANGS and not any(_CODE_LINE.search(ln) for ln in body):
+                kind = "prose"
+            else:
+                kind = None
+            if kind:
+                found.append({
+                    "start": i + 1, "end": j + 1, "lang": lang,
+                    "kind": kind, "lines": body,
+                })
+        i = j + 1
+    return found
+
+
+def fix_persian_fences(text: str) -> Tuple[str, int]:
+    """Rewrite Persian-dominant fences as RTL-safe Markdown. Returns (text, count)."""
+    fences = persian_fences(text)
+    if not fences:
+        return text, 0
+    lines = text.split("\n")
+    out: List[str] = []
+    pos = 0
+    for block in fences:
+        start0, end0 = block["start"] - 1, block["end"] - 1
+        out.extend(lines[pos:start0])
+        if block["kind"] == "tree":
+            out.extend(_tree_to_list(block["lines"]))
+        else:
+            out.extend(_prose_to_markdown(block["lines"]))
+        pos = end0 + 1
+    out.extend(lines[pos:])
+    return "\n".join(out), len(fences)
 
 
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(
         prog="rtl_output",
-        description="Prefix RLM to Persian Markdown blocks that start with Latin.",
+        description="Make Persian Markdown output render right-to-left (RLM + RTL-safe fences).",
     )
     p.add_argument("text", nargs="?", help="Input text. If omitted, read from --in or stdin.")
     p.add_argument("--in", dest="in_path", help="Read input from this file.")
     p.add_argument("--out", dest="out_path", help="Write output to this file (atomic).")
     p.add_argument(
         "--check", action="store_true",
-        help="Do not edit; report lines that need an RLM and exit 1 if any.",
+        help="Do not edit; report lines needing RLM and Persian fenced blocks; exit 1 if any.",
     )
-    p.add_argument("--json", action="store_true", help="Report changed lines as JSON (with --check).")
+    p.add_argument(
+        "--fix", action="store_true",
+        help="Also rewrite Persian-dominant fenced blocks (trees → nested lists, prose → blockquote).",
+    )
+    p.add_argument("--json", action="store_true", help="Report findings as JSON (with --check).")
     args = p.parse_args(argv)
 
     if args.text is not None:
@@ -67,25 +207,38 @@ def main(argv=None) -> int:
     else:
         text = sys.stdin.read()
 
+    fences = persian_fences(text)
     changes = changed_lines(text)
     if args.check:
         payload = {
-            "needs_rtl": bool(changes),
+            "needs_rtl": bool(changes or fences),
             "lines": [{"line": n, "before": b, "after": a} for n, b, a in changes],
+            "fences": [
+                {"start": f["start"], "end": f["end"], "kind": f["kind"], "lang": f["lang"]}
+                for f in fences
+            ],
         }
         if args.json:
             sys.stdout.write(json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
         else:
+            for f in fences:
+                sys.stderr.write(
+                    "rtl-output: fenced block lines %d-%d holds Persian %s; code fences render LTR "
+                    "(use --fix or a Markdown list/blockquote).\n" % (f["start"], f["end"], f["kind"])
+                )
             for n, before, _after in changes:
                 sys.stderr.write("rtl-output: line %d starts with Latin in Persian prose: %s\n" % (n, before[:120]))
-            if changes:
+            if changes or fences:
                 sys.stderr.write(
-                    "rtl-output: %d block(s) need an RLM; run rtl_output.py (or rewrite to start with Persian).\n"
-                    % len(changes)
+                    "rtl-output: %d line(s) need an RLM, %d Persian fence(s) need rewriting.\n"
+                    % (len(changes), len(fences))
                 )
-        return 1 if changes else 0
+        return 1 if (changes or fences) else 0
 
-    fixed = fix_bidi(text)
+    fixed = text
+    if args.fix:
+        fixed, _count = fix_persian_fences(fixed)
+    fixed = fix_bidi(fixed)
     if args.out_path:
         tmp = args.out_path + ".tmp"
         with open(tmp, "w", encoding="utf-8") as fh:

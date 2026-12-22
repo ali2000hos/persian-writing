@@ -8,7 +8,7 @@ description: >
   For mixed-language work, apply Persian conventions to Persian prose only.
   Arabic script alone does not establish the language.
 metadata:
-  version: 1.11.0
+  version: 1.12.0
   compatibility: >
     Any agent that reads Markdown skills (Claude, Claude Code, Cursor, Codex,
     custom harnesses; chat-only AIs via universal/persian-writing-universal.md).
@@ -197,11 +197,15 @@ Full rules in `references/orthography.md`. These apply to every deliverable:
    cell and caption. A bold Latin label is Latin too: «**OpenCode:** …» opens
    with L, so write «در OpenCode: …» or «ابزار OpenCode …». Lead with a
    Persian word instead: «کتابخانه‌ی React…»، «ابزار Docker…»،
-   «دستور `npm install`…». For assistant/chat Markdown,
-   run `python3 scripts/rtl_output.py --check` (or pipe the final answer
-   through it) as the mechanical fallback: it prefixes an invisible RLM to
-   only the Persian blocks that still open with Latin, leaving code, URLs,
-   quotations and English lines untouched. Full rules: orthography.md §9.
+   «دستور `npm install`…». Never put Persian prose, lists or ASCII tree
+   diagrams in a fenced code block — fences are always LTR; use nested
+   Markdown lists (two-space indent per level), blockquotes (`> `) or tables
+   instead. For assistant/chat Markdown, run `python3 scripts/rtl_output.py
+   --check` (or `--fix`) on the final answer as the mechanical fallback: it
+   prefixes an invisible RLM to Persian blocks that still open with Latin and
+   rewrites Persian-dominant fences (trees → nested lists, prose → blockquote),
+   leaving real code, URLs, quotations and English lines untouched. Full
+   rules: orthography.md §9.
 
 Two scripts enforce this mechanically — use both before delivering Persian text:
 

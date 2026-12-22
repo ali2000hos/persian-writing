@@ -208,11 +208,15 @@ Full rules in `the «Orthography (نگارش و رسم‌الخط)» part below`
    cell and caption. A bold Latin label is Latin too: «**OpenCode:** …» opens
    with L, so write «در OpenCode: …» or «ابزار OpenCode …». Lead with a
    Persian word instead: «کتابخانه‌ی React…»، «ابزار Docker…»،
-   «دستور `npm install`…». For assistant/chat Markdown,
-   run `python3 scripts/rtl_output.py --check` (or pipe the final answer
-   through it) as the mechanical fallback: it prefixes an invisible RLM to
-   only the Persian blocks that still open with Latin, leaving code, URLs,
-   quotations and English lines untouched. Full rules: orthography.md §9.
+   «دستور `npm install`…». Never put Persian prose, lists or ASCII tree
+   diagrams in a fenced code block — fences are always LTR; use nested
+   Markdown lists (two-space indent per level), blockquotes (`> `) or tables
+   instead. For assistant/chat Markdown, run `python3 scripts/rtl_output.py
+   --check` (or `--fix`) on the final answer as the mechanical fallback: it
+   prefixes an invisible RLM to Persian blocks that still open with Latin and
+   rewrites Persian-dominant fences (trees → nested lists, prose → blockquote),
+   leaving real code, URLs, quotations and English lines untouched. Full
+   rules: orthography.md §9.
 
 Two scripts enforce this mechanically — use both before delivering Persian text:
 
@@ -1085,6 +1089,28 @@ python3 scripts/persian_cleanup.py --bidi --in text.md --out text.md
 python3 scripts/persian_cleanup.py --edit --bidi --in text.md --out text.md
 ```
 
+**Code fences are always LTR.** OpenCode Desktop, GitHub and most renderers
+give every fenced code block `dir="ltr"`; no RLM inside the fence fixes the
+alignment. So Persian prose, a Persian list or an ASCII tree diagram must never
+be delivered inside a fence:
+
+<!-- fa-lint-ignore-start -->
+
+| Instead of a fence | Write |
+|---|---|
+| Persian paragraph lines | a blockquote (`> `) or a normal paragraph |
+| Persian bullet/numbered lines | a Markdown list (`- `, `1. `) |
+| ASCII tree (`├─`, `└─`, `│`) | nested Markdown lists: `- ریشه`, then `  - فرزند` per level |
+| Table of Persian text | a Markdown table |
+
+<!-- fa-lint-ignore-end -->
+
+`rtl_output.py --check` reports a Persian-dominant fence (Persian prose or a
+tree; real code with a Persian comment is ignored) and `--fix` rewrites it:
+a tree becomes a nested list, list-like lines become a list, prose becomes a
+blockquote. Keep the root and item labels starting with a Persian word so the
+list itself resolves RTL.
+
 `--bidi` (and the chat-output wrapper `scripts/rtl_output.py`) puts an
 invisible RIGHT-TO-LEFT MARK (U+200F, RLM) at the start of only those lines and
 table cells, after any Markdown marker (`- `, `## `, `> `, `1. `). A line
@@ -1471,7 +1497,9 @@ Short sentences, concrete words, active verbs. None of the AI shape in `writing-
 - Before sending a chat/Markdown answer, run `python3 scripts/rtl_output.py --check` (or pipe
   the final answer through it). It adds an invisible RLM only to Persian blocks that still
   open with Latin; it never touches code, links, quotations or English lines.
-- Put code, commands, file paths and URLs in code spans or code blocks.
+- Put code, commands, file paths and URLs in code spans or code blocks. Never put Persian prose,
+  a Persian list or an ASCII tree inside a code block — fences are always LTR. Use nested Markdown
+  lists for trees (two spaces per level), `>` blockquotes for prose lines, or a table.
 - In Markdown lists use `-` or Latin `1.`: a Persian «۱.» is not read as a list.
 - An inline path or endpoint with a leading or trailing slash can still move: wrap the whole code
   span in U+2066 … U+2069 (outside the backticks), or put it on its own line. Full procedure:

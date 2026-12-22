@@ -27,7 +27,9 @@ Short sentences, concrete words, active verbs. None of the AI shape in `writing-
 - Before sending a chat/Markdown answer, run `python3 scripts/rtl_output.py --check` (or pipe
   the final answer through it). It adds an invisible RLM only to Persian blocks that still
   open with Latin; it never touches code, links, quotations or English lines.
-- Put code, commands, file paths and URLs in code spans or code blocks.
+- Put code, commands, file paths and URLs in code spans or code blocks. Never put Persian prose,
+  a Persian list or an ASCII tree inside a code block — fences are always LTR. Use nested Markdown
+  lists for trees (two spaces per level), `>` blockquotes for prose lines, or a table.
 - In Markdown lists use `-` or Latin `1.`: a Persian «۱.» is not read as a list.
 - An inline path or endpoint with a leading or trailing slash can still move: wrap the whole code
   span in U+2066 … U+2069 (outside the backticks), or put it on its own line. Full procedure:
