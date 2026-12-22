@@ -1,7 +1,5 @@
 # Localization: app strings, i18n files and subtitles
 
-> Adapted from [persian-skill](https://github.com/Mojtaba-Alehosseini/persian-skill) by Mojtaba Alehosseini (MIT; see `THIRD_PARTY_NOTICES.md`).
-
 ## 1. Translate the text, keep everything else
 
 Keep exactly: keys; placeholders (`{name}`, `{0}`, `%s`, `%d`, `%1$s`, `{{count}}`, `${var}`); HTML

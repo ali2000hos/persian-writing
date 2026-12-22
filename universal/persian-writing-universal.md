@@ -24,6 +24,9 @@ The single most important rule, before any writing: detect the register
 DELIVERABLE, not the tone of the request, and when the text goes to a third
 party and signals conflict, ask one short question instead of guessing.
 
+License (MIT), credits and third-party notices:
+<https://github.com/ali2000hos/persian-writing>
+
 ---
 
 # PART 0 — Core rules and routing
@@ -619,7 +622,7 @@ passive hiding the actor (تصمیم گرفته شد — by whom?); excessive he
 brand names mid-Persian is fine, but no ALL-CAPS shouting.
 
 ### T19. Calques of English function words
-(From persian-skill's AI-tells list, Mojtaba Alehosseini, MIT.) Each is native Persian once; the
+Each is native Persian once; the
 tell is the habit.
 - **«یک» on every singular noun**, above all in a predicate: «او یک معلم خوب است» → «معلم
   خوبی است». «یک» and «ی» are both native indefinites («یک روز» or «روزی», «یه» in speech).
@@ -644,8 +647,7 @@ tell is the habit.
   the hedges the source has (the «Lexicon: idioms, terms, hedges» part).
 
 ### T21. Staged emphasis
-(The first four from [lahne-man](https://github.com/RezaEsmailGol/lahne-man), Reza Esmail Gol, after
-Peter Yang's No AI Slop, MIT.) Say the thing without the drum roll:
+Say the thing without the drum roll:
 - **The fake secret:** «چیزی که کمتر کسی می‌داند»، «راز اصلی اینجاست»، «نکته‌ای که اغلب نادیده
   گرفته می‌شود» → state the claim, with its reason if it needs one.
 - **The question that answers itself:** «اما چرا؟ پاسخ ساده است.»، «آیا این کافی است؟ قطعاً نه.»
@@ -1116,8 +1118,6 @@ it says, and has nothing to do with hiding authorship.
 
 ### Chat and Markdown procedure
 
-(Contributed by the AlirezaHossaini79 fork, MIT.)
-
 1. Start every Persian paragraph, heading, or bullet with a Persian word.
    Add a blank line between paragraphs. When a sentence mixes multiple paths,
    names, and punctuation, give each operational rule its own bullet and keep
@@ -1442,8 +1442,6 @@ single document.
 
 # Answering in Persian (chat replies, explanations, Q&A)
 
-> Adapted from [persian-skill](https://github.com/Mojtaba-Alehosseini/persian-skill) by Mojtaba Alehosseini (MIT; see `THIRD_PARTY_NOTICES.md`).
-
 For a user who writes to you in Persian, or asks for Persian content that is not a translation.
 The answer itself must read like natural Persian written by a careful person.
 
@@ -1507,8 +1505,6 @@ Short sentences, concrete words, active verbs. None of the AI shape in the «Wri
 # PART 6 — Translation: English → Persian
 
 # Translation: English → Persian
-
-> Adapted from [persian-skill](https://github.com/Mojtaba-Alehosseini/persian-skill) by Mojtaba Alehosseini (MIT; see `THIRD_PARTY_NOTICES.md`).
 
 Use this file for any English → Persian translation longer than a line or two, and for
 reviewing someone else's Persian translation. Persian → English is in the «Translation: Persian → English» part.
@@ -2112,8 +2108,6 @@ The back-translation lens is the fastest way to catch a shifted or dropped meani
 
 # Translation: Persian → English
 
-> Adapted from [persian-skill](https://github.com/Mojtaba-Alehosseini/persian-skill) by Mojtaba Alehosseini (MIT; see `THIRD_PARTY_NOTICES.md`).
-
 Goal: English that a native reader would write, with the Persian meaning intact. The same fidelity
 rule holds as in the other direction: add nothing, drop nothing, soften nothing.
 
@@ -2191,8 +2185,6 @@ explanation inside it. «» become “ ”, and «،» «؛» «؟» become , ; 
 # PART 8 — Lexicon: idioms, terms, hedges
 
 # Lexicon: idioms, terms, collocations and hedges
-
-> Adapted from [persian-skill](https://github.com/Mojtaba-Alehosseini/persian-skill) by Mojtaba Alehosseini (MIT; see `THIRD_PARTY_NOTICES.md`).
 
 Idioms and collocations are where literal translation fails hardest, and the right term depends on
 the collocation (the dictionary's first hit is often the machine-Persian tell). For a whole text,
@@ -2316,8 +2308,6 @@ parentheses at first mention, as in the last two rows. Offer a coinage only when
 # PART 9 — Localization: app strings & subtitles
 
 # Localization: app strings, i18n files and subtitles
-
-> Adapted from [persian-skill](https://github.com/Mojtaba-Alehosseini/persian-skill) by Mojtaba Alehosseini (MIT; see `THIRD_PARTY_NOTICES.md`).
 
 ## 1. Translate the text, keep everything else
 
@@ -3147,9 +3137,6 @@ engineering, design, cooking — not just technology.
 
 # Reports: structure, evidence and professional Persian
 
-> Adapted from [persian-docx](https://github.com/sadeghr64/persian-docx) by Sadegh Roozmand
-> (MIT; see `THIRD_PARTY_NOTICES.md`).
-
 Read this for گزارش فنی، مدیریتی، مالی، بازار، ممیزی، امکان‌سنجی and طرح کسب‌وکار. For papers and
 theses use the «Academic writing (نگارش علمی)» part; the register is formal-but-human (the «Writing style: registers & de-AI-ing» part Part 1); the Word
 file is the «Word/DOCX + PDF» part. The client's own template or numbering always wins over the outlines here.
@@ -3375,7 +3362,7 @@ Write a technical term the way people in the field say it, in Persian script:
 the word a supervisor uses in the lab and a classmate uses in the group chat.
 Over-localizing is the more common error: a coinage the reader has to translate
 back to English in their head is a failed term, however correct it is in a
-dictionary. (From the h3sam fork, MIT.)
+dictionary.
 
 <!-- fa-lint-ignore-start -->
 
@@ -3555,8 +3542,7 @@ has one. ZWNJ is not optional: می‌شود، پژوهش‌ها.
 
 ## 7.4 Coursework: تمرین، گزارش آزمایش، پیش‌گزارش، پروژه‌ی درسی
 
-University coursework is academic writing with a house style on top. (Adapted
-from the h3sam fork, MIT.)
+University coursework is academic writing with a house style on top.
 
 - **Voice.** A lab report says what the group did, in the past tense, with
   «ما» or the passive: «مدار را بستیم»، «ولتاژ کلکتور ۵٫۲ ولت اندازه‌گیری شد».
@@ -4951,7 +4937,7 @@ def persianize_styles(doc, font='Vazirmatn', size=11):
         _ensure(h.element.get_or_add_pPr(), 'w:bidi', _PPR_AFTER_BIDI)
 ```
 
-**Ready-made alternative:** the docx_rtl script (full package; chat-only AIs apply the equivalent rules manually) (from persian-skill, MIT) packages the same
+**Ready-made alternative:** the docx_rtl script (full package; chat-only AIs apply the equivalent rules manually) packages the same
 rules as importable helpers — `persianize_document(doc)` (styles, `fa-IR`, `szCs`/`bCs` twins,
 heading colours removed, section `bidi` in schema order), `add_paragraph(doc, text)` (one run
 per script, so a Latin word inside Persian keeps its own direction) and `add_table(doc, rows)`

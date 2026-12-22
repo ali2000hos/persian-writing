@@ -300,8 +300,6 @@ it says, and has nothing to do with hiding authorship.
 
 ### Chat and Markdown procedure
 
-(Contributed by the AlirezaHossaini79 fork, MIT.)
-
 1. Start every Persian paragraph, heading, or bullet with a Persian word.
    Add a blank line between paragraphs. When a sentence mixes multiple paths,
    names, and punctuation, give each operational rule its own bullet and keep

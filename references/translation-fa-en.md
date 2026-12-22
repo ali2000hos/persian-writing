@@ -1,7 +1,5 @@
 # Translation: Persian → English
 
-> Adapted from [persian-skill](https://github.com/Mojtaba-Alehosseini/persian-skill) by Mojtaba Alehosseini (MIT; see `THIRD_PARTY_NOTICES.md`).
-
 Goal: English that a native reader would write, with the Persian meaning intact. The same fidelity
 rule holds as in the other direction: add nothing, drop nothing, soften nothing.
 

@@ -1,9 +1,7 @@
 # -*- coding: utf-8 -*-
 """docx_rtl.py - right-to-left Persian Word files with python-docx (optional: pip install python-docx).
 
-From persian-skill by Mojtaba Alehosseini (MIT,
-https://github.com/Mojtaba-Alehosseini/persian-skill; see THIRD_PARTY_NOTICES.md), made standalone
-for persian-writing. Reference: references/docx-pdf.md. python-docx has no API for right-to-left text, and XML added by hand
+Reference: references/docx-pdf.md. python-docx has no API for right-to-left text, and XML added by hand
 easily breaks Word: elements out of schema order, a second w:jc, w:sz without w:szCs (Persian then
 ignores the size), w:jc="right" (which Word shows on the LEFT of a right-to-left paragraph). These
 helpers write it correctly; verify_docx.py checks the result.
@@ -307,8 +305,7 @@ def add_page_number(section, font="Vazirmatn FD", size_pt=10):
     LibreOffice prints a PAGE field in Latin digits whatever its number-format switch, so every
     run of the field uses Vazirmatn FD, which draws ASCII digits with Persian shapes (bundled in
     assets/fonts/). A complex field (begin / instrText / separate / result / end) is used because
-    LibreOffice drops run formatting inside <w:fldSimple>. Technique from the h3sam fork of
-    persian-writing (MIT)."""
+    LibreOffice drops run formatting inside <w:fldSimple>."""
     footer = section.footer
     footer.is_linked_to_previous = False
     p = footer.paragraphs[0]

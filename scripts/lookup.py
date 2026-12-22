@@ -2,8 +2,7 @@
 # -*- coding: utf-8 -*-
 """lookup.py - list term and idiom CANDIDATES that occur in a source text.
 
-From persian-skill by Mojtaba Alehosseini (MIT): https://github.com/Mojtaba-Alehosseini/persian-skill
-See THIRD_PARTY_NOTICES.md. Reference: references/lexicon.md.
+Reference: references/lexicon.md.
 
 Scans a source text against the bundled banks and prints only the entries that occur, each with
 the sense it is right for. These are candidates, not orders: use one only where its sense fits the

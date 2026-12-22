@@ -100,7 +100,7 @@ Write a technical term the way people in the field say it, in Persian script:
 the word a supervisor uses in the lab and a classmate uses in the group chat.
 Over-localizing is the more common error: a coinage the reader has to translate
 back to English in their head is a failed term, however correct it is in a
-dictionary. (From the h3sam fork, MIT.)
+dictionary.
 
 <!-- fa-lint-ignore-start -->
 
@@ -280,8 +280,7 @@ has one. ZWNJ is not optional: می‌شود، پژوهش‌ها.
 
 ## 7.4 Coursework: تمرین، گزارش آزمایش، پیش‌گزارش، پروژه‌ی درسی
 
-University coursework is academic writing with a house style on top. (Adapted
-from the h3sam fork, MIT.)
+University coursework is academic writing with a house style on top.
 
 - **Voice.** A lab report says what the group did, in the past tense, with
   «ما» or the passive: «مدار را بستیم»، «ولتاژ کلکتور ۵٫۲ ولت اندازه‌گیری شد».

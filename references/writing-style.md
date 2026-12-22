@@ -269,7 +269,7 @@ passive hiding the actor (تصمیم گرفته شد — by whom?); excessive he
 brand names mid-Persian is fine, but no ALL-CAPS shouting.
 
 ### T19. Calques of English function words
-(From persian-skill's AI-tells list, Mojtaba Alehosseini, MIT.) Each is native Persian once; the
+Each is native Persian once; the
 tell is the habit.
 - **«یک» on every singular noun**, above all in a predicate: «او یک معلم خوب است» → «معلم
   خوبی است». «یک» and «ی» are both native indefinites («یک روز» or «روزی», «یه» in speech).
@@ -294,8 +294,7 @@ tell is the habit.
   the hedges the source has (`lexicon.md`).
 
 ### T21. Staged emphasis
-(The first four from [lahne-man](https://github.com/RezaEsmailGol/lahne-man), Reza Esmail Gol, after
-Peter Yang's No AI Slop, MIT.) Say the thing without the drum roll:
+Say the thing without the drum roll:
 - **The fake secret:** «چیزی که کمتر کسی می‌داند»، «راز اصلی اینجاست»، «نکته‌ای که اغلب نادیده
   گرفته می‌شود» → state the claim, with its reason if it needs one.
 - **The question that answers itself:** «اما چرا؟ پاسخ ساده است.»، «آیا این کافی است؟ قطعاً نه.»

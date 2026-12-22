@@ -86,7 +86,6 @@ def font_report(pdf, expected):
 
 
 # --- letter-order / source comparison -----------------------------------------
-# Adapted from persian-skill by Mojtaba Alehosseini (MIT, see THIRD_PARTY_NOTICES.md).
 import os, unicodedata
 
 BIDI_CONTROLS = re.compile("[\u200e\u200f\u061c\u202a-\u202e\u2066-\u2069]")

@@ -62,7 +62,7 @@ portable package (`plugin.json` + `skills/persian-writing/`):
 hermes plugins install ali2000hos/persian-writing --enable
 ```
 Without `--enable`, run `hermes plugins enable persian-writing` later; check with
-`hermes plugins list`. (Package layout contributed by the AlirezaM02 fork.)
+`hermes plugins list`.
 
 **Cursor / Windsurf / other agents:** clone into your repo (e.g.
 `skills/persian-writing/`) and add one rule line:
@@ -137,42 +137,38 @@ After editing SKILL.md or references, regenerate the single-file edition:
   JSON-LD `inLanguage` (seo-copywriting.md A3.5); React/Tailwind RTL rules
   (html-css.md); commercial-font licensing note; invoice/contract rules and a
   light/full colloquial dial (writing-style.md). Two evals.
-- **1.8.0** — ideas from the community forks (all MIT). Persian chat and
-  Markdown procedure with direction isolates for inline paths
-  (orthography.md §9, from the AlirezaHossaini79 fork). Field terminology over
-  coinages and a coursework section for lab reports, pre-labs and homework
-  (academic.md §4 and §7.4), Persian page numbers in Word/LibreOffice with the
-  newly bundled Vazirmatn FD (`docx_rtl.py add_page_number`, tested through
-  LibreOffice), theme-font removal, IBM Plex Sans Arabic in the font catalog
-  (from the h3sam fork). Agent Plugins v1 package for Hermes Agent: root
-  `plugin.json` and `skills/persian-writing/` as symlinks, which also gives the
-  Claude Code plugin its `skills/` folder (from the AlirezaM02 fork).
-- **1.7.0** — spelling, documentation, locale and market copy, with ideas from
-  a community fork (MIT). New references: `imla-academy.md` (Academy دستور خط,
-  hamza, tanvin, homophone traps), `neutral-documentation.md` (plain docs, UI
-  strings, error messages), `locale.md` (Solar Hijri dates, تومان/ریال,
-  separators, weekend, تعارف), `market-copy.md` (claims check,
-  payment/OTP/delivery microcopy) and `styles.md` (خودمونی / معمولی / رسمی as
-  named styles on request; register detection still decides when none is
-  named), all from the areeskandari fork. «گیومه» marks key terms, UI names and
-  titles inside Persian sentences instead of bold (orthography.md §4.1), and
-  translation rules P65–P68 with a terminology sheet (from the areeskandari
-  fork). `fa_lint.py` gains `--translationese`, `--json`, `--style` and a کشیده
-  (tatweel) check (from the areeskandari fork). Three new evals.
-- **1.6.0** — translation and localization, adapted from
-  [persian-skill](https://github.com/Mojtaba-Alehosseini/persian-skill) by
-  Mojtaba Alehosseini (MIT, see `THIRD_PARTY_NOTICES.md`). New references:
-  `translation.md` (English → Persian: fidelity-first workflow, 62 rules from
-  published translations, review lenses), `translation-fa-en.md`,
-  `chat-answers.md`, `lexicon.md` (idioms, collocations, hedge strength) and
-  `localization.md` (app strings, placeholders, subtitles). New scripts:
-  `lookup.py` with idiom/term banks, and `docx_rtl.py` (ready-made RTL
-  python-docx helpers). `verify_pdf.py` now catches reversed or unshaped
-  Persian (`--source`, common-word check) and renders page 1 (`--png`);
-  `verify_docx.py` warns on Persian tables without `bidiVisual`, bold without
-  `bCs`, `w:lang` not fa-IR, Latin-only complex-script fonts and footnotes
-  without bidi. `persianize_styles()` now sets `fa-IR`. New AI tells T19–T20
-  (English function-word calques, register slips), a short portable prompt in
+- **1.8.0** — Persian chat and Markdown procedure with direction isolates for
+  inline paths (orthography.md §9). Field terminology over coinages and a
+  coursework section for lab reports, pre-labs and homework (academic.md §4
+  and §7.4), Persian page numbers in Word/LibreOffice with the newly bundled
+  Vazirmatn FD (`docx_rtl.py add_page_number`, tested through LibreOffice),
+  theme-font removal, IBM Plex Sans Arabic in the font catalog. Agent Plugins
+  v1 package for Hermes Agent: root `plugin.json` and
+  `skills/persian-writing/` as symlinks, which also gives the Claude Code
+  plugin its `skills/` folder.
+- **1.7.0** — spelling, documentation, locale and market copy. New references:
+  `imla-academy.md` (Academy دستور خط, hamza, tanvin, homophone traps),
+  `neutral-documentation.md` (plain docs, UI strings, error messages),
+  `locale.md` (Solar Hijri dates, تومان/ریال, separators, weekend, تعارف),
+  `market-copy.md` (claims check, payment/OTP/delivery microcopy) and
+  `styles.md` (خودمونی / معمولی / رسمی as named styles on request; register
+  detection still decides when none is named). «گیومه» marks key terms, UI
+  names and titles inside Persian sentences instead of bold (orthography.md
+  §4.1), and translation rules P65–P68 with a terminology sheet. `fa_lint.py`
+  gains `--translationese`, `--json`, `--style` and a کشیده (tatweel) check.
+  Three new evals.
+- **1.6.0** — translation and localization. New references: `translation.md`
+  (English → Persian: fidelity-first workflow, 62 rules from published
+  translations, review lenses), `translation-fa-en.md`, `chat-answers.md`,
+  `lexicon.md` (idioms, collocations, hedge strength) and `localization.md`
+  (app strings, placeholders, subtitles). New scripts: `lookup.py` with
+  idiom/term banks, and `docx_rtl.py` (ready-made RTL python-docx helpers).
+  `verify_pdf.py` now catches reversed or unshaped Persian (`--source`,
+  common-word check) and renders page 1 (`--png`); `verify_docx.py` warns on
+  Persian tables without `bidiVisual`, bold without `bCs`, `w:lang` not fa-IR,
+  Latin-only complex-script fonts and footnotes without bidi.
+  `persianize_styles()` now sets `fa-IR`. New AI tells T19–T20 (English
+  function-word calques, register slips), a short portable prompt in
   `portable/`, and 14 translation/display/safety evals. Fixed #7's tests to
   place section `<w:bidi/>` in schema order.
 - **1.5.0** — native Word equations from LaTeX (`<m:oMath>` / `<m:oMathPara>`).
@@ -188,9 +184,8 @@ After editing SKILL.md or references, regenerate the single-file edition:
   `persian_cleanup.py --edit` and `fa_lint.py` now protect `$...$` and `$$...$$`
   math regions (without misclassifying `$100` currency), and `verify_docx.py`
   warns on raw unrendered LaTeX in text runs or display equations missing
-  `<w:bidi w:val="0"/>`. Contributed by
-  [@yousefi-abolfazl](https://github.com/yousefi-abolfazl) (#7). Also in this
-  release, from [@smrh1379](https://github.com/smrh1379): `<w:bidi/>` placed and
+  `<w:bidi w:val="0"/>` (#7). Also in this
+  release: `<w:bidi/>` placed and
   validated in its ECMA-376 `<w:sectPr>` position instead of first child (#9),
   schema-ordered python-docx helpers in docx-pdf.md §6 (#10), and accurate
   `--sanitize` reporting and paragraph-bidi counting in `verify_docx.py` (#11).
@@ -217,9 +212,8 @@ After editing SKILL.md or references, regenerate the single-file edition:
   `fa_lint.py` reports offending lines as `bidi-start`, and the new opt-in
   `persian_cleanup.py --bidi` adds an invisible RLM (U+200F) to exactly those
   lines for plain-text output. It skips code and English lines, is idempotent,
-  and is never applied by default. Reported by
-  [@aliamini587](https://github.com/aliamini587) in
-  [#4](https://github.com/ali2000hos/persian-writing/issues/4).
+  and is never applied by default.
+  ([#4](https://github.com/ali2000hos/persian-writing/issues/4))
 - **1.3.8** — `--edit` stopped corrupting the non-prose inside Persian
   documents. URLs (`?lang=fa` became `؟lang=fa`), email addresses, IBANs,
   international phone numbers, software versions, DOIs and English citations
@@ -234,9 +228,8 @@ After editing SKILL.md or references, regenerate the single-file edition:
   -انه adverbs (همکارانه) as هکسره, and skips the rhythm warning on technical
   text. `verify_docx.py` reads style-level `w:rtl`/`w:cs`/`w:szCs` from
   `styles.xml`, and `verify_pdf.py` ignores en-dashes in numeric ranges.
-  First test suite added under `tests/`. Contributed by
-  [@nimagh-18](https://github.com/nimagh-18) in
-  [#3](https://github.com/ali2000hos/persian-writing/pull/3).
+  First test suite added under `tests/`.
+  ([#3](https://github.com/ali2000hos/persian-writing/pull/3))
 - **1.3.7** — the linter stopped crying wolf. Unicode codepoint notation
   (`U+06CC`) was reported as Latin digits and rewritten by `convert_digits`
   into `U+۰۶CC`, which damaged the typography documents this toolkit exists
@@ -250,8 +243,7 @@ After editing SKILL.md or references, regenerate the single-file edition:
   now located by search rather than one hardcoded path, so the scripts work
   from any call site while the repository keeps a single copy. Across the
   bundled docs, reported issues fell from 246 to 73 with no rule weakened;
-  `references/orthography.md` now passes clean. The codepoint bug was found and
-  fixed by [@bbmo9892-cpu](https://github.com/bbmo9892-cpu) in
+  `references/orthography.md` now passes clean. The codepoint bug was fixed in
   [#2](https://github.com/ali2000hos/persian-writing/pull/2). New
   `CONTRIBUTING.md` documents the design contract.
 - **1.3.6** — `--edit` no longer damages structured files. Code fences, inline
@@ -323,7 +315,11 @@ by Reza Esmail Gol, based on Peter Yang's
 
 Code contributors: [@yousefi-abolfazl](https://github.com/yousefi-abolfazl)
 (LaTeX → Word OMML equations), [@smrh1379](https://github.com/smrh1379)
-(OOXML schema-order fixes in the Word tooling).
+(OOXML schema-order fixes in the Word tooling),
+[@nimagh-18](https://github.com/nimagh-18) (protected regions in cleanup and
+linting, first test suite), [@bbmo9892-cpu](https://github.com/bbmo9892-cpu)
+(codepoint handling in the linter). Bug report on mixed-direction lines:
+[@aliamini587](https://github.com/aliamini587).
 
 ## Sponsor
 

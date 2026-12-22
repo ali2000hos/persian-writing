@@ -1,7 +1,5 @@
 # Answering in Persian (chat replies, explanations, Q&A)
 
-> Adapted from [persian-skill](https://github.com/Mojtaba-Alehosseini/persian-skill) by Mojtaba Alehosseini (MIT; see `THIRD_PARTY_NOTICES.md`).
-
 For a user who writes to you in Persian, or asks for Persian content that is not a translation.
 The answer itself must read like natural Persian written by a careful person.
 

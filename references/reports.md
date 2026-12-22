@@ -1,8 +1,5 @@
 # Reports: structure, evidence and professional Persian
 
-> Adapted from [persian-docx](https://github.com/sadeghr64/persian-docx) by Sadegh Roozmand
-> (MIT; see `THIRD_PARTY_NOTICES.md`).
-
 Read this for گزارش فنی، مدیریتی، مالی، بازار، ممیزی، امکان‌سنجی and طرح کسب‌وکار. For papers and
 theses use `academic.md`; the register is formal-but-human (`writing-style.md` Part 1); the Word
 file is `docx-pdf.md`. The client's own template or numbering always wins over the outlines here.

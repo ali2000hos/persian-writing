@@ -1,7 +1,5 @@
 # Lexicon: idioms, terms, collocations and hedges
 
-> Adapted from [persian-skill](https://github.com/Mojtaba-Alehosseini/persian-skill) by Mojtaba Alehosseini (MIT; see `THIRD_PARTY_NOTICES.md`).
-
 Idioms and collocations are where literal translation fails hardest, and the right term depends on
 the collocation (the dictionary's first hit is often the machine-Persian tell). For a whole text,
 run the lookup; it prints only the bank entries that occur in *your* text:

@@ -1,7 +1,5 @@
 # Translation: English → Persian
 
-> Adapted from [persian-skill](https://github.com/Mojtaba-Alehosseini/persian-skill) by Mojtaba Alehosseini (MIT; see `THIRD_PARTY_NOTICES.md`).
-
 Use this file for any English → Persian translation longer than a line or two, and for
 reviewing someone else's Persian translation. Persian → English is in `translation-fa-en.md`.
 The rules here describe the habits that make Persian read as translated or machine-made: apply a

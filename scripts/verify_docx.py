@@ -539,7 +539,7 @@ def check(path, expect_fonts):
                         f'inherit or set RTL direction — set <w:bidi w:val="0"/> on the '
                         f'equation paragraph so math stays left-to-right')
 
-    # 10. per-element checks (adapted from persian-skill by Mojtaba Alehosseini, MIT):
+    # 10. per-element checks:
     #     Persian tables without bidiVisual, bold/italic without their complex-script
     #     twins, Persian text without w:lang fa-IR, Latin-only complex-script fonts,
     #     mostly-Latin paragraphs forced RTL, footnotes/endnotes without bidi.

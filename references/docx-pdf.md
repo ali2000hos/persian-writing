@@ -641,7 +641,7 @@ def persianize_styles(doc, font='Vazirmatn', size=11):
         _ensure(h.element.get_or_add_pPr(), 'w:bidi', _PPR_AFTER_BIDI)
 ```
 
-**Ready-made alternative:** `scripts/docx_rtl.py` (from persian-skill, MIT) packages the same
+**Ready-made alternative:** `scripts/docx_rtl.py` packages the same
 rules as importable helpers — `persianize_document(doc)` (styles, `fa-IR`, `szCs`/`bCs` twins,
 heading colours removed, section `bidi` in schema order), `add_paragraph(doc, text)` (one run
 per script, so a Latin word inside Persian keeps its own direction) and `add_table(doc, rows)`

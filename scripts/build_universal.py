@@ -66,6 +66,9 @@ The single most important rule, before any writing: detect the register
 DELIVERABLE, not the tone of the request, and when the text goes to a third
 party and signals conflict, ask one short question instead of guessing.
 
+License (MIT), credits and third-party notices:
+<https://github.com/ali2000hos/persian-writing>
+
 ---
 """
 
