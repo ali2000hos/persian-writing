@@ -150,6 +150,30 @@ class TestPersianCleanup(unittest.TestCase):
         self.assertIn("X1", out)
 
 
+class TestHtmlTags(unittest.TestCase):
+    """Issue #8: attribute quotes and digits are markup, not prose."""
+
+    def test_tags_stay_byte_identical_and_text_is_edited(self):
+        cases = [
+            ('<td align="center">0.049% از "کل"</td>', '<td align="center">۰.۰۴۹% از «کل»</td>'),
+            ('<div align="center">\n\nمتن فارسی\n\n</div>', '<div align="center">\n\nمتن فارسی\n\n</div>'),
+            ('متن <a href="/a?x=1&y=2" title="راهنمای 2 > 1">لینک 3</a> و <br/>',
+             'متن <a href="/a?x=1&y=2" title="راهنمای 2 > 1">لینک ۳</a> و <br/>'),
+            ("عکس <img src='a.png' width=30 alt='شکل 3'> اینجا", "عکس <img src='a.png' width=30 alt='شکل 3'> اینجا"),
+            ('متن <span\n  data-x="1 2"\n  title="چند خطی">متن 7</span>',
+             'متن <span\n  data-x="1 2"\n  title="چند خطی">متن ۷</span>'),
+            ('دستور <code>x = "سلام 1"</code> است', 'دستور <code>x = "سلام 1"</code> است'),
+        ]
+        for source, expected in cases:
+            out = edit_persian(source)
+            self.assertEqual(out, expected)
+            self.assertEqual(edit_persian(out), expected)
+
+    def test_comparison_signs_in_prose_are_not_tags(self):
+        self.assertEqual(edit_persian('اگر a < b و c > d باشد، 5 "تا"'), 'اگر a < b و c > d باشد، ۵ «تا»')
+        self.assertEqual(edit_persian('وقتی x <b و 3 تا y> 2 است'), 'وقتی x <b و ۳ تا y> ۲ است')
+
+
 class TestRefinedTarRule(unittest.TestCase):
     def test_coordinated_comparatives_cleanup(self):
         """Coordinated comparatives 'X تر و Y تر' must attach ZWNJ to both words."""

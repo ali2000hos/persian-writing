@@ -229,7 +229,7 @@ python3 the fa_lint script (full package; chat-only AIs apply the equivalent rul
 ```
 
 Use `--edit` for prose and Markdown. It skips recognized code spans, fenced
-blocks, table rows, account handles, IPv4 endpoints and placeholders such as `%1$s` and `{0}`.
+blocks, HTML tags and their attributes, table rows, account handles, IPv4 endpoints and placeholders such as `%1$s` and `{0}`.
 For JSON, PO and templates, extract only translatable values first. Preserve
 keys, escapes, markup and all format arguments. Reparse the result and compare
 the placeholder names, counts and types with the source before delivery.

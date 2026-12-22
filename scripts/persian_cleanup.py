@@ -211,6 +211,16 @@ _FENCED_CODE = re.compile(r"^[ \t]*(`{3,}|~{3,})[^\n]*\n(?:.*?\n)??[ \t]*\1[^\n]
                           re.MULTILINE | re.DOTALL)
 _TABLE_ROW = re.compile(r"^[ \t]*\|.*$", re.MULTILINE)
 _INLINE_CODE = re.compile(r"`[^`\n]+`")
+# Elements whose content is code, then every other HTML tag. A tag may span
+# lines and hold «>» inside a quoted value. Requiring well-formed attributes
+# keeps comparisons in prose («اگر a < b و c > d») out of the match. Comments
+# are left alone: the linter reads its ignore directives from them.
+_HTML_CODE = re.compile(r"<(script|style|pre|code)\b[^>]*>[\s\S]*?</\1\s*>", re.IGNORECASE)
+_HTML_TAG = re.compile(
+    r"""</?[A-Za-z][A-Za-z0-9:-]*"""
+    r"""(?:\s+[A-Za-z_:@][A-Za-z0-9_:.@-]*(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>`]+))?)*"""
+    r"""\s*/?>"""
+)
 
 # Additional regions that must stay Latin/exact: URLs, emails, phone numbers,
 # IBANs, DOIs, English citations, software versions, and technical identifiers.
@@ -218,6 +228,8 @@ _PROTECTED_PATTERNS = (
     _FENCED_CODE,
     _TABLE_ROW,
     _INLINE_CODE,
+    _HTML_CODE,
+    _HTML_TAG,
     # Two trailing spaces signal a Markdown hard line break.
     re.compile(r"(?<=\S) {2,}(?=\r?\n)"),
     # LaTeX display and inline math (protected so digits, commas and quotes stay valid TeX;
@@ -270,8 +282,8 @@ def _encode_index(i: int) -> str:
 
 
 def protect_regions(text: str):
-    """Replace code fences, table rows, inline code, URLs, emails, versions,
-    and other technical tokens with placeholders.
+    """Replace code fences, table rows, inline code, HTML tags, URLs, emails,
+    versions, and other technical tokens with placeholders.
 
     Returns (masked_text, tokens). Restore with restore_regions().
     """
@@ -296,6 +308,18 @@ def _placeholder(i: int, original: str) -> str:
     line-aligned with the original.
     """
     return f"{_PROTECT_OPEN}{_encode_index(i)}{chr(10) * original.count(chr(10))}{_PROTECT_CLOSE}"
+
+
+def drop_html_tags(text: str, tokens: Sequence[str]) -> str:
+    """Remove protected HTML tags from masked text, keeping its line numbers.
+
+    A tag is invisible to the reader, so it must not count as the Latin word a
+    Persian line starts with.
+    """
+    for i, original in enumerate(tokens):
+        if _HTML_TAG.fullmatch(original):
+            text = text.replace(_placeholder(i, original), "\n" * original.count("\n"))
+    return text
 
 
 def restore_regions(text: str, tokens: Sequence[str]) -> str:
@@ -1091,6 +1115,7 @@ def needs_rlm(segment: str) -> bool:
     است.» therefore renders as a left-to-right paragraph: left-aligned, the
     final period on the wrong side, word order scrambled.
     """
+    segment = _HTML_TAG.sub("", segment)  # tags are not visible text
     return (is_rtl_dominant(segment) and first_strong(segment) == "L"
             and not segment.lstrip().startswith(RLM))
 

@@ -102,6 +102,18 @@ class TestFaLint(unittest.TestCase):
         restored = restore_regions(fixed, tokens)
         self.assertEqual(restored, code_sample, "Comments inside code blocks must remain completely untouched.")
 
+    def test_html_tags_in_lint(self):
+        """Issue #8: a tag is neither a quotation nor the Latin word that opens a line."""
+        def kinds(source):
+            ISSUES.clear()
+            masked, tokens = protect_regions(source)
+            check_remaining(masked, tokens)
+            return {i[0] for i in ISSUES}
+        self.assertEqual(kinds('<td align="right">کل درخواست‌ها</td>'), set())
+        self.assertEqual(kinds('<td align="right">کل "درخواست‌ها"</td>'), {"quotes"})
+        self.assertIn("bidi-start", kinds('<p align="center">React یک کتابخانه‌ی محبوب است</p>'))
+        ISSUES.clear()
+
     def test_translationese_opt_in(self):
         import scripts.fa_lint as L
         text = "این روش مورد استفاده قرار گرفت و توسط تیم نوشته شد."

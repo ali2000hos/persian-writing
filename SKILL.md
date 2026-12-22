@@ -215,7 +215,7 @@ python3 scripts/fa_lint.py --check edited.md
 ```
 
 Use `--edit` for prose and Markdown. It skips recognized code spans, fenced
-blocks, table rows, account handles, IPv4 endpoints and placeholders such as `%1$s` and `{0}`.
+blocks, HTML tags and their attributes, table rows, account handles, IPv4 endpoints and placeholders such as `%1$s` and `{0}`.
 For JSON, PO and templates, extract only translatable values first. Preserve
 keys, escapes, markup and all format arguments. Reparse the result and compare
 the placeholder names, counts and types with the source before delivery.

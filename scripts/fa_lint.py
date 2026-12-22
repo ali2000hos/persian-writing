@@ -37,13 +37,13 @@ Exit code: 0 = clean, 1 = issues found (check) / unfixable issues remain (fix).
 import argparse, os, re, sys, unicodedata
 
 try:
-    from scripts.persian_cleanup import protect_regions, restore_regions, needs_rlm, is_rtl_dominant, _LINE_PREFIX
+    from scripts.persian_cleanup import protect_regions, restore_regions, drop_html_tags, needs_rlm, is_rtl_dominant, _LINE_PREFIX
 except ImportError:
     try:
-        from persian_cleanup import protect_regions, restore_regions, needs_rlm, is_rtl_dominant, _LINE_PREFIX
+        from persian_cleanup import protect_regions, restore_regions, drop_html_tags, needs_rlm, is_rtl_dominant, _LINE_PREFIX
     except ImportError:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-        from persian_cleanup import protect_regions, restore_regions, needs_rlm, is_rtl_dominant, _LINE_PREFIX
+        from persian_cleanup import protect_regions, restore_regions, drop_html_tags, needs_rlm, is_rtl_dominant, _LINE_PREFIX
 
 PERSIAN = r'؀-ۿ‌'
 FA_LETTER = r'[ء-غف-ئپچژکگیة]'
@@ -336,8 +336,9 @@ RA_RE = re.compile(r'(?<![\u0600-\u06FF])را(?![\u0600-\u06FF])')
 RO_RE = re.compile(r'(?<![\u0600-\u06FF])رو(?![\u0600-\u06FF])')
 
 
-def check_remaining(text):
+def check_remaining(text, tokens=()):
     ignored = _lint_ignored_lines(text)
+    visible = drop_html_tags(text, tokens).split('\n')
     # bidi-start only matters in a Persian document. In an English guide that
     # quotes Persian (like this skill's own references), an English-led line
     # is SUPPOSED to render left-to-right.
@@ -349,8 +350,9 @@ def check_remaining(text):
             continue
         # Paragraph direction: renderers take it from the FIRST strong letter,
         # so a Persian line that opens with a Latin word displays left-to-right.
-        segments = line.split('|') if line.lstrip().startswith('|') else \
-            [line[len(_LINE_PREFIX.match(line).group(1)):]]
+        shown = visible[i - 1]
+        segments = shown.split('|') if shown.lstrip().startswith('|') else \
+            [shown[len(_LINE_PREFIX.match(shown).group(1)):]]
         if fa_document and any(needs_rlm(seg) for seg in segments):
             record('bidi-start', i, line,
                    'Persian line starts with a Latin word → renders LTR in chat/GitHub/'
@@ -548,11 +550,12 @@ def main():
             else:
                 with open(path, 'w', encoding='utf-8') as f:
                     f.write(text)
-            re_masked, _ = protect_regions(text)
-            check_remaining(re_masked)
+            re_masked, tokens = protect_regions(text)
+            CURRENT_TOKENS = tokens
+            check_remaining(re_masked, tokens)
             label = 'remaining (need manual/contextual fixes)'
         else:
-            check_remaining(masked)
+            check_remaining(masked, tokens)
             # Also surface what --fix WOULD change, but blank out suppressed
             # lines first, or a deliberate error example keeps advertising a
             # fix that must never be applied to it.
