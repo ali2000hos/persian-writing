@@ -76,6 +76,8 @@ Possessive enclitics (`ام`, `ات`, `اش`, `مان`, `تان`, `شان`) atta
 | `کتاب تان` | `کتاب‌تان` |
 | `دوست شان` | `دوست‌شان` |
 
+Function words carry no enclitic: `یک مان` stays as it is.
+
 ---
 
 ## 5. Arabic → Persian character mapping — `fix_arabic_chars`
@@ -87,9 +89,7 @@ Persian uses a slightly different alphabet from Arabic. Common substitutions:
 | `ي` (U+064A) | `ی` (U+06CC) | Arabic yeh → Persian yeh |
 | `ك` (U+0643) | `ک` (U+06A9) | Arabic kaf → Persian kaf |
 | `ة` (U+0629) | `ه` (U+0647) | Ta marbuta → heh |
-| `ؤ` (U+0624) | `و` (U+0648) | Waw with hamza → waw |
 | `إ` (U+0625) | `ا` (U+0627) | Alef with hamza below → alef |
-| `أ` (U+0623) | `ا` (U+0627) | Alef with hamza above → alef |
 | `ٰ` (U+0670) | (removed) | Superscript alef |
 
 ---
@@ -117,6 +117,9 @@ English digits: `0123456789`
 | `,` | `،` | Comma |
 | `"..."` | `«...»` | Double quotes → guillemets (paired) |
 | `'...'` | `«...»` | Single quotes → guillemets (only at word boundary) |
+
+Inside `edit_persian`, a line or a quotation with no Persian letters keeps its
+English punctuation and digits.
 
 Quote pairing: opens with `«`, closes with `»,` alternates correctly for
 multiple pairs in the same string.
@@ -191,13 +194,11 @@ also protects Markdown hard breaks (two or more spaces before a newline).
 
 ## 13. Spell-check — `spellcheck`
 
-Lightweight dictionary-assisted spell-checker:
-
-1. For each word not in the dictionary, apply a curated common-misspelling
-   table (fast path).
-2. If still not found, search the dictionary for the closest word within
-   Levenshtein distance 1.
-3. Replace if a close match is found; otherwise leave the word alone.
+Fixes only the misspellings in a short curated table. It never replaces an
+unknown word with its nearest neighbour: that turned «مؤلف» into «مکلف».
+`spellcheck_suggestions()` returns the other suspect words with the closest
+dictionary word, and `--spellcheck` prints them on stderr. Accept or reject each
+one yourself.
 
 Curated common misspellings (subset):
 
@@ -207,8 +208,7 @@ Curated common misspellings (subset):
 | `انشاالله` | `ان‌شاءالله` |
 | `بهرحال` | `به‌هرحال` |
 
-For better coverage, replace the bundled mini-dictionary
-(`assets/persian_words.txt`, ~500 words) with the full 453K-word list from
+The bundled word list (`assets/persian_words.txt`) has 453K words, from
 <https://github.com/shahind/Persian-Words-Database>.
 
 ---
@@ -230,7 +230,7 @@ Applies all paknevis rules in order:
 11. `fix_repeated_punctuation`
 12. `remove_extra_spaces`
 
-Optional: pass `do_spellcheck=True` to also run the spell-checker at the end.
+Optional: pass `do_spellcheck=True` to also fix the curated misspellings at the end.
 
 ---
 

@@ -298,6 +298,22 @@ errors that cannot be seen. Use it for text meant to be **read**. Never use it
 for code, data, filenames or URLs. It changes how a text displays, never what
 it says, and has nothing to do with hiding authorship.
 
+**Arrows follow the reading direction.** «مقدمه ← روش» is right.
+In a right-to-left line, «→» between Persian words points back at the first
+one. Words are clearer still: «از مقدمه به روش». Two bare numbers with an arrow
+between them (`1.9 → 1.10`) swap sides in a Persian line: use words, or wrap the
+whole run in U+2066 … U+2069. A run of Latin names (`React → Vue`) keeps its
+order and needs nothing.
+
+**Code fences are always left-to-right,** and no mark inside them changes that.
+Persian prose, a Persian list or a tree diagram (├─ └─) goes into a paragraph,
+a blockquote or nested lists. The exception is Persian text the reader is meant
+to copy exactly.
+
+`scripts/rtl_output.py` checks a finished reply for all three faults (`--check`)
+or fixes them: it adds the RLM and turns or isolates the arrows. With `--fix` it
+also rewrites Persian fences as lists and blockquotes.
+
 ### Chat and Markdown procedure
 
 1. Start every Persian paragraph, heading, or bullet with a Persian word.

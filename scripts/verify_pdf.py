@@ -49,13 +49,19 @@ def font_report(pdf, expected):
     """Return (errors, warnings) about embedded fonts."""
     errs, warns, rows = [], [], []
     if shutil.which('pdffonts'):
-        out = subprocess.run(['pdffonts', pdf], capture_output=True, text=True).stdout
-        for line in out.splitlines()[2:]:
+        r = subprocess.run(['pdffonts', pdf], capture_output=True, text=True)
+        if r.returncode != 0:
+            warns.append('pdffonts failed: ' + ((r.stderr or '').strip().splitlines() or ['unknown error'])[-1])
+            return errs, warns
+        for line in r.stdout.splitlines()[2:]:
             if line.strip():
                 rows.append(line)
         for line in rows:
-            name = line.split()[0]
-            emb = ' yes ' in line[45:60] or re.search(r'\byes\b', line)
+            # name, type, encoding, then «emb sub uni object-ID». Names can hold
+            # spaces and overflow their column, so read from both ends.
+            tail = re.search(r'\s(yes|no)\s+(yes|no)\s+(yes|no)\s+\d+\s+\d+\s*$', line)
+            emb = bool(tail) and tail.group(1) == 'yes'
+            name = re.split(r'\s+(?:CID )?(?:Type \d|TrueType|unknown)', line)[0].strip()
             if not emb:
                 errs.append(f'font not embedded: {name}')
             base = name.split('+')[-1].lower()
@@ -153,6 +159,11 @@ def short(s, n=45):
     return s if len(s) <= n else s[:n] + "…"
 
 
+def numbers(line):
+    """Numbers of two or more digits in a line, digits folded to one script."""
+    return [str(int(n)) if n.strip("0") else n for n in re.findall(r"[0-9۰-۹]{2,}", line)]
+
+
 def compare_with_source(pdf_lines, src_lines):
     """Return (n_reversed, example, n_decided, missing_lines, n_source_lines_checked).
 
@@ -172,6 +183,7 @@ def compare_with_source(pdf_lines, src_lines):
             example = example or line
     pdf_all = "".join(basic(p) for p in pdf_lines)
     all_grams = trigrams(pdf_all)
+    pdf_numbers = {n for p in pdf_lines for n in numbers(p)}
     missing, checked, src_rev, src_dec = [], 0, 0, 0
     for line in src_lines:
         fa = fa_only(basic(line))
@@ -187,6 +199,9 @@ def compare_with_source(pdf_lines, src_lines):
         found = d is not None or any(v in pdf_all for v in variants(key)) or \
             max(cover(v, all_grams) for v in variants(key)) >= 0.5 or \
             bool(fa and max(cover(v, pdf_grams) for v in variants(fa)) >= 0.5)
+        if found and d != "rev":
+            # The fuzzy match accepts a line whose number changed (۱۰۰ → ۹۰۰).
+            found = all(any(n in v for v in pdf_numbers) for n in numbers(line))
         if not found:
             missing.append(line)
     if pdf_rev >= src_rev:
@@ -234,11 +249,15 @@ def main():
     for i, page in enumerate(pages, 1):
         lines = [l.strip() for l in page.split('\n') if l.strip()]
         content = [l for l in lines if not re.fullmatch(r'[\d۰-۹]+', l)]
-        if len(content) < args.min_lines and i not in allow_empty and i < len(pages):
+        # A last page may be short, but not blank.
+        if len(content) < (args.min_lines if i < len(pages) else 1) and i not in allow_empty:
             warnings.append(f'page {i}: only {len(content)} content lines — blank page or orphan? (visual/divider pages are OK — verify)')
 
     for m in re.finditer(r'\b(undefined|NaN)\b', full, re.I):
         errors.append(f'template leak: "{m.group(0)}" in text')
+
+    if re.search(r'\bnull\b', full):
+        warnings.append('"null" in text — a template leak unless the document is about code')
 
     arabic = re.findall(r'[يكة٠-٩]', full)
     if arabic:

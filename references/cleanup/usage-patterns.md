@@ -131,14 +131,9 @@ English/Arabic words that are part of the content).
 python3 persian_cleanup.py --edit --spellcheck "متن با غلط املایی"
 ```
 
-**Note:** The bundled dictionary has only ~500 words. For serious
-spell-checking, replace `assets/persian_words.txt` with the full 453K-word
-list:
-
-```bash
-curl -L https://raw.githubusercontent.com/shahind/Persian-Words-Database/master/words.txt \
-  -o skills/persian-text-cleanup/assets/persian_words.txt
-```
+It fixes a short list of sure misspellings and prints other suspect words with
+a suggestion on stderr. Those are not applied: names, loanwords and inflected
+forms are often missing from the 453K-word list and still correct.
 
 ---
 
@@ -215,11 +210,10 @@ disappear.
 The editorial pass preserves all content, including links and emojis. For
 NLP tasks, you typically want them removed.
 
-### Don't run spellcheck without a real dictionary
+### Don't accept spelling suggestions blindly
 
-The bundled mini-dictionary (~500 words) is enough for common cases but
-will mis-correct rare words. For production spell-checking, always swap in
-the full 453K-word list.
+Read each suggestion in its sentence. A word outside the dictionary is not
+necessarily wrong.
 
 ### Don't combine `--edit` with `--use-dictionary`
 

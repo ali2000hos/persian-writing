@@ -29,6 +29,13 @@ class TestLetterOrder(unittest.TestCase):
         self.assertEqual(len(missing), 1)
         self.assertEqual(checked, 2)
 
+    def test_changed_number_reported(self):
+        src = ["مبلغ قرارداد ۱۰۰ میلیون تومان است و در سه قسط پرداخت می‌شود"]
+        same = compare_with_source([src[0].replace("۱۰۰", "100")], src)
+        self.assertEqual(same[3], [])
+        changed = compare_with_source([src[0].replace("۱۰۰", "۹۰۰")], src)
+        self.assertEqual(changed[3], src)
+
     def test_common_words_hint_without_source(self):
         text = " ".join(SOURCE)
         fwd, rev = word_order_hint(text)

@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "persian-writing",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Professional Persian (Farsi) writing, translation, orthography and RTL documents for any agent that loads Agent Plugins v1 packages (e.g. Hermes Agent).",
   "author": {
     "name": "ali2000hos",

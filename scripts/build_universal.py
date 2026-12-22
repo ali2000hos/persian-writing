@@ -86,18 +86,31 @@ def drop_files_section(text: str) -> str:
     return re.sub(r'\n## Files\n.*?(?=\n## |\Z)', '\n', text, flags=re.S)
 
 
+# Commands must stay runnable: fenced blocks, and code spans with arguments.
+_COMMAND = re.compile(r'^[ \t]*(`{3,}|~{3,})[^\n]*\n[\s\S]*?^[ \t]*\1[^\n]*$|`[^`\n]+`', re.M)
+
+
 def rewire_paths(text: str) -> str:
     """Point file references at the parts of this document instead."""
+    commands = []
+
+    def _stash(m):
+        if not re.search(r'\s', m.group(0)):
+            return m.group(0)  # a bare path, not a command
+        commands.append(m.group(0))
+        return f'\ue000{len(commands) - 1}\ue001'
+
+    text = _COMMAND.sub(_stash, text)
     for fname, title in PARTS:
         text = text.replace(f'`references/{fname}`', f'the «{title}» part below')
         text = text.replace(f'references/{fname}', f'the «{title}» part below')
         text = text.replace(f'`{fname}`', f'the «{title}» part')
     text = text.replace('`references/cleanup/paknevis-rules.md` + `usage-patterns.md`',
                         'the Orthography part (script docs ship with the full package)')
-    text = re.sub(r'`?scripts/(persian_cleanup|fa_lint|verify_docx|verify_pdf|latex_to_omml|lookup|docx_rtl|iran_ids|update_toc|compare_docx|install_fonts|download_fonts|build_universal)\.(py|sh)`?',
+    text = re.sub(r'`?scripts/(\w+)\.(py|sh)`?',
                   r'the \1 script (full package; chat-only AIs apply the equivalent rules manually)',
                   text)
-    return text
+    return re.sub('\ue000(\\d+)\ue001', lambda m: commands[int(m.group(1))], text)
 
 
 def main():

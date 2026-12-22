@@ -21,7 +21,12 @@ Short sentences, concrete words, active verbs. None of the AI shape in `writing-
 - Start every line, bullet, heading and table cell with a Persian word. A line that starts with
   an English word or a number in Latin script displays left-to-right in chat apps and on GitHub:
   write «کتابخانهٔ React…», not «React یک کتابخانه است».
-- Put code, commands, file paths and URLs in code spans or code blocks.
+- Put code, commands, file paths and URLs in code spans or code blocks. Persian prose, lists and
+  tree diagrams do not belong in a code block: it is always left-to-right. Use nested lists, a
+  blockquote or a table.
+- «→» between Persian words reads backwards. Write «از … به …» or «←».
+- With code execution, `python3 scripts/rtl_output.py --check reply.md` finds all of these, and
+  without `--check` it fixes them.
 - In Markdown lists use `-` or Latin `1.`: a Persian «۱.» is not read as a list.
 - An inline path or endpoint with a leading or trailing slash can still move: wrap the whole code
   span in U+2066 … U+2069 (outside the backticks), or put it on its own line. Full procedure:

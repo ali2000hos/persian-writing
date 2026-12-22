@@ -20,6 +20,9 @@ placeholder at the very start or end of the string.
 - A noun after a number stays singular: «{count} فایل», not «{count} فایل‌ها», so both forms are
   often the same.
 - Digits follow the app's locale setting: do not hard-code Persian digits into placeholder values.
+- `persian_cleanup.py --edit` leaves `{0}`, `{{count}}`, `${name}`, `%1$s`, `%.2f`, `%(name)s` and
+  whole ICU blocks as they are. Text inside an ICU block («other {# فایل}») is therefore not
+  cleaned either: check it by hand.
 
 ## 4. Interface words
 

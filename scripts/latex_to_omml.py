@@ -34,6 +34,7 @@ CLI usage
 from __future__ import annotations
 
 import argparse
+import copy
 import os
 import re
 import shutil
@@ -1154,8 +1155,29 @@ def _convert_xml_part_math(xml_bytes: bytes, persian_font: str = "Vazirmatn") ->
 
     for p in list(root.iter(w_p_tag)):
         children = list(p)
-        # Gather full paragraph text when it consists solely of runs (and optional pPr)
-        only_runs = all(c.tag in (w_pPr_tag, w_r_tag) for c in children)
+        # A run can hold tabs, breaks and drawings beside its text. Give each its
+        # own run first: rebuilding a run from its text would drop them.
+        for r in [c for c in children if c.tag == w_r_tag]:
+            content = [c for c in r if c.tag != w_rPr_tag]
+            if len(content) < 2 or not any(
+                    _INLINE_MATH_SPLIT_RE.search(t.text or "") for t in r.findall(w_t_tag)):
+                continue
+            at = list(p).index(r)
+            p.remove(r)
+            for k, c in enumerate(content):
+                part = ET.Element(w_r_tag, r.attrib)
+                if r.find(w_rPr_tag) is not None:
+                    part.append(copy.deepcopy(r.find(w_rPr_tag)))
+                part.append(c)
+                p.insert(at + k, part)
+        children = list(p)
+        # Gather full paragraph text when it consists solely of text runs (and
+        # optional pPr); anything else in it must survive next to the equation.
+        only_runs = all(
+            c.tag == w_pPr_tag
+            or (c.tag == w_r_tag and all(e.tag in (w_rPr_tag, w_t_tag) for e in c))
+            for c in children
+        )
         if only_runs:
             full_text = "".join(
                 (t.text or "")

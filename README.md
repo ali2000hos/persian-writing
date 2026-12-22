@@ -64,6 +64,10 @@ hermes plugins install ali2000hos/persian-writing --enable
 Without `--enable`, run `hermes plugins enable persian-writing` later; check with
 `hermes plugins list`. (Package layout contributed by the AlirezaM02 fork.)
 
+**OpenCode 2:** a small optional plugin keeps Persian replies right-to-left even
+when a model has not loaded the skill. See
+[`integrations/opencode/persian-rtl`](integrations/opencode/persian-rtl/README.md).
+
 **Cursor / Windsurf / other agents:** clone into your repo (e.g.
 `skills/persian-writing/`) and add one rule line:
 `For any Persian/Farsi task, read skills/persian-writing/SKILL.md and follow it.`
@@ -75,8 +79,9 @@ as knowledge (GPTs / Projects / Gems) — the whole skill in one self-contained 
 
 **No AI at all (plain CLI):**
 ```bash
-python3 scripts/persian_cleanup.py --edit --spellcheck draft.txt   # fix + spell-check
-python3 scripts/fa_lint.py --check draft.txt                       # lint report
+python3 scripts/persian_cleanup.py --edit --spellcheck --in draft.txt --out edited.txt  # fix + spelling
+python3 scripts/fa_lint.py --check edited.txt                      # lint report
+python3 scripts/rtl_output.py --check reply.md                     # right-to-left display of a reply
 python3 scripts/latex_to_omml.py --docx out.docx                   # LaTeX → Word OMML math
 python3 scripts/verify_docx.py out.docx --fix --sanitize            # DOCX RTL + integrity
 python3 scripts/verify_pdf.py out.pdf --expect-font Vazirmatn      # PDF QA
@@ -99,11 +104,12 @@ AGENTS.md                guidance for any AI agent
 references/              writing-style, orthography, content-structures, academic,
                          social-channels, seo-copywriting, fonts, docx-pdf, pptx,
                          html-css, format-skills-fa, cleanup/
-scripts/                 persian_cleanup, fa_lint, latex_to_omml, verify_docx,
+scripts/                 persian_cleanup, fa_lint, rtl_output, latex_to_omml, verify_docx,
                          verify_pdf, check_version, install_fonts, download_fonts,
                          build_universal
 assets/                  fonts (TTF) + 453K-word dictionary
 universal/               single-file edition for chat-only AIs
+integrations/            OpenCode plugin (optional)
 .claude-plugin/          Claude Code plugin manifests
 evals/                   regression test prompts
 ```
@@ -113,6 +119,22 @@ After editing SKILL.md or references, regenerate the single-file edition:
 
 ## Version history
 
+- **2.1.0** — safer cleanup and right-to-left chat output, based on
+  [#12](https://github.com/ali2000hos/persian-writing/pull/12) by
+  [@F1uxionF1uent](https://github.com/F1uxionF1uent). New `rtl_output.py` checks or
+  fixes a Persian reply: lines that open with Latin, arrows that read backwards,
+  Persian text in code fences. Optional OpenCode plugin with the same rules.
+  `--edit` no longer changes link targets, file names, identifiers, versions,
+  message placeholders, front matter, list numbers or English sentences, and
+  leaves «ماه می میلادی» and «لباس تر» alone. Spell-check fixes only sure
+  misspellings and lists the rest as suggestions. Word check: relationships and
+  switched-off right-to-left settings read from the XML. PDF check: changed
+  numbers, blank last page, font names with spaces. Equations keep the tabs and
+  breaks beside them. CSS: `:dir(rtl)` icons, `list-style-type: persian`, portals,
+  long-word wrapping. HTML tags stay untouched
+  ([#8](https://github.com/ali2000hos/persian-writing/issues/8), reported by
+  [@azolfagharj](https://github.com/azolfagharj)). Commands in the single-file
+  edition are runnable again.
 - **2.0.0** — professional reports. New `references/reports.md`: ten report
   types, what each section must do, evidence and number rules, feasibility
   studies and business plans. 64 finance, market, production, stock, project
@@ -326,8 +348,11 @@ Code contributors: [@yousefi-abolfazl](https://github.com/yousefi-abolfazl)
 (OOXML schema-order fixes in the Word tooling),
 [@nimagh-18](https://github.com/nimagh-18) (protected regions in cleanup and
 linting, first test suite), [@bbmo9892-cpu](https://github.com/bbmo9892-cpu)
-(codepoint handling in the linter). Bug report on mixed-direction lines:
-[@aliamini587](https://github.com/aliamini587).
+(codepoint handling in the linter),
+[@F1uxionF1uent](https://github.com/F1uxionF1uent) (right-to-left output check,
+OpenCode plugin, cleanup protection, Word/PDF check fixes, CSS corrections). Bug
+reports: [@aliamini587](https://github.com/aliamini587) (mixed-direction lines),
+[@azolfagharj](https://github.com/azolfagharj) (HTML tags in cleanup).
 
 ## Sponsor
 

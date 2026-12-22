@@ -37,6 +37,8 @@ body {
   letter-spacing: 0;        /* NEVER track Persian — it breaks letter joins */
 }
 h1, h2, h3 { line-height: 1.5; font-weight: 700; }  /* real weights, no faux bold */
+.prose, .card { overflow-wrap: anywhere; }  /* long URLs and Latin names must wrap */
+.row > * { min-width: 0; }                  /* or flex/grid children refuse to shrink */
 ```
 
 Display headings: `font-family: "Lalezar"` — one display face per page, max.
@@ -67,7 +69,10 @@ Keep inputs like phone/URL fields `dir="ltr"` with `text-align: start`.
 - Flex/grid auto-mirror under `dir=rtl` — write `flex-direction: row` and let
   the browser flip it. Don't write `row-reverse` to "fix" RTL; that double-flips.
 - Icons with direction (arrows, chevrons, back buttons): mirror with
-  `[dir="rtl"] .icon-arrow { transform: scaleX(-1); }`. Symmetric icons stay.
+  `.icon-arrow:dir(rtl) { transform: scaleX(-1); }`. Symmetric icons stay.
+  `:dir()` follows the element's own direction. `[dir="rtl"] .icon-arrow` also
+  flips icons inside an English `dir="ltr"` block nested in the page, and
+  Tailwind's `rtl:` variant can do the same.
 - Shadows/border-radius asymmetries: use logical values or mirror per-dir.
 - Carousels/sliders: reverse advance direction; "next" points left in RTL.
 
@@ -77,8 +82,8 @@ Keep inputs like phone/URL fields `dir="ltr"` with `text-align: start`.
 ul, ol { padding-inline-start: 1.5em; }   /* not padding-left */
 ```
 Ordered lists: browsers render Latin digits by default; for Persian numbering
-use `list-style: arabic-indic` (`list-style-type: persian` where supported) or
-generate markers manually with Persian digits.
+use `list-style-type: persian`. Not `arabic-indic`: it gives the Arabic digit
+shapes (from U+0660), not the Persian ones (from U+06F0).
 
 Tables under `dir=rtl` mirror automatically: first `<th>` renders rightmost. ✓
 
@@ -106,6 +111,9 @@ dir="rtl"` once on `<html>`, then:
 - Numeric table columns: `tabular-nums`, aligned to the start like the rest of
   the table; convert digits at the display layer, keep Latin digits in values,
   JSON and URLs.
+- Dialogs, menus and tooltips rendered in a portal sit directly under `<body>`.
+  If the direction is set on an inner container and not on `<html>`, they come
+  out left-to-right: set `dir="rtl" lang="fa"` on the portal root too.
 - Drawers and sheets open from the start (right) edge; enter animations move
   from the start edge.
 - iOS zooms on focus below 16px: Persian inputs need at least 16px anyway.
@@ -154,12 +162,12 @@ p { orphans: 2; widows: 2; }                   /* no lonely lines */
 
 ## Pre-delivery checklist
 
-1. `<html dir="rtl" lang="fa">` present.
+1. `<html dir="rtl" lang="fa">` present; portals carry the same direction.
 2. No physical left/right properties that fight RTL (grep for `margin-left`,
    `text-align: left`, `padding-right` and justify each hit).
-3. `letter-spacing` nowhere on Persian text.
-4. Latin fragments wrapped in `<bdi>`/`dir="ltr"`.
-5. Persian digits in prose; `persian_cleanup.py --edit` + `fa_lint.py --check`
+3. `letter-spacing` nowhere on Persian text; long URLs wrap on a narrow screen.
+4. Latin fragments wrapped in `<bdi>`/`dir="ltr"`; directional icons use `:dir(rtl)`.
+5. Persian digits in prose and in ordered lists; `persian_cleanup.py --edit` + `fa_lint.py --check`
    on the text content.
 6. Fonts load (DevTools → Network, or pdffonts on the exported PDF).
 7. If printed/PDF: break rules applied, then verify_pdf.py.

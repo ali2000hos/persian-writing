@@ -29,6 +29,7 @@ Aggressive fixes (--aggressive):
 
 Report-only (never auto-fixed, need human/context judgment):
   * bidi-start: a Persian line opening with a Latin word (renders LTR),
+  * bidi-arrow: «→» in a right-to-left line (reads backwards),
   * em/en dashes, ة, tanvin-on-Persian words (گاهاً…), attached می (میشود),
     stacked !!, ASCII digits (unless --digits)
 
@@ -37,13 +38,13 @@ Exit code: 0 = clean, 1 = issues found (check) / unfixable issues remain (fix).
 import argparse, os, re, sys, unicodedata
 
 try:
-    from scripts.persian_cleanup import protect_regions, restore_regions, drop_html_tags, needs_rlm, is_rtl_dominant, _LINE_PREFIX
+    from scripts.persian_cleanup import protect_regions, restore_regions, drop_markup, needs_rlm, is_rtl_dominant, fix_zwnj_verbs, fix_arrows, _TAR_NOUNS, _LINE_PREFIX
 except ImportError:
     try:
-        from persian_cleanup import protect_regions, restore_regions, drop_html_tags, needs_rlm, is_rtl_dominant, _LINE_PREFIX
+        from persian_cleanup import protect_regions, restore_regions, drop_markup, needs_rlm, is_rtl_dominant, fix_zwnj_verbs, fix_arrows, _TAR_NOUNS, _LINE_PREFIX
     except ImportError:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-        from persian_cleanup import protect_regions, restore_regions, drop_html_tags, needs_rlm, is_rtl_dominant, _LINE_PREFIX
+        from persian_cleanup import protect_regions, restore_regions, drop_markup, needs_rlm, is_rtl_dominant, fix_zwnj_verbs, fix_arrows, _TAR_NOUNS, _LINE_PREFIX
 
 PERSIAN = r'؀-ۿ‌'
 FA_LETTER = r'[ء-غف-ئپچژکگیة]'
@@ -183,8 +184,8 @@ def fix_safe(text):
     # Arabic characters → Persian
     for a, p in ARABIC_MAP.items():
         text = text.replace(a, p)
-    # می / نمی + following Persian word  →  ZWNJ
-    text = re.sub(r'\b(ن?می) (?=' + FA_LETTER + ')', r'\1' + ZWNJ, text)
+    # می / نمی + following Persian word  →  ZWNJ («ماه می میلادی» stays apart)
+    text = fix_zwnj_verbs(text)
     # plural ها / های / هایی after a Persian word (space → ZWNJ)
     text = re.sub(r'(' + FA_LETTER + r') (ها(?:ی|یی)?)(?![' + PERSIAN.strip('[]') + r'])',
                   r'\1' + ZWNJ + r'\2', text)
@@ -338,7 +339,7 @@ RO_RE = re.compile(r'(?<![\u0600-\u06FF])رو(?![\u0600-\u06FF])')
 
 def check_remaining(text, tokens=()):
     ignored = _lint_ignored_lines(text)
-    visible = drop_html_tags(text, tokens).split('\n')
+    visible = drop_markup(text, tokens).split('\n')
     # bidi-start only matters in a Persian document. In an English guide that
     # quotes Persian (like this skill's own references), an English-led line
     # is SUPPOSED to render left-to-right.
@@ -358,6 +359,12 @@ def check_remaining(text, tokens=()):
                    'Persian line starts with a Latin word → renders LTR in chat/GitHub/'
                    'Telegram. Start with a Persian word («کتابخانه‌ی React…»), or '
                    'run persian_cleanup.py --bidi for plain-text output')
+        if fa_document and ('→' in line or '⇒' in line):
+            source = restore_regions(line, CURRENT_TOKENS)
+            if fix_arrows(source) != source:
+                record('bidi-arrow', i, line,
+                       'arrow reads backwards in a right-to-left line → «←» or «از … به …», '
+                       'or run rtl_output.py')
         # Dashes are flagged only INSIDE Persian prose. In a bilingual document
         # an em dash usually joins a term to its gloss («ZWNJ, نیم‌فاصله») or
         # sits in an English sentence that happens to quote one Persian word;
@@ -420,7 +427,7 @@ def check_remaining(text, tokens=()):
         for a in ARABIC_MAP:
             if a in line:
                 record('arabic-char', i, line, f'{a} → {ARABIC_MAP[a]}')
-        if re.search(r'\b(ن?می) ' + FA_LETTER, line):
+        if fix_zwnj_verbs(line) != line:
             record('zwnj-mi', i, line, 'می + space → می + ZWNJ (نیم‌فاصله)')
         if re.search(r'(' + FA_LETTER + r') ها\b', line):
             record('zwnj-ha', i, line, 'plural ها: use ZWNJ (کتاب‌ها), ignore if emphasis particle')
@@ -428,7 +435,7 @@ def check_remaining(text, tokens=()):
             record('zwnj-tar', i, line, 'comparative ترین: use ZWNJ (بزرگ‌ترین)')
         for m in re.finditer(r'(' + FA_LETTER + r'{2,})\s+تر\b', line):
             tail = line[m.end():m.end() + 40]
-            if tail.startswith(" و ") and not _is_coord_comparative(tail):
+            if m.group(1) in _TAR_NOUNS or (tail.startswith(" و ") and not _is_coord_comparative(tail)):
                 continue
             record('zwnj-tar', i, line, 'comparative تر: use ZWNJ (بزرگ‌تر)')
             break

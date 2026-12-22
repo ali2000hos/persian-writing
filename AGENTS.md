@@ -42,13 +42,15 @@ verification. Bundled Vazirmatn and Lalezar fonts (SIL OFL).
   reports, academic,
   seo-copywriting, fonts, docx-pdf, pptx, html-css, format-skills-fa,
   cleanup/ (paknevis+davat docs)
-- `scripts/` — persian_cleanup.py, fa_lint.py, verify_docx.py, verify_pdf.py,
+- `scripts/` — persian_cleanup.py, fa_lint.py, rtl_output.py, verify_docx.py, verify_pdf.py,
   lookup.py (+ data/*.tsv), docx_rtl.py, latex_to_omml.py, iran_ids.py,
   update_toc.py, compare_docx.py,
   install_fonts.sh, download_fonts.py, build_universal.py
 - `portable/` — short system prompt for custom-instruction fields
 - `assets/` — fonts/ (TTFs), persian_words.txt (453K-word frequency
-  dictionary for spell-check)
+  dictionary for spell-check), rtl-output-rule.md (rule text for the OpenCode
+  plugin)
+- `integrations/opencode/persian-rtl/` — optional OpenCode 2 plugin
 - `universal/` — generated single-file edition for chat-only AIs
 - `.claude-plugin/` — optional Claude Code plugin manifests
 - `evals/` — test prompts for regression-testing the skill

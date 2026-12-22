@@ -8,7 +8,7 @@ description: >
   For mixed-language work, apply Persian conventions to Persian prose only.
   Arabic script alone does not establish the language.
 metadata:
-  version: 2.0.0
+  version: 2.1.0
   compatibility: >
     Any agent that reads Markdown skills (Claude, Claude Code, Cursor, Codex,
     custom harnesses; chat-only AIs via universal/persian-writing-universal.md).
@@ -198,9 +198,10 @@ Full rules in `references/orthography.md`. These apply to every deliverable:
    on the wrong side, words scrambled. This covers every sentence, bullet,
    heading, table cell and caption. Lead with a Persian word instead:
    «کتابخانه‌ی React…»، «ابزار Docker…»، «دستور `npm install`…».
-   For plain-text output where a line must open with a name,
-   `persian_cleanup.py --bidi` adds an invisible direction mark. Full rules:
-   orthography.md §9.
+   Two related faults: «→» between Persian words reads backwards (write «از … به …»
+   or «←»), and Persian text in a code fence is always left-to-right (use a list or
+   a blockquote). For a chat or Markdown reply, `scripts/rtl_output.py --check`
+   finds all three. Full rules: orthography.md §9.
 
 Two scripts enforce this mechanically — use both before delivering Persian text:
 
@@ -214,8 +215,10 @@ python3 scripts/fa_lint.py --check edited.md
 #    --style khodemooni|mamooli|rasmi (را/رو and verb forms vs a named style)
 ```
 
-Use `--edit` for prose and Markdown. It skips recognized code spans, fenced
-blocks, HTML tags and their attributes, table rows, account handles, IPv4 endpoints and placeholders such as `%1$s` and `{0}`.
+Use `--edit` for prose and Markdown. It skips front matter, code, HTML
+tags, link targets, list markers, table rows, file names and paths, identifiers,
+versions, account handles, placeholders such as `%1$s` and `{0}`, and lines or
+quotations that are entirely English.
 For JSON, PO and templates, extract only translatable values first. Preserve
 keys, escapes, markup and all format arguments. Reparse the result and compare
 the placeholder names, counts and types with the source before delivery.
@@ -227,8 +230,8 @@ If a proposed correction changes meaning, flag it separately.
 
 `persian_cleanup.py` is a full toolkit (paknevis + davat merged): aggressive
 cleaning for NLP (`--preset persian`), single functions (`--fn convert_digits`),
-spell-check against the bundled 453K-word frequency dictionary
-(`--edit --spellcheck`), custom pipelines. Persian «ویرایش» requests → `--edit`
+spell-check (`--edit --spellcheck`: fixes a short list of sure misspellings and
+prints other suspect words with a suggestion; decide on each yourself), custom pipelines. Persian «ویرایش» requests → `--edit`
 (conservative, content preserved); «پاکسازی/نرمالایز» → `--preset persian`
 (strips links/mentions/emojis). Details: `references/cleanup/`. Note: `--edit`
 applies the خانهٔ ezafe style; drop `fix_ezafe` from `--steps` to keep خانه‌ی.
@@ -237,7 +240,7 @@ applies the خانهٔ ezafe style; drop `fix_ezafe` from `--steps` to keep خا
 
 Bundled in `assets/fonts/` (SIL OFL — free for commercial use):
 
-- **Vazirmatn** — the default for everything: body, UI, documents. 9 weights.
+- **Vazirmatn** — the default for everything: body, UI, documents. 5 weights.
 - **Lalezar** — display font for headlines, covers, posters. One weight; never body.
 
 Other families (Shabnam, Sahel, Samim, Parastoo, Tanha, Gandom) and pairing advice:
@@ -367,6 +370,7 @@ persian-writing/
 ├── scripts/
 │   ├── persian_cleanup.py      ← FIX: edit/clean/normalize/spell-check (paknevis+davat)
 │   ├── fa_lint.py              ← LINT: report issues needing contextual judgment
+│   ├── rtl_output.py           ← DISPLAY: direction, arrows and fences in a chat reply
 │   ├── latex_to_omml.py        ← LaTeX math → native Word OMML (<m:oMath>) + .docx patcher
 │   ├── lookup.py               ← idiom/term candidates that occur in a source text
 │   ├── iran_ids.py             ← validate/format Iranian IDs (national ID, Sheba, card…)
@@ -379,6 +383,7 @@ persian-writing/
 │   ├── check_version.py        ← verify the version matches everywhere
 │   ├── install_fonts.sh        ← bundled fonts → ~/.fonts (run before PDF export)
 │   └── download_fonts.py       ← fetch extra families (needs GitHub access)
+├── integrations/               ← optional OpenCode plugin (persian-rtl)
 ├── portable/                   ← short system prompt for custom instructions
 └── assets/
     ├── fonts/                  ← Vazirmatn + Lalezar TTFs

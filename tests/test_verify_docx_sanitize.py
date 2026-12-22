@@ -125,6 +125,33 @@ class TestVerifyDocxSanitizeAndBidiCount(unittest.TestCase):
                 )
             )
 
+    def test_sanitize_drops_only_the_template_thumbnail(self):
+        rel = '<Relationship Id="{}" Type="t" Target="{}"/>'
+        ns = 'xmlns="http://schemas.openxmlformats.org/package/2006/relationships"'
+        items = {
+            "docProps/thumbnail.jpeg": b"x",
+            "word/media/thumbnail.jpeg": b"y",
+            "_rels/.rels": f"<Relationships {ns}>{rel.format('a', 'docProps/thumbnail.jpeg')}</Relationships>".encode(),
+            "word/_rels/document.xml.rels":
+                f"<Relationships {ns}>{rel.format('b', 'media/thumbnail.jpeg')}</Relationships>".encode(),
+        }
+        sanitize_package(items)
+        self.assertNotIn(b"thumbnail", items["_rels/.rels"])
+        self.assertNotIn(b"ns0:", items["_rels/.rels"])
+        self.assertIn(b"media/thumbnail.jpeg", items["word/_rels/document.xml.rels"])
+
+    def test_switched_off_rtl_run_is_an_error(self):
+        body = ('<w:p><w:pPr><w:bidi/></w:pPr><w:r><w:rPr><w:rtl w:val="0"/></w:rPr>'
+                '<w:t>متن فارسی</w:t></w:r></w:p>')
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "off.docx")
+            _make_docx(path, body)
+            errors, _, _ = check(path, [])
+            self.assertTrue(any("switch right-to-left off" in e for e in errors), errors)
+            _make_docx(path, body.replace(' w:val="0"', ""))
+            errors, _, _ = check(path, [])
+            self.assertEqual(errors, [])
+
     def test_sanitize_unmatched_single_quoted_not_falsely_reported(self):
         with tempfile.TemporaryDirectory() as td:
             path = os.path.join(td, "unmatched.docx")
