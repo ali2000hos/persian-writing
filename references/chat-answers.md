@@ -21,7 +21,7 @@ Short sentences, concrete words, active verbs. None of the AI shape in `writing-
 ## 3. Display: lines that render right-to-left
 
 - Start every block — paragraph, sentence, bullet, heading and table cell — with a Persian
-  word, not an English word, code span or Latin digit. A block that starts with a Latin
+  word, not an English word, a bold Latin label, code span or Latin digit. A block that starts with a Latin
   character displays left-to-right in chat apps and on GitHub: write «کتابخانهٔ React…», not
   «React یک کتابخانه است».
 - Before sending a chat/Markdown answer, run `python3 scripts/rtl_output.py --check` (or pipe

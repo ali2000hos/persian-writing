@@ -253,7 +253,8 @@ direction of what surrounds them. So:
 
 **Rule 1: lead with a Persian word.** Every paragraph, sentence, bullet,
 heading, table cell, caption and message must start with a Persian word — not
-Latin, a code span or a Latin digit. The fix is almost always natural Persian
+Latin, a bold Latin label (write «در OpenCode: …», not «**OpenCode:** …»), a
+code span or a Latin digit. The fix is almost always natural Persian
 anyway, because Persian names a thing by its kind:
 
 <!-- fa-lint-ignore-start -->

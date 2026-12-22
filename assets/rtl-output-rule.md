@@ -1,6 +1,6 @@
 [persian-rtl] Persian output rule — applies to every Persian reply, even when the persian-writing skill was not loaded:
 
-- Every Persian paragraph, sentence, bullet, heading, table cell and caption must START with a Persian word — never with a Latin word, a code span, a URL or a Latin digit. Rephrase so the Persian word comes first: «کتابخانه‌ی React…»، «ابزار Docker…»، «دستور `npm install`…».
+- Every Persian paragraph, sentence, bullet, heading, table cell and caption must START with a Persian word — never with a Latin word, a bold Latin label (like **OpenCode:** or **Note:**), a code span, a URL or a Latin digit. Rephrase so the Persian word comes first: «کتابخانه‌ی React…»، «ابزار Docker…»، «دستور `npm install`…»، «در OpenCode: …» instead of «**OpenCode:** …».
 - Keep code, commands, paths, URLs, versions and placeholders in code spans or fenced blocks, unchanged.
 - In Persian prose use Persian punctuation (، ؛ ؟ «») and Persian digits (۰-۹). Latin digits stay only in code, versions, URLs and identifiers.
 - Never answer a Persian question in English; keep the user's language.

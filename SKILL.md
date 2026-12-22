@@ -194,8 +194,10 @@ Full rules in `references/orthography.md`. These apply to every deliverable:
    its FIRST strong character, so «React یک کتابخانه است.» renders
    left-to-right — wrong alignment, the period on the wrong side, words
    scrambled. This covers every paragraph, sentence, bullet, heading, table
-   cell and caption. Lead with a Persian word instead: «کتابخانه‌ی React…»،
-   «ابزار Docker…»، «دستور `npm install`…». For assistant/chat Markdown,
+   cell and caption. A bold Latin label is Latin too: «**OpenCode:** …» opens
+   with L, so write «در OpenCode: …» or «ابزار OpenCode …». Lead with a
+   Persian word instead: «کتابخانه‌ی React…»، «ابزار Docker…»،
+   «دستور `npm install`…». For assistant/chat Markdown,
    run `python3 scripts/rtl_output.py --check` (or pipe the final answer
    through it) as the mechanical fallback: it prefixes an invisible RLM to
    only the Persian blocks that still open with Latin, leaving code, URLs,

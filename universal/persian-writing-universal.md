@@ -205,8 +205,10 @@ Full rules in `the «Orthography (نگارش و رسم‌الخط)» part below`
    its FIRST strong character, so «React یک کتابخانه است.» renders
    left-to-right — wrong alignment, the period on the wrong side, words
    scrambled. This covers every paragraph, sentence, bullet, heading, table
-   cell and caption. Lead with a Persian word instead: «کتابخانه‌ی React…»،
-   «ابزار Docker…»، «دستور `npm install`…». For assistant/chat Markdown,
+   cell and caption. A bold Latin label is Latin too: «**OpenCode:** …» opens
+   with L, so write «در OpenCode: …» or «ابزار OpenCode …». Lead with a
+   Persian word instead: «کتابخانه‌ی React…»، «ابزار Docker…»،
+   «دستور `npm install`…». For assistant/chat Markdown,
    run `python3 scripts/rtl_output.py --check` (or pipe the final answer
    through it) as the mechanical fallback: it prefixes an invisible RLM to
    only the Persian blocks that still open with Latin, leaving code, URLs,
@@ -1046,7 +1048,8 @@ direction of what surrounds them. So:
 
 **Rule 1: lead with a Persian word.** Every paragraph, sentence, bullet,
 heading, table cell, caption and message must start with a Persian word — not
-Latin, a code span or a Latin digit. The fix is almost always natural Persian
+Latin, a bold Latin label (write «در OpenCode: …», not «**OpenCode:** …»), a
+code span or a Latin digit. The fix is almost always natural Persian
 anyway, because Persian names a thing by its kind:
 
 <!-- fa-lint-ignore-start -->
@@ -1462,7 +1465,7 @@ Short sentences, concrete words, active verbs. None of the AI shape in `writing-
 ## 3. Display: lines that render right-to-left
 
 - Start every block — paragraph, sentence, bullet, heading and table cell — with a Persian
-  word, not an English word, code span or Latin digit. A block that starts with a Latin
+  word, not an English word, a bold Latin label, code span or Latin digit. A block that starts with a Latin
   character displays left-to-right in chat apps and on GitHub: write «کتابخانهٔ React…», not
   «React یک کتابخانه است».
 - Before sending a chat/Markdown answer, run `python3 scripts/rtl_output.py --check` (or pipe
