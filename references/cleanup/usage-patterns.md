@@ -142,6 +142,7 @@ curl -L https://raw.githubusercontent.com/shahind/Persian-Words-Database/master/
 
 ---
 
+<!-- fa-lint-ignore-next-line -->
 ## Pattern 9: User wants to preserve legitimate doubled letters (الله, موسسه, تردد)
 
 **Use:** normalize_persian with dictionary awareness.

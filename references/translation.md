@@ -50,7 +50,7 @@ default; if the user asks for Dari or Tajik, say so and follow their vocabulary 
 - **Kinship (P64).** *uncle, aunt, cousin* need a side: «عمو / دایی»، «عمه / خاله».
 - **«چرا» (P35)** answers a negative question with yes.
 - **Hedges keep their strength** (`lexicon.md`, hedge table): *suggests* is not *shows*.
-- **Officialese and AI shape** (`writing-style.md` Part 2): «است» not «می‌باشد», active not
+- **Officialese and AI shape** (`writing-style.md` Part 2): «است» not «می‌باشد», active not <!-- fa-lint-ignore -->
   «توسط», no «یک» on every noun (T19), no rule-of-three or «نه تنها … بلکه» habit, no em dash.
 
 ---
@@ -141,7 +141,7 @@ and match *this* speaker, not a generic one.
 ## P9 · "Ask if I could X": «اجازه خواستن» when the point is permission
 - EN: *Sometimes I asked Baba if I could sit with them*
 - ✓ گاهی از بابا اجازه می‌خواستم پیششان بنشینم
-- also fine: گاهی از بابا می‌پرسیدم می‌توانم پیششان بنشینم یا نه
+- also fine: گاهی از بابا می‌پرسیدم می‌توانم پیششان بنشینم یا نه <!-- fa-lint-ignore -->
 
 ## P10 · «خود» or the clitic for "their / his own"
 In formal written narration, «خود» can stand in for a clitic and read cleaner: «پیپ‌های خود»,
@@ -161,7 +161,7 @@ The native Persian frame, and it keeps the order of events.
 
 ## P13 · Stock exclamations and suggestion frames: use the Persian idiom
 - "Perfect timing" → ✓ چه به‌موقع! (not «زمان‌بندی عالی»)
-- "How about [doing X]?" (a suggestion) → ✓ موافقی…؟ / چطوره…؟ (not «نظرت چیست که…»)
+- "How about [doing X]?" (a suggestion) → ✓ موافقی…؟ / چطوره…؟ (not «نظرت چیست که…») <!-- fa-lint-ignore -->
 - "tell each other", in dialogue → ✓ به هم بگوییم. In written prose «به یکدیگر» is right too.
 
 ## P14 · Relative clauses: compress to set the scene, keep «که» when the clause moves
@@ -171,7 +171,7 @@ rule.
 - EN: *…at a lecture hall where a group of Bengali poets were giving a recital*
 - ✗ …در تالاری که گروهی از شاعران بنگالی در حال شعرخوانی بودند (stiff «در حال … بودن»)
 - ✓ …در سالن سخنرانی‌ای، هنگام شعرخوانی گروهی از شاعران بنگالی
-- also fine: …در سالن سخنرانی‌ای که گروهی از شاعران بنگالی آنجا شعر می‌خواندند
+- also fine: …در سالن سخنرانی‌ای که گروهی از شاعران بنگالی آنجا شعر می‌خواندند <!-- fa-lint-ignore -->
 
 ## P15 · English -ing participles → coordinate finite verbs
 "ran the water, **soaking** the knife": the second action follows the first, so Persian joins two
@@ -373,7 +373,7 @@ the same in the whole text.
 Officialese that translations inherit from older translated prose. `fa_lint.py --check
 --translationese` flags these.
 - «مورد استفاده قرار گرفت» → «استفاده شد»; «مورد بررسی قرار دادیم» → «بررسی کردیم»
-- «نمودن» → «کردن»; «گردید» → «شد»; «اقدام به ارسال نمود» → «فرستاد»
+- «نمودن» → «کردن»; «گردید» → «شد»; «اقدام به ارسال نمود» → «فرستاد» <!-- fa-lint-ignore -->
 - «بر روی» → «روی»; «به منظور» → «برای»; «در خصوص» → «درباره‌ی»
 
 ## P66 · English noun stacks: unpack from the right
@@ -407,42 +407,42 @@ P-numbers point to the rule.
 
 **1.**
 EN: There was a picture of my parents' wedding night, Baba dashing in his black suit and my mother a smiling young princess in white.
-FA: عکسی از شب عروسی پدر و مادرم بود. بابا با کت و شلوار مشکی‌اش خوش‌تیپ بود و مادرم در لباس سفید، شاهزاده‌خانمی جوان و لبخند بر لب.
+FA: عکسی از شب عروسی پدر و مادرم بود. بابا با کت و شلوار مشکی‌اش خوش‌تیپ بود و مادرم در لباس سفید، شاهزاده‌خانمی جوان و لبخند بر لب. <!-- fa-lint-ignore -->
 note: «شب» and "dashing" («خوش‌تیپ») are kept; the published text dropped both (P2, P59). Two sentences (P5); a verb carries "dashing" (P3).
 
 **2.**
 EN: Here was Baba and his best friend and business partner, Rahim Khan, standing outside our house, neither one smiling. I am a baby in that photograph and Baba is holding me, looking tired and grim.
-FA: در یکی از عکس‌ها بابا و بهترین دوست و شریک تجاری‌اش، رحیم‌خان، جلوی خانه‌مان ایستاده بودند و هیچ‌کدام لبخند نمی‌زدند. در آن عکس من نوزادم و بابا بغلم کرده؛ خسته و گرفته به نظر می‌رسد.
+FA: در یکی از عکس‌ها بابا و بهترین دوست و شریک تجاری‌اش، رحیم‌خان، جلوی خانه‌مان ایستاده بودند و هیچ‌کدام لبخند نمی‌زدند. در آن عکس من نوزادم و بابا بغلم کرده؛ خسته و گرفته به نظر می‌رسد. <!-- fa-lint-ignore -->
 note: two people take a plural verb; the run-on is split; the photo stays in the present, as in the source (P59). *business partner* → «شریک تجاری» (P4); *grim* → «گرفته» (P3, P4).
 
 **3.**
 EN: I'm in his arms, but it's Rahim Khan's pinky my fingers are curled around.
-FA: در بغلش هستم، اما انگشت‌هایم دور انگشت کوچک رحیم‌خان حلقه شده.
+FA: در بغلش هستم، اما انگشت‌هایم دور انگشت کوچک رحیم‌خان حلقه شده. <!-- fa-lint-ignore -->
 note: it-cleft → plain clause; «اما» keeps the contrast (P1). "pinky" → «انگشت کوچک».
 
 **4.**
 EN: Upstairs was my bedroom, Baba's room, and his study, also known as "the smoking room," which perpetually smelled of tobacco and cinnamon.
-FA: اتاق خواب من، اتاق بابا و اتاق کارش طبقهٔ بالا بود. به اتاق کار «اتاق دخانیات» هم می‌گفتند و همیشه بوی تنباکو و دارچین می‌داد.
+FA: اتاق خواب من، اتاق بابا و اتاق کارش طبقهٔ بالا بود. به اتاق کار «اتاق دخانیات» هم می‌گفتند و همیشه بوی تنباکو و دارچین می‌داد. <!-- fa-lint-ignore -->
 note: three rooms stay three (the published «اتاق خواب من و بابا» merged two); the long relative clause becomes its own sentence (P5, P6). "smoking room": «اتاق دخانیات» is the published, literary choice; «اتاق سیگار» is the everyday term (P7).
 
 **5.**
 EN: They stuffed their pipes (except Baba always called it "fattening the pipe") and discussed their favorite three topics: politics, business, soccer.
-FA: پیپ‌هایشان را پر می‌کردند (البته بابا همیشه به این کار می‌گفت «چاق کردن پیپ») و از سه موضوع محبوبشان حرف می‌زدند: سیاست، کسب‌وکار و فوتبال.
+FA: پیپ‌هایشان را پر می‌کردند (البته بابا همیشه به این کار می‌گفت «چاق کردن پیپ») و از سه موضوع محبوبشان حرف می‌زدند: سیاست، کسب‌وکار و فوتبال. <!-- fa-lint-ignore -->
 note: "fattening the pipe" is Hosseini's English gloss of the Persian idiom «چاق کردن» (as in «قلیان چاق کردن»), so it goes back to the idiom; the published «هموار کردن» means "to level". "always" is kept (P59); "business" → «کسب‌وکار» (P7); the clitic «شان» for "their" (P10).
 
 **6.**
 EN: "Go on, now," he'd say. "This is grown-ups' time. Why don't you go read one of those books of yours?"
-FA: … می‌گفت: «برو دیگه، یالا. الان وقت بزرگ‌ترهاست. چرا نمی‌ری یکی از اون کتاب‌هات رو بخونی؟»
+FA: … می‌گفت: «برو دیگه، یالا. الان وقت بزرگ‌ترهاست. چرا نمی‌ری یکی از اون کتاب‌هات رو بخونی؟» <!-- fa-lint-ignore -->
 note: casual register, spoken forms (P8). The published edition uses the gruffer «بزن بچاک»; pick by the speaker. «بزرگ‌ترها» is the ordinary word here; a famous book may have its own (P60).
 
 **7.**
 EN: The microwave had just beeped when the lights went out, and the music disappeared.
-FA: مایکروفر تازه بوق زده بود که برق رفت و موسیقی قطع شد.
+FA: مایکروفر تازه بوق زده بود که برق رفت و موسیقی قطع شد. <!-- fa-lint-ignore -->
 note: "had just X when Y" → «تازه … بود که» (P11); a power cut → «برق رفت» (P12).
 
 **8.**
 EN: "Perfect timing," Shoba said.
-FA: شُبا گفت: «چه به‌موقع!»
+FA: شُبا گفت: «چه به‌موقع!» <!-- fa-lint-ignore -->
 note: stock exclamation, not a calque (P13).
 
 **9.**
@@ -452,17 +452,17 @@ note: suggestion frame "how about…?" → «موافقی…؟»; «به هم» 
 
 **10.**
 EN: He thought back to their first meeting, four years earlier at a lecture hall in Cambridge, where a group of Bengali poets were giving a recital.
-FA: یاد اولین دیدارشان افتاد، چهار سال پیش در سالن سخنرانی‌ای در کمبریج، هنگام شعرخوانی گروهی از شاعران بنگالی.
+FA: یاد اولین دیدارشان افتاد، چهار سال پیش در سالن سخنرانی‌ای در کمبریج، هنگام شعرخوانی گروهی از شاعران بنگالی. <!-- fa-lint-ignore -->
 note: the relative clause "where … were giving a recital" is compressed to a noun phrase (P14). "lecture hall" → «سالن سخنرانی» (the published «سالن کنفرانس» is a conference room).
 
 **11.**
 EN: I left India in 1964 with a certificate in commerce and the equivalent, in those days, of ten dollars to my name.
-FA: سال ۱۹۶۴ با مدرکی در بازرگانی از هند رفتم و همهٔ دار و ندارم، به پول آن روزها، معادل ده دلار بود.
+FA: سال ۱۹۶۴ با مدرکی در بازرگانی از هند رفتم و همهٔ دار و ندارم، به پول آن روزها، معادل ده دلار بود. <!-- fa-lint-ignore -->
 note: "to my name" → «دار و ندار» (P37); Persian digits; the sentence lands on the number.
 
 **12.** (constructed)
 EN: "Isn't that the day India got its independence?" "Yes," said my father.
-FA: «مگر آن روز، روز استقلال هند نیست؟» پدرم گفت: «چرا، هست.»
+FA: «مگر آن روز، روز استقلال هند نیست؟» پدرم گفت: «چرا، هست.» <!-- fa-lint-ignore -->
 note: «چرا» affirms a negative question (P35).
 
 ---

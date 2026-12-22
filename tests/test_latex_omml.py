@@ -204,6 +204,27 @@ class TestLatexToOmml(unittest.TestCase):
         t_vals = [t.text for t in root.findall(f".//{{{M_NS}}}t") if t.text]
         self.assertEqual(t_vals.count("if "), 2, f"Expected trailing spaces preserved in both \\text groups: {t_vals}")
 
+    def test_postprocessor_keeps_tabs_and_breaks(self):
+        from scripts.latex_to_omml import W_NS, _convert_xml_part_math
+        src = (
+            f'<w:document xmlns:w="{W_NS}"><w:body>'
+            '<w:p><w:r><w:t>متن </w:t><w:tab/><w:t>$x$</w:t></w:r>'
+            '<w:r><w:t>مقدار $y$ است</w:t></w:r></w:p>'
+            '<w:p><w:r><w:t>$$a+b$$</w:t><w:br/><w:t>پایان</w:t></w:r></w:p>'
+            '</w:body></w:document>'
+        ).encode("utf-8")
+        out, count = _convert_xml_part_math(src)
+        self.assertEqual(count, 1)
+        root = ET.fromstring(out.decode("utf-8"))
+        self.assertEqual(len(root.findall(f".//{{{W_NS}}}tab")), 1)
+        self.assertEqual(len(root.findall(f".//{{{W_NS}}}br")), 1)
+        self.assertEqual(len(root.findall(f".//{{{M_NS}}}oMath")), 1)
+        # The paragraph with the break keeps its literal $$...$$ (not replaced
+        # by a paragraph-level equation that would lose the break).
+        texts = "".join(t.text or "" for t in root.findall(f".//{{{W_NS}}}t"))
+        self.assertIn("$$a+b$$", texts)
+        self.assertIn("پایان", texts)
+
 
 if __name__ == "__main__":
     unittest.main()

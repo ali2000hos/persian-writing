@@ -134,7 +134,7 @@ takeaway per reel.
 difference, result, warning, or exact number of points. No vagueness, no fear
 bait, no exaggeration, no withheld answer.
 
-**General path:** هوک → زمینه‌ی ضروری → آموزش یا پاسخ → محدودیت یا هشدار →
+**General path:** هوک → زمینه‌ی ضروری → آموزش یا پاسخ → محدودیت یا هشدار → <!-- fa-lint-ignore -->
 نتیجه → اقدام مرتبط در صورت نیاز.
 
 ### Carousel
@@ -172,7 +172,7 @@ bait, no exaggeration, no withheld answer.
 
 ### Stories
 
-- **Single frame:** one message — عنوان/پیام → توضیح کوتاه → اقدام یا لینک.
+- **Single frame:** one message — عنوان/پیام → توضیح کوتاه → اقدام یا لینک. <!-- fa-lint-ignore -->
   Understandable at a glance; not several paragraphs.
 - **Sequence:** frame 1 the subject or question, frame 2 the context, middle
   frames one point each, a limitation frame if needed, a final frame with the

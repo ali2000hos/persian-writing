@@ -82,18 +82,57 @@ def drop_files_section(text: str) -> str:
     return re.sub(r'\n## Files\n.*?(?=\n## |\Z)', '\n', text, flags=re.S)
 
 
-def rewire_paths(text: str) -> str:
-    """Point file references at the parts of this document instead."""
+_SCRIPT_RE = re.compile(
+    r'`?scripts/(persian_cleanup|fa_lint|verify_docx|verify_pdf|latex_to_omml|lookup|docx_rtl|'
+    r'iran_ids|install_fonts|download_fonts|build_universal)\.(py|sh)`?'
+)
+_SCRIPT_NOTE = (r'the \1 script (full package; chat-only AIs apply the equivalent rules manually)')
+_FENCE_RE = re.compile(r'^[ \t]*(?:>[ \t]*)*(`{3,}|~{3,})')
+
+
+def _rewrite_prose(text: str) -> str:
     for fname, title in PARTS:
         text = text.replace(f'`references/{fname}`', f'the «{title}» part below')
         text = text.replace(f'references/{fname}', f'the «{title}» part below')
         text = text.replace(f'`{fname}`', f'the «{title}» part')
     text = text.replace('`references/cleanup/paknevis-rules.md` + `usage-patterns.md`',
                         'the Orthography part (script docs ship with the full package)')
-    text = re.sub(r'`?scripts/(persian_cleanup|fa_lint|verify_docx|verify_pdf|latex_to_omml|lookup|docx_rtl|iran_ids|install_fonts|download_fonts|build_universal)\.(py|sh)`?',
-                  r'the \1 script (full package; chat-only AIs apply the equivalent rules manually)',
-                  text)
+    text = _SCRIPT_RE.sub(_SCRIPT_NOTE, text)
     return text
+
+
+def rewire_paths(text: str) -> str:
+    """Point file references at the parts of this document instead.
+
+    Fenced code blocks are command examples: rewriting a path inside them
+    produced lines like «python3 the persian_cleanup script (full package;
+    chat-only AIs apply the equivalent rules manually) --edit». Inline code is
+    rewritten only when the span is a bare path, never a command with flags.
+    """
+    out = []
+    fence = None
+    inline_re = re.compile(r'(`[^`\n]+`)')
+    for line in text.split('\n'):
+        m_fence = _FENCE_RE.match(line)
+        if fence is not None:
+            out.append(line)
+            if m_fence and m_fence.group(1)[0] == fence[0] and len(m_fence.group(1)) >= len(fence):
+                fence = None
+            continue
+        if m_fence:
+            fence = m_fence.group(1)
+            out.append(line)
+            continue
+        pieces = inline_re.split(line)
+        for i in range(0, len(pieces), 2):
+            pieces[i] = _rewrite_prose(pieces[i])
+        for i in range(1, len(pieces), 2):
+            span = pieces[i]
+            inner = span[1:-1]
+            if inner and not re.search(r'\s', inner):
+                pieces[i] = '`' + _rewrite_prose(inner) + '`'
+        out.append(''.join(pieces))
+    return '\n'.join(out)
 
 
 def main():
@@ -107,7 +146,13 @@ def main():
     for i, (fname, title) in enumerate(PARTS, 1):
         body = strip_frontmatter((ROOT / 'references' / fname).read_text(encoding='utf-8'))
         body = rewire_paths(body)
-        chunks.append(f'\n\n---\n\n# PART {i} — {title}\n\n' + body.strip() + '\n')
+        heading = f'# PART {i} — {title}'
+        if re.match(r'[A-Za-z]', title) and re.search(r'[\u0600-\u06ff]', title):
+            # English section title carrying Persian register names: a guide
+            # heading, not Persian prose. Mark it so the bundled linter's
+            # bidi-start check stays clean on the generated edition.
+            heading = '<!-- fa-lint-ignore-next-line -->\n' + heading
+        chunks.append(f'\n\n---\n\n{heading}\n\n' + body.strip() + '\n')
 
     OUT.write_text('\n'.join(chunks), encoding='utf-8')
     n_lines = OUT.read_text(encoding='utf-8').count('\n')

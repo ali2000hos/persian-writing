@@ -25,7 +25,9 @@ with a **Zero-Width Non-Joiner** (ZWNJ, U+200C), not a regular space.
 | `نمی دانم` | `نمی‌دانم` |
 
 The function inserts ZWNJ between `می`/`نمی` and the following verb stem
-when a regular space is present.
+when a regular space is present — **only if the joined form exists in the
+bundled 453K-word dictionary**. «می میلادی» stays apart while «می‌شود»
+joins; a guessed join would corrupt names and loanwords.
 
 ---
 
@@ -44,8 +46,10 @@ any separator** (not even ZWNJ).
 | `در یافت` | `دریافت` |
 | `وا گذاشت` | `واگذاشت` |
 
-The function joins a known preverb (`فرا`, `باز`, `در`, `بر`, `بی`, `وا`)
-to a known verb stem when separated by a space.
+The function joins only a whitelisted lexical pair (`فرا گرفتن`, `باز گشتن`,
+`وا گذاشتن`, `در یافتن` and their inflected stems). Ordinary syntax such as
+«در باز شد» or «کودک در را باز کرد» is never joined — that would change the
+meaning.
 
 ---
 
@@ -62,6 +66,12 @@ The comparative suffix `تر`, superlative `ترین`, and plural `ها` / `ها
 | `کتاب های` | `کتاب‌های` |
 | `کتاب هایی` | `کتاب‌هایی` |
 
+Suffixes are dictionary-gated and never attach to function words or bare
+numbers: «یک مان دارم» stays as written, «لباس تر» (wet clothes) is not
+treated as a comparative. The «تر و …» idiom family (`تر و تمیز`, `تر و تازه`
+…) is the only place a mistakenly joined `‌تر` is split back; «ارزان‌تر و
+مطمئن» stays joined.
+
 ---
 
 ## 4. ZWNJ for possessive enclitics — `fix_zwnj_possessives`
@@ -75,6 +85,8 @@ Possessive enclitics (`ام`, `ات`, `اش`, `مان`, `تان`, `شان`) atta
 | `خانه مان` | `خانه‌مان` |
 | `کتاب تان` | `کتاب‌تان` |
 | `دوست شان` | `دوست‌شان` |
+
+The host must be a content word: «من یک مان دارم» is not «یک‌مان».
 
 ---
 
@@ -117,6 +129,12 @@ English digits: `0123456789`
 | `,` | `،` | Comma |
 | `"..."` | `«...»` | Double quotes → guillemets (paired) |
 | `'...'` | `«...»` | Single quotes → guillemets (only at word boundary) |
+
+Conversion is context-aware: a mark is converted only when the nearest strong
+letter to its left is Persian, so English sentences and English quotations
+keep `, ; ?`. Straight quotes around Persian prose become «»; straight quotes
+around Latin text stay as typed. Inside `--edit`, quoted spans are frozen
+after quote normalisation, so their contents are never rewritten.
 
 Quote pairing: opens with `«`, closes with `»,` alternates correctly for
 multiple pairs in the same string.
@@ -197,13 +215,11 @@ newlines.
 
 ## 13. Spell-check — `spellcheck`
 
-Lightweight dictionary-assisted spell-checker:
-
-1. For each word not in the dictionary, apply a curated common-misspelling
-   table (fast path).
-2. If still not found, search the dictionary for the closest word within
-   Levenshtein distance 1.
-3. Replace if a close match is found; otherwise leave the word alone.
+Automatic replacement is limited to the curated common-misspelling table
+below; the function never guesses. Words outside the dictionary are returned
+as `(word, suggestion)` pairs by `spellcheck_suggestions()` and printed by the
+CLI for a human to accept — so `مؤلف`, `رأی`, `گُل` and digits are never
+silently changed.
 
 Curated common misspellings (subset):
 
@@ -213,9 +229,10 @@ Curated common misspellings (subset):
 | `انشاالله` | `ان‌شاءالله` |
 | `بهرحال` | `به‌هرحال` |
 
-For better coverage, replace the bundled mini-dictionary
-(`assets/persian_words.txt`, ~500 words) with the full 453K-word list from
-<https://github.com/shahind/Persian-Words-Database>.
+The bundled dictionary (`assets/persian_words.txt`) is the full 453K-word
+list from <https://github.com/shahind/Persian-Words-Database>; it gates ZWNJ
+joins and backs the spell-check suggestions. Pass a different set as
+`dictionary=` to override it.
 
 ---
 
@@ -224,8 +241,8 @@ For better coverage, replace the bundled mini-dictionary
 Applies all paknevis rules in order:
 
 1. `fix_arabic_chars`
-2. `convert_digits` (to=fa)
-3. `fix_persian_punctuation`
+2. `fix_digits_in_context` (Persian lines only; `.` between Persian digits → `٫`)
+3. `fix_persian_punctuation` (context-aware; digits `,` → `٬`)
 4. `fix_zwnj_verbs`
 5. `fix_zwnj_suffixes`
 6. `fix_zwnj_possessives`
@@ -236,7 +253,12 @@ Applies all paknevis rules in order:
 11. `fix_repeated_punctuation`
 12. `remove_extra_spaces`
 
-Optional: pass `do_spellcheck=True` to also run the spell-checker at the end.
+`--edit` (and `--preset editor`) run the above inside the shared protection
+layer (`scripts/fa_regions.py`): code spans and fences, math, URLs, IBAN/phone
+numbers, placeholders, versions, file names, table rows, list markers and
+quotations are frozen first, then restored verbatim. Optional:
+`--spellcheck` applies only the curated table and prints the rest as
+suggestions.
 
 ---
 

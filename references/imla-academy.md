@@ -9,6 +9,7 @@ pick one per document and keep it.
 Practical spelling reference: «فرهنگ املایی خط فارسی» (صادقی و زندی‌مقدم),
 recommended by CLDR alongside the Academy rules.
 
+<!-- fa-lint-ignore-next-line -->
 ## 1. Joined or separate (پیوسته‌نویسی و جدانویسی)
 
 <!-- fa-lint-ignore-start -->
@@ -136,4 +137,4 @@ single document.
 1. The user's or client's style sheet.
 2. An existing document being edited (keep its choices).
 3. The Academy دستور خط.
-4. This skill's defaults (ZWNJ ها, ه‌ی or هٔ consistently, آن‌ها).
+4. This skill's defaults (ZWNJ ها, ه‌ی or هٔ consistently, آن‌ها). <!-- fa-lint-ignore -->

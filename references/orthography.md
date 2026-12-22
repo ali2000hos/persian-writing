@@ -47,7 +47,7 @@ Required ZWNJ positions:
 *میشود (fully attached) is acceptable only in colloquial register (میشه);
 in formal text always می‌شود.
 
-Lexicalized exceptions stay solid: همکار، بهتر، کمتر، بیشتر، امروزه، آنها
+Lexicalized exceptions stay solid: همکار، بهتر، کمتر، بیشتر، امروزه، آنها <!-- fa-lint-ignore -->
 (آن‌ها also correct — pick one per document).
 
 ## 2. Persian characters, not Arabic
@@ -140,12 +140,13 @@ Tools: `persian_cleanup.py --edit` keeps every «» and the words inside, and
 turns straight "..." into «...». `--preset persian` is for NLP datasets and
 strips all punctuation, «» included: never run it on text meant for readers.
 
+<!-- fa-lint-ignore-next-line -->
 ## 5. Ezafe (کسره‌ی اضافه)
 
 The unwritten -e linking noun+modifier is usually implicit (کتابِ خوب → کتاب خوب).
 Write it explicitly only where the host word demands it:
-- After silent ه: خانه‌ی من / خانهٔ من
-- After ا and و: صدای بلند، عموی من (the ی is mandatory)
+- After silent ه: خانه‌ی من / خانهٔ من <!-- fa-lint-ignore -->
+- After ا and و: صدای بلند، عموی من (the ی is mandatory) <!-- fa-lint-ignore -->
 - Diacritic کسره (ِ) only for disambiguation in formal/educational text.
 
 ### 5.1 هکسره — the error Iranians mock most
@@ -182,7 +183,7 @@ nonsense, you need a kasre (and usually write nothing at all).
 <!-- fa-lint-ignore-end -->
 
 **Careful — these are NOT errors.** Many nouns simply end in ه, and they take a
-normal ezafe like any other word: خانه، نامه، برنامه، پروژه، مقاله، هفته، تجربه،
+normal ezafe like any other word: خانه، نامه، برنامه، پروژه، مقاله، هفته، تجربه، <!-- fa-lint-ignore -->
 شماره، بچه. «نامه شما رسید» and «پروژه‌ی شما» are both fine; nothing was swapped.
 
 **Register note:** the «ـه» clitic belongs to colloquial writing only. In formal
@@ -198,7 +199,7 @@ sounds the writer meant — and a wrong "fix" here changes the meaning.
 
 - Exactly one space between words; no double spaces (common AI artifact).
 - No space inside «گیومه» : «درست»، نه « غلط ».
-- Parentheses: بیرون فاصله، داخل نه (مثل این).
+- Parentheses: بیرون فاصله، داخل نه (مثل این). <!-- fa-lint-ignore -->
 - Latin↔Persian boundary: one space — «پلتفرم WordPress برای...».
 
 ## 7. Numbers as words
@@ -267,7 +268,7 @@ always natural Persian anyway, because Persian names a thing by its kind:
 
 <!-- fa-lint-ignore-end -->
 
-Useful leading words: ابزار، کتابخانه‌ی، فریم‌ورک، سرویس، دستور، فایل، نسخه‌ی،
+Useful leading words: ابزار، کتابخانه‌ی، فریم‌ورک، سرویس، دستور، فایل، نسخه‌ی، <!-- fa-lint-ignore -->
 شرکت، برند، زبان، افزونه‌ی، پلتفرم، سامانه‌ی، رابط. If the term has a common
 Persian form, prefer it (سئو، ایمیل، اینستاگرام) and keep the Latin in
 parentheses on first mention.
@@ -289,8 +290,12 @@ python3 scripts/persian_cleanup.py --edit --bidi --in text.md --out text.md
 
 `--bidi` puts an invisible RIGHT-TO-LEFT MARK (U+200F, RLM) at the start of only
 those lines and table cells, after any Markdown marker (`- `, `## `, `> `,
-`1. `). It skips code blocks and English lines, and running it twice changes
-nothing. `fa_lint.py --check` reports the lines that need it as `bidi-start`.
+`1. `). A line counts as Persian when at least a quarter of its letters are
+Persian — so «Kubernetes چیست؟» gets the mark even though it has more Latin
+letters, while an English sentence that merely quotes a Persian word stays
+untouched. It skips code blocks, inline code, URLs and placeholders. Running it
+twice changes nothing. `fa_lint.py --check` reports the lines that need it as
+`bidi-start`.
 
 It is opt-in, not part of `--edit`, because invisible characters have costs:
 they break exact-match search, and pasted into code or a filename they cause
@@ -343,3 +348,12 @@ there instead: HTML `dir="rtl"` plus `<bdi>` around Latin fragments
 (html-css.md), DOCX `<w:bidi/>` and `<w:rtl/>` (docx-pdf.md), PowerPoint
 `rtl="1"` (pptx.md), Excel `rightToLeft`. A correctly built document never
 needs RLM.
+
+**What the cleanup pass edits, and what it never touches.** `--edit` and
+`--preset editor` share one protection layer: fenced code, inline code, math,
+URLs, placeholders, identifiers, versions, file names, phone/IBAN numbers,
+table rows, Markdown list markers and quoted spans. Quotations are never
+edited, so an Arabic quote or a quoted command stays byte-for-byte identical;
+only the prose around it is normalised. Automatic spelling correction applies
+only to the curated misspelling table — everything else is printed as a
+suggestion for a human to accept, never silently rewritten.

@@ -71,10 +71,13 @@ class TestPersianCleanup(unittest.TestCase):
 
     def test_user_version_regression(self):
         """Standalone decimals in Persian prose must convert to Persian digits; named software and v-versions stay Latin."""
-        # Decimal in prose -> converted to Persian digits
-        self.assertEqual(edit_persian("قیمت 2.5 میلیون تومان است."), "قیمت ۲.۵ میلیون تومان است.")
-        self.assertEqual(edit_persian("رشد 42.8 درصدی"), "رشد ۴۲.۸ درصدی")
-        self.assertEqual(edit_persian("ضریب 3.5 برابری"), "ضریب ۳.۵ برابری")
+        # Decimal in prose -> Persian digits AND the Persian decimal separator
+        # «٫» (locale.md: never «.» between Persian digits).
+        self.assertEqual(edit_persian("قیمت 2.5 میلیون تومان است."), "قیمت ۲٫۵ میلیون تومان است.")
+        self.assertEqual(edit_persian("رشد 42.8 درصدی"), "رشد ۴۲٫۸ درصدی")
+        self.assertEqual(edit_persian("ضریب 3.5 برابری"), "ضریب ۳٫۵ برابری")
+        # A measured quantity with a unit keeps its Latin number and dot.
+        self.assertEqual(edit_persian("بیمار 1.5 mg دارو گرفت."), "بیمار 1.5 mg دارو گرفت.")
         # Named software versions and v-prefixed versions -> preserved as Latin
         self.assertIn("Python 3.11.4", edit_persian("نسخه Python 3.11.4 منتشر شد."))
         self.assertIn("Ubuntu 22.04", edit_persian("سیستم عامل Ubuntu 22.04 LTS"))

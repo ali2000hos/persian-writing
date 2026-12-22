@@ -14,7 +14,7 @@
 AI output in Persian has two chronic failures: prose that screams «متن هوش
 مصنوعی» (می‌باشد، لازم به ذکر است، rule-of-three triads, em dashes) and
 documents that betray the text (left-aligned "RTL", broken نیم‌فاصله, Arabic
-ي/ك, orphan headings, DejaVu fallback glyphs). This skill fixes both, in one
+ي/ك, orphan headings, DejaVu fallback glyphs). This skill fixes both, in one <!-- fa-lint-ignore -->
 package, for any AI that can read Markdown.
 
 ## What it does
@@ -34,12 +34,12 @@ package, for any AI that can read Markdown.
 | **Iranian forms** | کد ملی، شبا، کارت، موبایل، کد پستی، پلاک: rules, `iran_ids.py` validators, field copy and error messages |
 | **App UI** | React/Tailwind logical classes, LTR inputs in RTL forms, UI glossary, dialogs and empty/error states |
 | **Market copy** | Claims check (no invented price, stock, urgency or reviews), payment/OTP/delivery microcopy |
-| **De-AI-ing (humanizer-fa)** | 20 Persian AI-tell patterns with before/after fixes، مکانیزم زیربنایی، و گزارش ریتم جمله |
+| **De-AI-ing (humanizer-fa)** | 20 Persian AI-tell patterns with before/after fixes، مکانیزم زیربنایی، و گزارش ریتم جمله <!-- fa-lint-ignore --> |
 | **Orthography** | نیم‌فاصله (ZWNJ)، ی/ک فارسی، اعداد فارسی، «گیومه»، کسره‌ی اضافه، **هکسره** |
 | **Cleanup toolkit** | paknevis + davat merged: `--edit`, `--preset persian`, spell-check against a 453K-word frequency dictionary — zero dependencies |
 | **RTL documents** | Word/docx (START-not-RIGHT, `bidi`, `cs` fonts, ready-made `docx_rtl.py` helpers), pagination (keepNext, cantSplit, no blank pages), PDF verification (incl. reversed/unshaped letter detection against the source text), PowerPoint, HTML/CSS/email, Excel (`rightToLeft`), images (PIL raqm) |
 | **Academic** | نگارش علمی: structure, citations without fabrication, formulas/stats LTR |
-| **Content craft** | POV discipline، آموزش vs تبلیغ، الگوهای بدنه، وفاداری به منبع |
+| **Content craft** | POV discipline، آموزش vs تبلیغ، الگوهای بدنه، وفاداری به منبع <!-- fa-lint-ignore --> |
 | **Social channels** | تلگرام و اینستاگرام: قالب، هوک، کاروسل، ریلز، استوری، کپشن، بازطراحی |
 | **SEO + copywriting** | Search intent, Persian keyword variants, E-E-A-T, doorway-page warning, PAS/AIDA, CTA per register, «قیمت همیشه با تومان» |
 | **Fonts** | Vazirmatn (5 weights) + Lalezar bundled (SIL OFL); catalog & pairings for 8 families |
@@ -74,7 +74,7 @@ as knowledge (GPTs / Projects / Gems) — the whole skill in one self-contained 
 
 **No AI at all (plain CLI):**
 ```bash
-python3 scripts/persian_cleanup.py --edit --spellcheck draft.txt   # fix + spell-check
+python3 scripts/persian_cleanup.py --edit --spellcheck --in draft.txt --out draft.txt  # fix + spell-check
 python3 scripts/fa_lint.py --check draft.txt                       # lint report
 python3 scripts/latex_to_omml.py --docx out.docx                   # LaTeX → Word OMML math
 python3 scripts/verify_docx.py out.docx --fix --sanitize            # DOCX RTL + integrity
@@ -112,6 +112,19 @@ After editing SKILL.md or references, regenerate the single-file edition:
 
 ## Version history
 
+- **1.10.0** — Content-safety hardening. Shared protection module
+  (`scripts/fa_regions.py`) freezes code, math, URLs, placeholders, versions,
+  identifiers, table rows, list markers and quotations before any edit;
+  `--preset editor` uses the same pass. ZWNJ joins are dictionary-gated,
+  compound verbs are whitelisted, punctuation is language-aware, and
+  spell-check applies only the curated table (other candidates are
+  suggestions). Linter adds checks for invisible characters, bidi controls,
+  doubled ZWNJ, decimal separators, Persian list markers and attached «می».
+  DOCX/PDF verifiers catch disabled bidi, prefix/external relationships,
+  font-embedding columns, blank last pages and source-text substitutions;
+  LaTeX→OMML preserves tabs and breaks; the universal edition keeps command
+  examples intact. Corrected HTML/CSS RTL guidance (`:dir()`, portals,
+  `overflow-wrap`, `list-style-type: persian`).
 - **1.9.1** — Preserve IPv4 endpoints and positional placeholders during Persian
   editing. Restore nested Markdown spans correctly and clarify how to edit
   structured localization files.

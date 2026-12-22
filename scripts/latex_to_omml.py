@@ -1149,13 +1149,23 @@ def _convert_xml_part_math(xml_bytes: bytes, persian_font: str = "Vazirmatn") ->
     w_r_tag = f"{{{W_NS}}}r"
     w_rPr_tag = f"{{{W_NS}}}rPr"
     w_t_tag = f"{{{W_NS}}}t"
+    w_tab_tag = f"{{{W_NS}}}tab"
+    w_br_tag = f"{{{W_NS}}}br"
+    w_cr_tag = f"{{{W_NS}}}cr"
     w_bidi_tag = f"{{{W_NS}}}bidi"
     w_jc_tag = f"{{{W_NS}}}jc"
+    _NON_TEXT = (w_tab_tag, w_br_tag, w_cr_tag)
 
     for p in list(root.iter(w_p_tag)):
         children = list(p)
-        # Gather full paragraph text when it consists solely of runs (and optional pPr)
+        # Gather full paragraph text when it consists solely of plain runs (and
+        # optional pPr). A run carrying <w:tab/>, <w:br/> or <w:cr/> must keep
+        # it: replacing the paragraph with one equation would drop that content.
         only_runs = all(c.tag in (w_pPr_tag, w_r_tag) for c in children)
+        if only_runs and any(
+            c.tag in _NON_TEXT for r in children if r.tag == w_r_tag for c in r
+        ):
+            only_runs = False
         if only_runs:
             full_text = "".join(
                 (t.text or "")
@@ -1204,7 +1214,12 @@ def _convert_xml_part_math(xml_bytes: bytes, persian_font: str = "Vazirmatn") ->
                 idx += 1
                 continue
             t_els = child.findall(w_t_tag)
-            if len(t_els) != 1 or not t_els[0].text:
+            # Split only a run whose entire content is one text node. A run
+            # that also holds <w:tab/>, <w:br/>, <w:cr/>, a drawing, etc. is
+            # left alone: rebuilding it from rPr + text would silently drop
+            # that sibling content.
+            content = [c for c in child if c.tag != w_rPr_tag]
+            if len(content) != 1 or content[0].tag != w_t_tag or not t_els[0].text:
                 idx += 1
                 continue
             run_text = t_els[0].text

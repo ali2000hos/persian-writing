@@ -49,13 +49,31 @@ def font_report(pdf, expected):
     """Return (errors, warnings) about embedded fonts."""
     errs, warns, rows = [], [], []
     if shutil.which('pdffonts'):
-        out = subprocess.run(['pdffonts', pdf], capture_output=True, text=True).stdout
-        for line in out.splitlines()[2:]:
-            if line.strip():
-                rows.append(line)
+        r = subprocess.run(['pdffonts', pdf], capture_output=True, text=True)
+        if r.returncode != 0:
+            warns.append('pdffonts failed: ' + ((r.stderr or '').strip().splitlines() or ['unknown error'])[-1])
+            return errs, warns
+        out_lines = r.stdout.splitlines()
+        # Columns are fixed-width and font names may contain spaces, so take
+        # the column spans from the header instead of guessing byte offsets.
+        header = out_lines[0] if out_lines else ''
+        spans = {}
+        for col in ('name', 'type', 'encoding', 'emb', 'sub', 'uni', 'object ID'):
+            idx = header.find(col)
+            if idx >= 0:
+                spans[col] = idx
+        for line in out_lines[2:]:
+            if not line.strip():
+                continue
+            rows.append(line)
         for line in rows:
-            name = line.split()[0]
-            emb = ' yes ' in line[45:60] or re.search(r'\byes\b', line)
+            if 'emb' in spans and 'type' in spans:
+                name = line[:spans['type']].strip()
+                emb_field = line[spans['emb']:spans.get('sub', spans['emb'] + 4)].strip()
+                emb = emb_field.lower().startswith('yes')
+            else:
+                name = line.split()[0]
+                emb = bool(re.search(r'\byes\b', line))
             if not emb:
                 errs.append(f'font not embedded: {name}')
             base = name.split('+')[-1].lower()
@@ -188,6 +206,17 @@ def compare_with_source(pdf_lines, src_lines):
         found = d is not None or any(v in pdf_all for v in variants(key)) or \
             max(cover(v, all_grams) for v in variants(key)) >= 0.5 or \
             bool(fa and max(cover(v, pdf_grams) for v in variants(fa)) >= 0.5)
+        if found:
+            # Fuzzy matching can accept a line whose number changed
+            # (۱۰۰ → ۹۰۰) or that lost a short word (نشد): check every token.
+            for tok in re.findall(r"[A-Za-z0-9\u0600-\u06ff]+", line):
+                b = basic(tok)
+                if not b:
+                    continue
+                if (b.isdigit() and len(b) >= 2) or len(b) >= 3:
+                    if not any(v in pdf_all for v in variants(b)):
+                        found = False
+                        break
         if not found:
             missing.append(line)
     if pdf_rev >= src_rev:
@@ -235,10 +264,10 @@ def main():
     for i, page in enumerate(pages, 1):
         lines = [l.strip() for l in page.split('\n') if l.strip()]
         content = [l for l in lines if not re.fullmatch(r'[\d۰-۹]+', l)]
-        if len(content) < args.min_lines and i not in allow_empty and i < len(pages):
+        if len(content) < args.min_lines and i not in allow_empty:
             warnings.append(f'page {i}: only {len(content)} content lines — blank page or orphan? (visual/divider pages are OK — verify)')
 
-    for m in re.finditer(r'\b(undefined|NaN)\b', full, re.I):
+    for m in re.finditer(r'\b(undefined|NaN|null)\b', full, re.I):
         errors.append(f'template leak: "{m.group(0)}" in text')
 
     arabic = re.findall(r'[يكة٠-٩]', full)

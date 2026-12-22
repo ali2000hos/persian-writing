@@ -37,7 +37,16 @@ body {
   letter-spacing: 0;        /* NEVER track Persian — it breaks letter joins */
 }
 h1, h2, h3 { line-height: 1.5; font-weight: 700; }  /* real weights, no faux bold */
+
+/* Long URLs, identifiers and Latin tokens overflow narrow RTL cards/columns. */
+.prose, .card { overflow-wrap: anywhere; }
+.flex-child { min-width: 0; }  /* let flex/grid children actually shrink */
 ```
+
+A 367px-wide unbreakable token overflows a 320px container unless
+`overflow-wrap: anywhere` (or `overflow-wrap: break-word` plus `min-width: 0`
+on flex/grid children) is set. Apply it to any prose block that may contain
+URLs, code identifiers or long English names.
 
 Display headings: `font-family: "Lalezar"` — one display face per page, max.
 
@@ -67,7 +76,14 @@ Keep inputs like phone/URL fields `dir="ltr"` with `text-align: start`.
 - Flex/grid auto-mirror under `dir=rtl` — write `flex-direction: row` and let
   the browser flip it. Don't write `row-reverse` to "fix" RTL; that double-flips.
 - Icons with direction (arrows, chevrons, back buttons): mirror with
-  `[dir="rtl"] .icon-arrow { transform: scaleX(-1); }`. Symmetric icons stay.
+  `.icon-arrow:dir(rtl) { transform: scaleX(-1); }`. `:dir(rtl)` matches the
+  element's own direction, so an icon inside a nested `<section lang="en"
+  dir="ltr">` stays unflipped. Avoid `[dir="rtl"] .icon-arrow`: it matches
+  every descendant of the RTL root, including icons in nested LTR/English
+  sections. Symmetric icons stay. (Tailwind's `rtl:` variant compiles to
+  `:where([dir=rtl], [dir=rtl] *)`, so it has the same descendant leak —
+  for icons or components that can sit inside an LTR island, use a plain
+  `:dir(rtl)` rule or key off the component's own `dir`.)
 - Shadows/border-radius asymmetries: use logical values or mirror per-dir.
 - Carousels/sliders: reverse advance direction; "next" points left in RTL.
 
@@ -76,8 +92,10 @@ Keep inputs like phone/URL fields `dir="ltr"` with `text-align: start`.
 ```css
 ul, ol { padding-inline-start: 1.5em; }   /* not padding-left */
 ```
-Ordered lists: browsers render Latin digits by default; for Persian numbering
-use `list-style: arabic-indic` (`list-style-type: persian` where supported) or
+Ordered lists: browsers render Latin digits by default. Use
+`list-style-type: persian` — Chromium renders Persian digits (۴۵۶) for it.
+Do **not** use `arabic-indic` for Persian: it renders Arabic-Indic digits
+(٤٥٦), the wrong numeral set for Persian. Where `persian` is unsupported, <!-- fa-lint-ignore -->
 generate markers manually with Persian digits.
 
 Tables under `dir=rtl` mirror automatically: first `<th>` renders rightmost. ✓
@@ -106,6 +124,11 @@ dir="rtl"` once on `<html>`, then:
 - Numeric table columns: `tabular-nums`, aligned to the start like the rest of
   the table; convert digits at the display layer, keep Latin digits in values,
   JSON and URLs.
+- Dialogs, drawers, menus and tooltips rendered in a **portal** outside the
+  app's RTL subtree (directly under `<body>`) do not inherit the app's
+  direction: they inherit `lang="en" dir="ltr"` from `<html>` and render
+  left-to-right. Set `dir="rtl" lang="fa"` on the portal root itself (or
+  render the portal inside the RTL subtree) and re-apply logical classes there.
 - Drawers and sheets open from the start (right) edge; enter animations move
   from the start edge.
 - iOS zooms on focus below 16px: Persian inputs need at least 16px anyway.
@@ -154,12 +177,14 @@ p { orphans: 2; widows: 2; }                   /* no lonely lines */
 
 ## Pre-delivery checklist
 
-1. `<html dir="rtl" lang="fa">` present.
+1. `<html dir="rtl" lang="fa">` present; portals/dialogs outside it carry their own `dir`/`lang`.
 2. No physical left/right properties that fight RTL (grep for `margin-left`,
    `text-align: left`, `padding-right` and justify each hit).
-3. `letter-spacing` nowhere on Persian text.
-4. Latin fragments wrapped in `<bdi>`/`dir="ltr"`.
-5. Persian digits in prose; `persian_cleanup.py --edit` + `fa_lint.py --check`
-   on the text content.
+3. `letter-spacing` nowhere on Persian text; `overflow-wrap: anywhere` on prose
+   that can contain long URLs or identifiers.
+4. Latin fragments wrapped in `<bdi>`/`dir="ltr"`; directional icons use
+   `:dir(rtl)`, not `[dir="rtl"] .icon`.
+5. Persian digits in prose; `list-style-type: persian` for ordered lists;
+   `persian_cleanup.py --edit` + `fa_lint.py --check` on the text content.
 6. Fonts load (DevTools → Network, or pdffonts on the exported PDF).
 7. If printed/PDF: break rules applied, then verify_pdf.py.

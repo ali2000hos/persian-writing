@@ -9,10 +9,10 @@ patterns make a paper feel machine-written, and reviewers notice.
 ## 1. Two genre families — decide first
 
 **Journal/thesis format (ساختارمند):** section names are conventional and
-expected — چکیده، مقدمه، پیشینه پژوهش، روش، یافته‌ها، بحث و نتیجه‌گیری، منابع.
+expected — چکیده، مقدمه، پیشینه پژوهش، روش، یافته‌ها، بحث و نتیجه‌گیری، منابع. <!-- fa-lint-ignore -->
 Do NOT invent creative headings here; the convention IS the genre.
 
-**Essay/report format (تحلیل، گزارش، مطالعه موردی):** descriptive headings
+**Essay/report format (تحلیل، گزارش، مطالعه موردی):** descriptive headings <!-- fa-lint-ignore -->
 that preview content beat generic labels:
 - Instead of «مقدمه» → «داکر و تغییر معنای استقرار نرم‌افزار»
 - Instead of «نتیجه‌گیری» → «آنچه از مهاجرت پایگاه‌داده بدون توقف آموختیم»
@@ -41,7 +41,7 @@ What it is NOT (these stay banned even in the most formal paper):
 
 ## 3. AI tells specific to academic text
 
-**A1. Mechanical enumeration.** اولاً... ثانیاً... در نهایت / نخست... دوم...
+**A1. Mechanical enumeration.** اولاً... ثانیاً... در نهایت / نخست... دوم... <!-- fa-lint-ignore -->
 سرانجام as paragraph skeletons. Real papers connect by content: the result of
 one paragraph raises the question the next answers.
 
@@ -75,7 +75,7 @@ alternating with فراگیری ماشینی and ماشین لرنینگ) and re
 cycling reads as AI *and* confuses reviewers.
 
 **A7. Instruction residue.** Phrases that show the text was produced in answer
-to a request: «طبق درخواست»، «بر اساس توضیحات شما»، «در ادامه‌ی خواسته‌ی
+to a request: «طبق درخواست»، «بر اساس توضیحات شما»، «در ادامه‌ی خواسته‌ی <!-- fa-lint-ignore -->
 شما»، «مطابق دستور ارائه‌شده». They are leftovers of a conversation, not part
 of a thesis, and they go. «همان‌طور که گفته شد» is fine only when it points to
 an earlier section of the same text. Whether AI assistance must be declared is
@@ -278,6 +278,7 @@ writing; vary them because the content varies, not by a word-count formula.
 is genuinely ambiguous without it (کُرد / کَرد) or in a direct quotation that
 has one. ZWNJ is not optional: می‌شود، پژوهش‌ها.
 
+<!-- fa-lint-ignore-next-line -->
 ## 7.4 Coursework: تمرین، گزارش آزمایش، پیش‌گزارش، پروژه‌ی درسی
 
 University coursework is academic writing with a house style on top. (Adapted
@@ -348,10 +349,10 @@ Guillemets «» are the standard Persian quotation mark. Replace them only if th
 **✅ Scholarly Persian:**
 > کاربرد یادگیری ماشین در تشخیص پزشکی از سامانه‌های قاعده‌محور آغاز شد و با
 > ظهور شبکه‌های عمیق پس از ۲۰۱۲ مسیر تازه‌ای یافت. نقطه‌ی عطف، کار Esteva و
-> همکاران (2017) بود که با آموزش شبکه‌ای پیچشی بر ۱۲۹٬۴۵۰ تصویر بالینی، به
+> همکاران (2017) بود که با آموزش شبکه‌ای پیچشی بر ۱۲۹٬۴۵۰ تصویر بالینی، به <!-- fa-lint-ignore -->
 > دقتی هم‌سنگ ۲۱ متخصص پوست رسید. پژوهش‌های بعدی همین الگو را به حوزه‌های
 > دیگر بردند؛ اما هرچه دامنه گسترده‌تر شد، مسئله‌ی تعمیم‌پذیری پررنگ‌تر شد:
-> Liu و همکاران (2020) نشان دادند عملکرد مدل روی داده‌ی بیمارستان‌هایی جز
+> Liu و همکاران (2020) نشان دادند عملکرد مدل روی داده‌ی بیمارستان‌هایی جز <!-- fa-lint-ignore -->
 > منبعِ آموزش، ۱۵ تا ۲۰ درصد افت می‌کند. همین شکاف، انگیزه‌ی اصلی پژوهش
 > حاضر است.
 

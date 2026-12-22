@@ -37,7 +37,7 @@ Supporting rules:
   starts impersonal, finishing it with «ما» makes the reader re-parse it.
 - **«شما باید» only for a real obligation with a real consequence.** Otherwise
   it sounds bossy for no reason. «باید» earns its place when skipping the step
-  breaks something: «پیش از حذف، باید نسخه‌ی پشتیبان بگیرید؛ این عمل
+  breaks something: «پیش از حذف، باید نسخه‌ی پشتیبان بگیرید؛ این عمل <!-- fa-lint-ignore -->
   برگشت‌پذیر نیست.»
 - A neutral explanation is not "cold". It is exactly what makes the reader
   trust the later paragraph where you do speak as the organization.

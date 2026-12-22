@@ -16,7 +16,7 @@ number, or any signal about which Persian-speaking audience it serves.
 
 | Item | Persian text rule |
 |---|---|
-| Digits | ۰۱۲۳۴۵۶۷۸۹ (U+06F0–U+06F9). Never Arabic-Indic ٠١٢٣٤٥٦٧٨٩. |
+| Digits | ۰۱۲۳۴۵۶۷۸۹ (U+06F0–U+06F9). Never Arabic-Indic ٠١٢٣٤٥٦٧٨٩. <!-- fa-lint-ignore --> |
 | Thousands separator | «٬» (U+066C) in typeset documents; many Iranian sites use «,» between Persian digits and readers accept it. Pick one per document. |
 | Decimal separator | «٫» (U+066B). Never «.» between Persian digits. |
 | Percent | «٪» after the number, no space: ۵۰٪. Spelled out in prose: «پنجاه درصد». |
@@ -29,7 +29,7 @@ number, or any signal about which Persian-speaking audience it serves.
 ## 3. Currency
 
 - Iranian prices are written in **تومان** (the everyday unit) or **ریال**
-  (official, banking, contracts). 1 تومان = 10 ریال. State the unit every
+  (official, banking, contracts). 1 تومان = 10 ریال. State the unit every <!-- fa-lint-ignore -->
   time; a bare number is ambiguous.
 - Never convert or guess an exchange rate. Use the figure the user gave.
 - Large amounts: «۸۵ میلیون تومان», not «۸۵۰۰۰۰۰۰ تومان», in prose.
@@ -40,7 +40,7 @@ number, or any signal about which Persian-speaking audience it serves.
 
 - Iran uses the **Solar Hijri (شمسی/جلالی)** calendar. The year in
   December 2026 is ۱۴۰۵. Never present a Gregorian year as the Iranian year.
-- Month names: فروردین، اردیبهشت، خرداد، تیر، مرداد، شهریور، مهر، آبان،
+- Month names: فروردین، اردیبهشت، خرداد، تیر، مرداد، شهریور، مهر، آبان، <!-- fa-lint-ignore -->
   آذر، دی، بهمن، اسفند.
 - Written form in prose: «۲۹ آذر ۱۴۰۵». Numeric form: «۱۴۰۵/۰۹/۲۹»
   (year/month/day order; keep the string in one piece, and check it in the
@@ -72,7 +72,7 @@ number, or any signal about which Persian-speaking audience it serves.
   formats «۲۹ آذر ۱۴۰۵» for display (add `-nu-latn` for Latin digits), but
   gives no year/month/day numbers for arithmetic, grids or validation; use a
   converter library for those. In Python, a library such as `jdatetime`.
-- **Month lengths:** months 1–6 have 31 days, 7–11 have 30, اسفند has 29
+- **Month lengths:** months 1–6 have 31 days, 7–11 have 30, اسفند has 29 <!-- fa-lint-ignore -->
   (30 in a leap year). The year starts at Nowruz, 20 or 21 March.
 - **Date pickers and weekly views** start on شنبه; the previous-month arrow
   points right and the next-month arrow points left. Accept typed dates in
@@ -81,7 +81,7 @@ number, or any signal about which Persian-speaking audience it serves.
   زمستان; most companies' fiscal year is the Jalali year (ask before assuming
   otherwise).
 - **Holidays:** a few are fixed in the Jalali calendar (1–4 and 12–13
-  فروردین, 14–15 خرداد, 22 بهمن, 29 اسفند), but most are religious and follow
+  فروردین, 14–15 خرداد, 22 بهمن, 29 اسفند), but most are religious and follow <!-- fa-lint-ignore -->
   the lunar calendar, moving about 11 days earlier each year, and depend on
   moon sighting. Never hard-code a holiday list from memory: load it from an
   official calendar the user provides, and mark computed lunar dates as

@@ -18,7 +18,7 @@ the register BEFORE writing, using the procedure below — never by feel.
 | نامه اداری / letter to an organization or authority | **Formal-اداری** | Formal + letter conventions (honorifics, opener/closer — see below) |
 | Blog post, newsletter, product update, LinkedIn | **Semi-formal** | Written forms + warm voice، direct address، occasional colloquial word |
 | Instagram, Telegram, chat replies, friendly email, story captions | **Colloquial written** (محاوره‌نویسی) | میشه، می‌خوام، رو، particles، fillers |
-| Paper, thesis, university report, مقاله/پایان‌نامه | **Academic** (نگارش علمی) | Measured, hedged, passive OK, zero تعارف — full guide: `academic.md` |
+| Paper, thesis, university report, مقاله/پایان‌نامه | **Academic** (نگارش علمی) | Measured, hedged, passive OK, zero تعارف — full guide: `academic.md` <!-- fa-lint-ignore --> |
 
 ### The detection procedure (apply in this order)
 
@@ -41,7 +41,7 @@ the register BEFORE writing, using the procedure below — never by feel.
 6. **No signal at all → formal-but-human.** It's the safe default in Persian
    professional contexts; casual by mistake is worse than formal by mistake.
 
-Cues that flip toward casual: کپشن، استوری، پست اینستا، توییت، پیام دوستانه،
+Cues that flip toward casual: کپشن، استوری، پست اینستا، توییت، پیام دوستانه، <!-- fa-lint-ignore -->
 گروه دوستان، فان. Cues that flip toward formal: مشتری، سازمان، اداره، مدیر،
 قرارداد، رسمی، مناقصه، دانشگاه، استاد، مقام.
 
@@ -52,7 +52,7 @@ the register:
 
 - **Structure:** موضوع (one line) ← گیرنده با سمت ← «با سلام و احترام؛» ←
   body (short, one request per letter) ← closing formula ← نام، سمت، تاریخ.
-- **Honorifics:** جناب آقای / سرکار خانم + [دکتر/مهندس] + surname;
+- **Honorifics:** جناب آقای / سرکار خانم + [دکتر/مهندس] + surname; <!-- fa-lint-ignore -->
   «مدیریت محترم ...»، «ریاست محترم ...». Never تو، never first names.
 - **Openers:** «با سلام و احترام؛» or «احتراماً، به استحضار می‌رساند...» —
   one احتراماً maximum; stacking ceremony reads as parody.
@@ -64,7 +64,7 @@ the register:
 
 ### Invoices, contracts, terms
 
-- Invoice columns: «شرح»، «تعداد»، «مبلغ واحد»، «جمع»، «تخفیف»، «مالیات بر
+- Invoice columns: «شرح»، «تعداد»، «مبلغ واحد»، «جمع»، «تخفیف»، «مالیات بر <!-- fa-lint-ignore -->
   ارزش افزوده»، «مبلغ قابل پرداخت». State the currency once for the whole
   document («همه‌ی مبالغ به تومان است») and never mix تومان and ریال.
 - Amounts that bind (contracts, cheques, invoices) also appear in words:
@@ -82,7 +82,7 @@ the register:
 Formal Persian does NOT mean bureaucratic Persian. The models default to اداری
 ceremony; real professional writing is closer to a smart person talking carefully:
 
-- **است، شد، کرد** — never می‌باشد، گردید، به عمل آورد. The می‌باشد register is
+- **است، شد، کرد** — never می‌باشد، گردید، به عمل آورد. The می‌باشد register is <!-- fa-lint-ignore -->
   a government-office fossil; in a proposal it reads as either lazy or machine.
 - Short sentences. One idea per sentence. Persian tolerates long chains of
   که-clauses; readers don't.
@@ -97,7 +97,7 @@ ceremony; real professional writing is closer to a smart person talking carefull
 unprofessional to exactly the client you're trying to win. In proposals,
 contracts, invoices, official letters and reports, these do NOT belong:
 
-- Colloquial idioms: «جور بودن» (→ مناسب بودن/هم‌راستا بودن)، «ردیفه/حله»،
+- Colloquial idioms: «جور بودن» (→ مناسب بودن/هم‌راستا بودن)، «ردیفه/حله»، <!-- fa-lint-ignore -->
   «رهایتان نمی‌کنیم» (→ همراهتان می‌مانیم)، «نه آخر کار» (→ و به پایان پروژه
   موکول نمی‌شود)، «پیش خودتان می‌ماند» (→ در اختیار خودتان باقی می‌ماند)
 - Spoken sentence shapes: «همین هفته یک جلسه بگذاریم» → «پیشنهاد می‌کنیم همین
@@ -122,14 +122,14 @@ usually means light inside a product, full in a feed. Sound shifts like ان →
 ون (خونه، نون) belong to full colloquial only, and never touch proper nouns or
 abstract words (ایران، زبان، سازمان stay as they are).
 
-- **Verb forms:** است → ـه (خوبه)، می‌خواهم → می‌خوام، می‌روم → میرم،
-  می‌شود → میشه، بگذار → بذار
+- **Verb forms:** است → ـه (خوبه)، می‌خواهم → می‌خوام، می‌روم → میرم، <!-- fa-lint-ignore -->
+  می‌شود → میشه، بگذار → بذار <!-- fa-lint-ignore -->
 - **را → رو** (after the object): «اون فایل رو فرستادم»
 - **آن/این → اون/این**، آن‌ها → اونا
 - **Particles that carry the music:** دیگه (already/come on)، که (emphasis:
-  «گفتم که»)، ها (attention: «بیا ها»)، مگه (surprise: «مگه میشه؟»)، خب، اصلاً
+  «گفتم که»)، ها (attention: «بیا ها»)، مگه (surprise: «مگه میشه؟»)، خب، اصلاً <!-- fa-lint-ignore -->
 - **Fillers where a person would breathe:** راستش، یعنی، حالا، بعدش، چیز
-- **Reactions:** جدی؟ واقعاً؟ وای! عجب! دمت گرم! آفرین! خخخ/هاهاها in chat
+- **Reactions:** جدی؟ واقعاً؟ وای! عجب! دمت گرم! آفرین! خخخ/هاهاها in chat <!-- fa-lint-ignore -->
 - **Expressive vocabulary, not safe vocabulary:** خوب → عالی، خفن، توپ؛
   بد → افتضاح، گند زد؛ خیلی → کلی، یه عالمه
 - **تو vs شما:** تو for friends/peers/followers spoken to as one person;
@@ -154,7 +154,7 @@ user or their brief actually provides. Never invent stats, years of experience,
 client counts, partner names, or hashtags — an invented «۹۷٪ رضایت» or a brand
 hashtag the user never asked for damages trust more than a plain sentence. No
 facts available? Write generic-but-concrete claims and tell the user which
-blanks to fill. The full discipline — separating واقعیت from نظر, پیش‌بینی and
+blanks to fill. The full discipline — separating واقعیت from نظر, پیش‌بینی and <!-- fa-lint-ignore -->
 ادعا, and what to do with contradictory sources — is in content-structures.md §3.
 
 Point of view is a separate axis from register, and an easy one to get wrong:
@@ -170,17 +170,17 @@ every one; rewrite, don't delete — keep the meaning, lose the tell. Watch for
 **clusters**: one «همچنین» is fine; همچنین + می‌باشد + «در دنیای امروز» is a confession.
 
 ### T1. می‌باشد disease (copula inflation)
-The single loudest tell. Also: به شمار می‌رود، محسوب می‌شود، به حساب می‌آید،
-قرار دارد (for است), گردیده است.
+The single loudest tell. Also: به شمار می‌رود، محسوب می‌شود، به حساب می‌آید، <!-- fa-lint-ignore -->
+قرار دارد (for است), گردیده است. <!-- fa-lint-ignore -->
 
 > ❌ وردپرس یکی از محبوب‌ترین سیستم‌های مدیریت محتوا می‌باشد و ابزاری قدرتمند محسوب می‌شود.
-> ✅ وردپرس محبوب‌ترین سیستم مدیریت محتواست — قدرتش هم دقیقاً از همین‌جا می‌آید.
+> ✅ وردپرس محبوب‌ترین سیستم مدیریت محتواست — قدرتش هم دقیقاً از همین‌جا می‌آید. <!-- fa-lint-ignore -->
 
 ### T2. Ceremonial filler announcements
 لازم به ذکر است که، شایان ذکر است، قابل توجه است که، همان‌طور که می‌دانید،
 باید خاطرنشان کرد. Cut the announcement; say the thing.
 
-> ❌ لازم به ذکر است که پشتیبانی به صورت ۲۴ ساعته ارائه می‌گردد.
+> ❌ لازم به ذکر است که پشتیبانی به صورت ۲۴ ساعته ارائه می‌گردد. <!-- fa-lint-ignore -->
 > ✅ پشتیبانی ۲۴ ساعته است.
 
 ### T3. Significance inflation
@@ -189,10 +189,10 @@ The single loudest tell. Also: به شمار می‌رود، محسوب می‌�
 with the concrete claim.
 
 > ❌ سئو نقش بسزایی در موفقیت کسب‌وکار شما ایفا می‌کند.
-> ✅ اگر در نتایج گوگل دیده نشوید، مشتری هم ندارید — سئو یعنی همین.
+> ✅ اگر در نتایج گوگل دیده نشوید، مشتری هم ندارید — سئو یعنی همین. <!-- fa-lint-ignore -->
 
 ### T4. Generic openers and closers
-Openers: در دنیای امروز، در عصر دیجیتال، امروزه با پیشرفت تکنولوژی، با گسترش
+Openers: در دنیای امروز، در عصر دیجیتال، امروزه با پیشرفت تکنولوژی، با گسترش <!-- fa-lint-ignore -->
 روزافزون اینترنت. Closers: در نهایت می‌توان گفت، به طور کلی، آینده‌ای روشن در
 انتظار. Start with the actual point; end with a concrete fact or next step.
 
@@ -258,7 +258,7 @@ a sentence, put it in «گیومه» (orthography.md §4.1), not in bold.
 ### T17. Sycophantic chat residue
 سؤال بسیار خوبی است!، البته!، خوشحال می‌شوم کمک کنم، امیدوارم مفید بوده باشد —
 chatbot correspondence pasted into content. Delete on sight.
-Same for instruction echoes: طبق درخواست، بر اساس توضیحات شما، مطابق دستور
+Same for instruction echoes: طبق درخواست، بر اساس توضیحات شما، مطابق دستور <!-- fa-lint-ignore -->
 ارائه‌شده — the text answers a prompt nobody else can see.
 
 ### T18. Universal tells (from the English humanizer — they transfer)
@@ -302,7 +302,7 @@ tell is the habit.
 - **Poetry and literary prose** play by their own rules — سعدی gets to use
   constructions a proposal can't. Don't "humanize" quoted poetry, آیات, titles,
   or proper names. Never edit inside quotations.
-- **Loanwords are normal.** Iranians say آپدیت، پیج، استوری، دیجیتال مارکتینگ.
+- **Loanwords are normal.** Iranians say آپدیت، پیج، استوری، دیجیتال مارکتینگ. <!-- fa-lint-ignore -->
   Forcing pure-Persian coinages (تارنما for سایت) sounds weirder than the loan.
 - **One همچنین, one خیلی, one exclamation** — isolated instances mean nothing.
   Look for clusters.
@@ -394,7 +394,7 @@ this skill does the first.
 
 ## Part 4: Signs of human Persian (preserve these)
 
-Specific numbers and names (پنج‌شنبه ساعت ۴، پروژه‌ی آقای کریمی). Mixed feelings
+Specific numbers and names (پنج‌شنبه ساعت ۴، پروژه‌ی آقای کریمی). Mixed feelings <!-- fa-lint-ignore -->
 («راستش هنوز مطمئن نیستم»). Asides in parentheses. Uneven sentence lengths.
 A joke that only lands in Persian. Era-bound slang. If a draft has these,
 protect them through the rewrite.
@@ -405,7 +405,7 @@ protect them through the rewrite.
 2. Draft.
 3. Audit against T1–T18 and orthography (`orthography.md`; fix with
    `scripts/persian_cleanup.py --edit`, then lint with `scripts/fa_lint.py --check`).
-4. Ask: «اگه یه ایرانی اینو ببینه، اسکرین‌شات می‌گیره بنویسه "متن هوش مصنوعی"؟»
+4. Ask: «اگه یه ایرانی اینو ببینه، اسکرین‌شات می‌گیره بنویسه "متن هوش مصنوعی"؟» <!-- fa-lint-ignore -->
    Name the remaining tells honestly.
 5. Rewrite into the final. Deliver only the final unless asked for the audit.
 
@@ -417,12 +417,12 @@ throughout — see the warmth-trap list above)
 > در دنیای امروز، داشتن وب‌سایت از اهمیت ویژه‌ای برخوردار می‌باشد. وب‌سایت نه
 > تنها ویترین کسب‌وکار شما محسوب می‌شود، بلکه نقش بسزایی در جذب مشتریان جدید
 > ایفا می‌کند. لازم به ذکر است که تیم ما با تجربه‌ای بی‌نظیر، خدماتی سریع،
-> باکیفیت و مقرون‌به‌صرفه ارائه می‌دهد — از طراحی گرفته تا سئو و پشتیبانی.
+> باکیفیت و مقرون‌به‌صرفه ارائه می‌دهد — از طراحی گرفته تا سئو و پشتیبانی. <!-- fa-lint-ignore -->
 > در نهایت می‌توان گفت انتخاب ما، انتخابی هوشمندانه است.
 
 **After:**
 > مشتری قبل از این‌که به شما زنگ بزند، اسمتان را گوگل می‌کند. اگر چیزی پیدا
-> نکند — یا بدتر، سایتی پیدا کند که در موبایل به‌هم‌ریخته است — سراغ رقیبتان
+> نکند — یا بدتر، سایتی پیدا کند که در موبایل به‌هم‌ریخته است — سراغ رقیبتان <!-- fa-lint-ignore -->
 > می‌رود. کار ما همین است: سایتی که پیدا می‌شود و اعتماد می‌سازد. طراحی و سئو
 > را ما انجام می‌دهیم؛ بعد از تحویل هم رهایتان نمی‌کنیم. نمونه‌کارها را ببینید
 > و اگر سؤالی بود، همین امروز جواب می‌دهیم.

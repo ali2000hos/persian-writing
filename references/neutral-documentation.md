@@ -18,7 +18,7 @@ they disagree this file says so.
 
 | Layer | Rule |
 |---|---|
-| Verbs | full written forms: می‌شود، می‌توانید، است. Never میشه/می‌تونید |
+| Verbs | full written forms: می‌شود، می‌توانید، است. Never میشه/می‌تونید <!-- fa-lint-ignore --> |
 | Copula | «است/هست»، never «می‌باشد» |
 | Address | second person plural, carried by the verb. «فایل را ذخیره کنید»، not «شما باید فایل را ذخیره کنید» |
 | Imperative | polite plural imperative (کنید، بزنید، انتخاب کنید). In UI buttons use the bare infinitive/noun: «ذخیره»، «لغو»، «ادامه» |

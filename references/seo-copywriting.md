@@ -28,12 +28,12 @@ FAQ — never as a stuffed list):
 
 - **ZWNJ variants:** وب‌سایت / وبسایت / وب سایت — searchers rarely type ZWNJ.
   Write the correct form; variants appear naturally in quotes/FAQ phrasing.
-- **Loan vs Persian term:** سئو/SEO، دیجیتال مارکتینگ/بازاریابی دیجیتال —
+- **Loan vs Persian term:** سئو/SEO، دیجیتال مارکتینگ/بازاریابی دیجیتال — <!-- fa-lint-ignore -->
   use the dominant form as primary, mention the other once early.
-- **Digit scripts:** آیفون ۱۳ and آیفون 13 are different strings to a search
+- **Digit scripts:** آیفون ۱۳ and آیفون 13 are different strings to a search <!-- fa-lint-ignore -->
   engine; prices get searched with Latin digits. Keep prose digits Persian
   (orthography rule); let structured data / attributes carry Latin forms.
-- **Spelling variants:** طهران/تهران era is gone, but ی/ي contamination from
+- **Spelling variants:** طهران/تهران era is gone, but ی/ي contamination from <!-- fa-lint-ignore -->
   copy-paste still splits queries — publish only Persian ی/ک (the cleanup
   script guarantees this).
 - Mine real variants from Search Console queries when the user has access;
@@ -112,7 +112,7 @@ Check these when you build or audit the page:
 
 **PAS (درد ← تشدید ← راه‌حل)** — the workhorse:
 > مشتری اسمتان را گوگل می‌کند و چیزی پیدا نمی‌کند. (درد)
-> رقیبتان را اما پیدا می‌کند — با سایتی که ساعت ۲ شب هم سفارش می‌گیرد. (تشدید)
+> رقیبتان را اما پیدا می‌کند — با سایتی که ساعت ۲ شب هم سفارش می‌گیرد. (تشدید) <!-- fa-lint-ignore -->
 > سایت فروشگاهی شما در ۴۵ روز آماده می‌شود؛ از طراحی تا اولین سفارش. (راه‌حل)
 
 **AIDA** for longer landing pages: hook → مزیت‌های ملموس → اثبات → CTA.
@@ -170,7 +170,7 @@ One primary CTA per artifact; repeat it, don't multiply it.
 2. زیرتیتر — how, in one sentence
 3. ۳ مزیت — concrete, feature→benefit translated
 4. اثبات — real نمونه‌کار / real numbers / real testimonial (with permission)
-5. رفع اعتراض — سوالات متداول: قیمت، زمان، پشتیبانی، «اگر راضی نبودم؟»
+5. رفع اعتراض — سوالات متداول: قیمت، زمان، پشتیبانی، «اگر راضی نبودم؟» <!-- fa-lint-ignore -->
 6. CTA — repeated after each scroll-depth section, same verb each time
 
 ## Part C: Content quality standards (E-E-A-T for Persian sites)
@@ -179,7 +179,7 @@ Google evaluates experience/expertise/authoritativeness/trust on competitive
 queries across the board — and its AI-content detection improves every update.
 The writing-side signals, Persian-adapted:
 
-- **Named authors with real bios** (نویسنده با نام، تخصص و عکس). Anonymous
+- **Named authors with real bios** (نویسنده با نام، تخصص و عکس). Anonymous <!-- fa-lint-ignore -->
   «تیم محتوا» posts rank worse and read worse. If the user has no author
   program, say so and suggest one.
 - **First-hand evidence:** original screenshots, real numbers from real
@@ -193,8 +193,8 @@ The writing-side signals, Persian-adapted:
   E-E-A-T intervention.
 
 **Word-count floors by page type** (floors, not targets — depth follows intent):
-homepage ~500، صفحه‌ی خدمات ~800، پست بلاگ ~1500، صفحه‌ی محصول ~400،
-لندینگ ~600، سوالات متداول ~800. Below these, pages read thin to users and
+homepage ~500، صفحه‌ی خدمات ~800، پست بلاگ ~1500، صفحه‌ی محصول ~400، <!-- fa-lint-ignore -->
+لندینگ ~600، سوالات متداول ~800. Below these, pages read thin to users and <!-- fa-lint-ignore -->
 crawlers alike; padding above them with fluff is equally fatal.
 
 **The doorway-page trap — the classic Iranian agency mistake:** mass-produced

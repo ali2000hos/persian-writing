@@ -1,3 +1,4 @@
+<!-- fa-lint-ignore-next-line -->
 # Three named styles: خودمونی، معمولی، رسمی
 
 Users often name the style they want («خودمونی بنویس»، «رسمی‌ترش کن»). This
@@ -18,7 +19,7 @@ new default: when no style is named, register detection decides.
    change it.
 3. Otherwise → the detection procedure in `writing-style.md` Part 1.
 4. If the user asks for خودمونی but the text is plainly official and goes to
-   a third party (نامه اداری، قرارداد، مقاله‌ی علمی، پایان‌نامه، فاکتور), ask
+   a third party (نامه اداری، قرارداد، مقاله‌ی علمی، پایان‌نامه، فاکتور), ask <!-- fa-lint-ignore -->
    once, in one short line: «این متن رسمیه؛ با سبک رسمی بنویسم یا خودمونی؟».
 
 Hold one style for the whole text. Mixing «را» and «رو», or «می‌شود» and

@@ -37,13 +37,31 @@ Exit code: 0 = clean, 1 = issues found (check) / unfixable issues remain (fix).
 import argparse, os, re, sys, unicodedata
 
 try:
-    from scripts.persian_cleanup import protect_regions, restore_regions, needs_rlm, is_rtl_dominant, _LINE_PREFIX
+    from scripts.fa_regions import (
+        protect_regions, restore_regions, is_machine_token, split_table_cells,
+    )
+    from scripts.persian_cleanup import (
+        needs_rlm, is_rtl_dominant, _LINE_PREFIX, load_dictionary,
+        fix_zwnj_verbs,
+    )
 except ImportError:
     try:
-        from persian_cleanup import protect_regions, restore_regions, needs_rlm, is_rtl_dominant, _LINE_PREFIX
+        from fa_regions import (
+            protect_regions, restore_regions, is_machine_token, split_table_cells,
+        )
+        from persian_cleanup import (
+            needs_rlm, is_rtl_dominant, _LINE_PREFIX, load_dictionary,
+        fix_zwnj_verbs,
+        )
     except ImportError:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-        from persian_cleanup import protect_regions, restore_regions, needs_rlm, is_rtl_dominant, _LINE_PREFIX
+        from fa_regions import (
+            protect_regions, restore_regions, is_machine_token, split_table_cells,
+        )
+        from persian_cleanup import (
+            needs_rlm, is_rtl_dominant, _LINE_PREFIX, load_dictionary,
+        fix_zwnj_verbs,
+        )
 
 PERSIAN = r'؀-ۿ‌'
 FA_LETTER = r'[ء-غف-ئپچژکگیة]'
@@ -183,8 +201,9 @@ def fix_safe(text):
     # Arabic characters → Persian
     for a, p in ARABIC_MAP.items():
         text = text.replace(a, p)
-    # می / نمی + following Persian word  →  ZWNJ
-    text = re.sub(r'\b(ن?می) (?=' + FA_LETTER + ')', r'\1' + ZWNJ, text)
+    # می / نمی + following Persian word  →  ZWNJ, dictionary-gated so
+    # «می میلادی» stays two words and only real verbs like «می شود» join.
+    text = fix_zwnj_verbs(text)
     # plural ها / های / هایی after a Persian word (space → ZWNJ)
     text = re.sub(r'(' + FA_LETTER + r') (ها(?:ی|یی)?)(?![' + PERSIAN.strip('[]') + r'])',
                   r'\1' + ZWNJ + r'\2', text)
@@ -201,7 +220,7 @@ def fix_safe(text):
     # The space must belong to a WORD, not to Markdown structure: a bullet
     # «- ! ...», a table cell «| ؟ |» or an indent are separators, and gluing
     # the mark to them («-!») silently breaks the document's structure.
-    text = re.sub(r'(?<=[\w)\]»"\'])[ \t]+([،؛؟!])', r'\1', text)
+    text = re.sub(r'(?<=' + FA_LETTER + r')[ \t]+([،؛؟!])', r'\1', text)
     text = re.sub(r'([،؛])(?=' + FA_LETTER + r')', r'\1 ', text)
     # double spaces (not at line start = keep markdown indents)
     text = re.sub(r'(?<=\S)  +(?=\S)', ' ', text)
@@ -238,12 +257,9 @@ def _skip_token(tok):
     appear glued to Markdown punctuation or inside a table cell, so match it
     anywhere in the token rather than as the whole token.
     """
-    if _CODEPOINT.search(tok):
+    if is_machine_token(tok):
         return True
-    if '§' in tok:          # section references: §5.5, §9
-        return True
-    return bool(re.search(r'https?://|www\.|@|[/\\]|\.[a-z]{2,}|`', tok)
-                or re.fullmatch(r'\+?\d+(\.\d+)+[.,;،]?', tok))   # versions like 6.5
+    return bool(_CODEPOINT.search(tok) or '§' in tok)
 
 def fix_digits(text):
     """ASCII digits → Persian on Persian lines, skipping protected tokens."""
@@ -266,6 +282,7 @@ TANVIN_FA = {'گاهاً': 'گاهی', 'گاها': 'گاهی', 'دوماً': 'د
              'سوماً': 'سوم اینکه / ثالثاً', 'ناچاراً': 'به‌ناچار', 'زباناً': 'به زبان',
              'تلفناً': 'تلفنی', 'خواهشاً': 'خواهش می‌کنم'}
 
+IGNORE_LINE = '<!-- fa-lint-ignore -->'
 IGNORE_NEXT = '<!-- fa-lint-ignore-next-line -->'
 IGNORE_START = '<!-- fa-lint-ignore-start -->'
 IGNORE_END = '<!-- fa-lint-ignore-end -->'
@@ -281,7 +298,8 @@ def _lint_ignored_lines(text):
     Two forms, because this skill's docs are largely Wrong/Right tables and
     marking every row one at a time buries the content in directives:
 
-        <!-- fa-lint-ignore-next-line -->     one line
+        <!-- fa-lint-ignore -->                  this line
+        <!-- fa-lint-ignore-next-line -->     the next line
         <!-- fa-lint-ignore-start -->  …  <!-- fa-lint-ignore-end -->
     """
     lines = text.split('\n')
@@ -293,6 +311,8 @@ def _lint_ignored_lines(text):
         elif IGNORE_END in line:
             in_block = False
         elif in_block:
+            ignored.add(i + 1)
+        elif IGNORE_LINE in line:
             ignored.add(i + 1)
         elif IGNORE_NEXT in line and i + 1 < len(lines):
             ignored.add(i + 2)
@@ -319,6 +339,11 @@ def _is_fa_word(word):
     """A word written in Persian script and not part of a Latin token."""
     return bool(word) and bool(re.search(FA_LETTER, word)) and not re.search(r'[A-Za-z]', word)
 
+def _is_pure_fa_word(word):
+    """A whitespace token that is a Persian word once light punctuation is trimmed."""
+    core = word.strip('.,;:!?()[]{}«»"\'،؛؟…')
+    return bool(core) and bool(re.fullmatch(r'[\u0600-\u06ff\u200c]+', core))
+
 def _is_fa_dominant(line):
     """True when the line is Persian prose rather than English quoting Persian."""
     fa = len(re.findall(FA_LETTER, line))
@@ -336,12 +361,40 @@ RA_RE = re.compile(r'(?<![\u0600-\u06FF])را(?![\u0600-\u06FF])')
 RO_RE = re.compile(r'(?<![\u0600-\u06FF])رو(?![\u0600-\u06FF])')
 
 
-def check_remaining(text):
-    ignored = _lint_ignored_lines(text)
-    # bidi-start only matters in a Persian document. In an English guide that
-    # quotes Persian (like this skill's own references), an English-led line
-    # is SUPPOSED to render left-to-right.
-    fa_document = is_rtl_dominant(text)
+_WORD_CACHE = None
+_ATTACHED_MI_GENERIC = re.compile(r'^(ن?می)([\u0600-\u06ff]{2,})$')
+
+
+def _fa_words():
+    global _WORD_CACHE
+    if _WORD_CACHE is None:
+        try:
+            _WORD_CACHE = load_dictionary()
+        except Exception:
+            _WORD_CACHE = set()
+    return _WORD_CACHE
+
+
+def _attached_mi_words(line):
+    """Words like «میشود» whose dictionary form is «می‌شود»."""
+    words = _fa_words()
+    out = []
+    for tok in line.split():
+        core = tok.strip('.,;:!?()[]{}«»"\'،؛؟…')
+        m = _ATTACHED_MI_GENERIC.match(core)
+        if not m:
+            continue
+        prefix, rest = m.groups()
+        if words and prefix + ZWNJ + rest in words:
+            out.append(core)
+    return out
+
+
+def check_remaining(text, ignored=None):
+    # Directives live in HTML comments, which the protection mask hides, so
+    # the caller passes the line numbers computed from the unmasked document.
+    if ignored is None:
+        ignored = _lint_ignored_lines(text)
     for i, line in enumerate(text.split('\n'), 1):
         if i in ignored:
             continue
@@ -349,13 +402,52 @@ def check_remaining(text):
             continue
         # Paragraph direction: renderers take it from the FIRST strong letter,
         # so a Persian line that opens with a Latin word displays left-to-right.
-        segments = line.split('|') if line.lstrip().startswith('|') else \
-            [line[len(_LINE_PREFIX.match(line).group(1)):]]
-        if fa_document and any(needs_rlm(seg) for seg in segments):
+        # needs_rlm() is per-line and ignores placeholders, so an English guide
+        # that quotes Persian (like this skill's own references) stays quiet
+        # while a Persian paragraph led by a Latin term is still reported.
+        if line.lstrip().startswith('|'):
+            segments = split_table_cells(line)
+        else:
+            segments = [line[len(_LINE_PREFIX.match(line).group(1)):]]
+        if any(needs_rlm(seg) for seg in segments):
             record('bidi-start', i, line,
                    'Persian line starts with a Latin word → renders LTR in chat/GitHub/'
                    'Telegram. Start with a Persian word («کتابخانه‌ی React…»), or '
                    'run persian_cleanup.py --bidi for plain-text output')
+        fa_line = _is_fa_dominant(line)
+        # Invisible and bidi-control characters: a doubled ZWNJ, a zero-width
+        # space, a BOM in the middle of a file or an explicit override mark
+        # break words or silently flip direction, and none of them is visible
+        # to the person editing the text.
+        if ZWNJ + ZWNJ in line:
+            record('doubled-zwnj', i, line, 'two ZWNJ in a row: one is enough')
+        if '\u200b' in line:
+            record('invisible-char', i, line,
+                   'ZWSP U+200B: replace with ZWNJ (\u200c) or a space')
+        if '\ufeff' in line and i > 1:
+            record('invisible-char', i, line, 'BOM U+FEFF inside the file: remove it')
+        bidi_ctrl = re.search(r'[\u202a-\u202e\u2066-\u2069]', line)
+        if bidi_ctrl:
+            record('bidi-control', i, line,
+                   f'bidi control U+{ord(bidi_ctrl.group(0)):04X}: remove it and fix '
+                   f'word order / use ZWNJ or RLM instead')
+        # ASCII «.» between Persian digits: Persian uses the decimal separator
+        # «٫» (U+066B), and a dot renders the number as LTR Latin digits.
+        if re.search(r'(?<=[۰-۹])\.(?=[۰-۹])', line):
+            record('decimal-separator', i, line,
+                   'Persian decimal separator is «٫» (U+066B), not «.»')
+        # A Persian-digit ordered-list marker is not a Markdown list marker:
+        # the renderer stops seeing the list.
+        if re.match(r'^[ \t]*[۰-۹]+[.)][ \t]', line):
+            record('persian-list-marker', i, line,
+                   'ordered-list markers must stay Latin digits (1. 2. …)')
+        # Attached می: «میشود» → «می‌شود». Dictionary-gated so only real words
+        # are reported; the fixed list is the fallback when no dictionary exists.
+        if STYLE != 'khodemooni' and fa_line:
+            generic = _attached_mi_words(line)
+            for word in generic:
+                record('attached-mi', i, line,
+                       f'{word}: formal register needs می{ZWNJ}{word[2:]}')
         # Dashes are flagged only INSIDE Persian prose. In a bilingual document
         # an em dash usually joins a term to its gloss («ZWNJ, نیم‌فاصله») or
         # sits in an English sentence that happens to quote one Persian word;
@@ -364,43 +456,45 @@ def check_remaining(text):
         for ch, name in [('\u2014', 'em dash'), ('–', 'en dash')]:
             for m in re.finditer(re.escape(ch), line):
                 left, right = _neighbours(line, m.start())
-                if _is_fa_word(left) and _is_fa_word(right):
+                if fa_line and _is_fa_word(left) and _is_fa_word(right):
                     record('dash', i, line, f'{name}: replace with «،»/«؛»/() or restructure')
                     break
-        if TATWEEL_RE.search(line):
+        if fa_line and TATWEEL_RE.search(line):
             record('tatweel', i, line, 'کشیده (ـ) inside a word: remove it (fake bold/justify)')
         if TRANSLATIONESE:
             for rx, msg in TRANSLATIONESE_RULES:
                 if rx.search(line):
                     record('translationese', i, line, msg)
-        if 'ة' in line:
+        if fa_line and 'ة' in line:
             record('arabic-teh', i, line, 'ة: use ه/هٔ unless quoting Arabic')
         if STYLE in ('mamooli', 'rasmi'):
             if RO_RE.search(line):
                 record('style', i, line, 'رو in معمولی/رسمی style → را (or check: رو = روی/face)')
         elif STYLE == 'khodemooni' and RA_RE.search(line):
             record('style', i, line, 'را in خودمونی style → رو (or pass --style mamooli/rasmi)')
-        for m in (ATTACHED_MI.finditer(line) if STYLE != 'khodemooni' else ()):
-            record('attached-mi', i, line, f'{m.group(0)}: formal register needs می‌{m.group(0)[2:]}')
+        if STYLE != 'khodemooni' and fa_line and not _fa_words():
+            for m in ATTACHED_MI.finditer(line):
+                record('attached-mi', i, line,
+                       f'{m.group(0)}: formal register needs می{ZWNJ}{m.group(0)[2:]}')
         scratch = line
-        for bad in sorted(TANVIN_FA, key=len, reverse=True):
+        for bad in (sorted(TANVIN_FA, key=len, reverse=True) if fa_line else ()):
             if bad in scratch:
                 record('fake-tanvin', i, line, f'{bad} → {TANVIN_FA[bad]}')
                 scratch = scratch.replace(bad, '')
-        for bare, correct in TANVIN_NEEDED.items():
+        for bare, correct in (TANVIN_NEEDED.items() if fa_line else ()):
             if re.search(FA_B_L + bare + FA_B_R, line):
                 record('missing-tanvin', i, line, f'{bare} → {correct}')
-        if re.search(r'!{2,}', line):
+        if fa_line and re.search(r'!{2,}', line):
             record('multi-bang', i, line, 'one ! maximum')
-        for m in re.finditer(r'\b(می‌گردد|می‌گردند|گردید(?:ه است)?|گردیدند)\b', line):
+        for m in (re.finditer(r'\b(می‌گردد|می‌گردند|گردید(?:ه است)?|گردیدند)\b', line) if fa_line else ()):
             record('bureaucratic-verb', i, line,
                    f'{m.group(0)}: fossil register, use می‌شود/شد (unless گردیدن = چرخیدن)')
-        for hit, fix, tier in find_hekasre(line):
+        for hit, fix, tier in (find_hekasre(line) if fa_line else ()):
             conf = 'likely' if tier == 'A' else 'possible'
             record('hekasre', i, line,
                    f'«{hit}» → «{fix}» ({conf} هکسره: ezafe kasre written as ـه)')
         # reverse هکسره: explicit kasre where the «است» clitic belongs
-        for m in re.finditer(r'([آ-ی]{2,})ِ\s*(?=[.!؟\n]|$)', line):
+        for m in (re.finditer(r'([آ-ی]{2,})ِ\s*(?=[.!؟\n]|$)', line) if fa_line else ()):
             record('hekasre', i, line,
                    f'«{m.group(0).strip()}» ends a clause with a kasre, predicate «است» '
                    f'is written «{m.group(1)}ه» (خوبه), not with ـِ')
@@ -409,38 +503,49 @@ def check_remaining(text):
         # comma. End of line still counts («چطوری?» is the classic case) but
         # only on a Persian line, or every English sentence that happens to
         # close on a quoted Persian word gets flagged.
-        fa_line = _is_fa_dominant(line)
         for m in re.finditer(r'[,;?]', line):
+            # Directly attached to a Persian letter: «چطوری?», «کتاب,». A mark
+            # after a closing quote/bracket in an English sentence that quotes
+            # Persian terms is English punctuation, not a Persian fault.
+            attached = m.start() > 0 and bool(re.match(FA_LETTER, line[m.start() - 1]))
             left, right = _neighbours(line, m.start())
-            if _is_fa_word(left) and (_is_fa_word(right) or (right == '' and fa_line)):
+            if attached and fa_line and (_is_fa_word(right) or right == ''):
                 record('latin-punct', i, line, 'Latin ,;? in Persian context → ، ؛ ؟')
                 break
-        for a in ARABIC_MAP:
+        for a in (ARABIC_MAP if fa_line else ()):
             if a in line:
                 record('arabic-char', i, line, f'{a} → {ARABIC_MAP[a]}')
-        if re.search(r'\b(ن?می) ' + FA_LETTER, line):
+        if fa_line and re.search(r'\b(ن?می) ' + FA_LETTER, line):
             record('zwnj-mi', i, line, 'می + space → می + ZWNJ (نیم‌فاصله)')
-        if re.search(r'(' + FA_LETTER + r') ها\b', line):
+        if fa_line and re.search(r'(' + FA_LETTER + r') ها\b', line):
             record('zwnj-ha', i, line, 'plural ها: use ZWNJ (کتاب‌ها), ignore if emphasis particle')
-        if re.search(r'(' + FA_LETTER + r'{2,}) ترین\b', line):
+        if fa_line and re.search(r'(' + FA_LETTER + r'{2,}) ترین\b', line):
             record('zwnj-tar', i, line, 'comparative ترین: use ZWNJ (بزرگ‌ترین)')
-        for m in re.finditer(r'(' + FA_LETTER + r'{2,})\s+تر\b', line):
+        for m in (re.finditer(r'(' + FA_LETTER + r'{2,})\s+تر\b', line) if fa_line else ()):
             tail = line[m.end():m.end() + 40]
             if tail.startswith(" و ") and not _is_coord_comparative(tail):
                 continue
             record('zwnj-tar', i, line, 'comparative تر: use ZWNJ (بزرگ‌تر)')
             break
-        if re.search(r'"[^"\n]*' + FA_LETTER, line):
+        if fa_line and any(re.search(FA_LETTER, q) for q in re.findall(r'"[^"\n]*"', line)):
             record('quotes', i, line, 'straight quotes around Persian → «گیومه»')
         # ASCII digits touching Persian words (not urls/emails/versions/code).
         # Markdown heading and list numbering is document structure, not prose:
         # «## 1. عنوان» is numbered by the renderer, and Persian digits there
         # break ordered-list parsing.
-        digit_line = re.sub(r'^\s{0,3}#{1,6}\s+\d+[.)]\s+', '', line)
+        digit_line = re.sub(r'^\s{0,3}#{1,6}\s+\d+(?:\.\d+)*[.)]?\s+', '', line)
         digit_line = re.sub(r'^\s*\d+[.)]\s+', '', digit_line)
-        for tok in digit_line.split():
-            if (re.search(r'[0-9]', tok) and re.search(FA_LETTER, line)
+        words = digit_line.split()
+        for wi, tok in enumerate(words):
+            if not (re.search(r'[0-9]', tok) and re.search(FA_LETTER, line)
                     and not _skip_token(tok)):
+                continue
+            # Only a number used in Persian syntax: adjacent to a Persian word
+            # («عدد 12.5 است»). A Latin number in an English cell or gloss
+            # («10 digits», «weights 10…2») in a bilingual guide is English.
+            left = words[wi - 1] if wi > 0 else ''
+            right = words[wi + 1] if wi + 1 < len(words) else ''
+            if _is_pure_fa_word(left) or _is_pure_fa_word(right):
                 record('latin-digits', i, line, f'{tok}: Persian digits in Persian prose (or --digits)')
                 break
 
@@ -531,7 +636,10 @@ def main():
             with open(path, encoding='utf-8') as f:
                 text = f.read()
         text = unicodedata.normalize('NFC', text)
-        masked, tokens = protect_regions(text)
+        # Lint profile: table rows stay visible so their prose is checked;
+        # code, URLs, placeholders and other machine regions are masked.
+        ignored = _lint_ignored_lines(text)
+        masked, tokens = protect_regions(text, table_rows=False)
         CURRENT_TOKENS = tokens
 
         if args.fix:
@@ -546,17 +654,19 @@ def main():
             if path == '-':
                 sys.stdout.write(text)
             else:
-                with open(path, 'w', encoding='utf-8') as f:
+                # Atomic replace: a crash mid-write must never truncate the file.
+                tmp = path + '.tmp'
+                with open(tmp, 'w', encoding='utf-8') as f:
                     f.write(text)
-            re_masked, _ = protect_regions(text)
-            check_remaining(re_masked)
+                os.replace(tmp, path)
+            re_masked, _ = protect_regions(text, table_rows=False)
+            check_remaining(re_masked, _lint_ignored_lines(text))
             label = 'remaining (need manual/contextual fixes)'
         else:
-            check_remaining(masked)
+            check_remaining(masked, ignored)
             # Also surface what --fix WOULD change, but blank out suppressed
             # lines first, or a deliberate error example keeps advertising a
             # fix that must never be applied to it.
-            ignored = _lint_ignored_lines(masked)
             preview = '\n'.join('' if i in ignored else line
                                 for i, line in enumerate(masked.split('\n'), 1))
             if fix_safe(preview) != preview:

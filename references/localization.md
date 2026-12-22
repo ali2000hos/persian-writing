@@ -22,6 +22,12 @@ placeholder at the very start or end of the string.
 - A noun after a number stays singular: «{count} فایل», not «{count} فایل‌ها», so both forms are
   often the same.
 - Digits follow the app's locale setting: do not hard-code Persian digits into placeholder values.
+- Ordered-list markers in the UI are not placeholders: in CSS use `list-style-type: persian`
+  (Persian digits ۴۵۶), never `arabic-indic` (Arabic-Indic ٤٥٦); in Markdown/text use Latin <!-- fa-lint-ignore -->
+  `1.` so the line still parses as a list.
+- A placeholder may be reordered by a translator, but its name, count and type must not change.
+  The cleanup scripts treat `{0}`, `%1$s`, `%(name)03d`, `{{count}}`, ICU blocks and `${var}`
+  as protected tokens, so `--edit` never converts the digits inside them.
 
 ## 4. Interface words
 

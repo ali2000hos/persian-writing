@@ -10,7 +10,7 @@ the user to drop TTFs into the project folder).
 
 | Font | Personality | Use for | Avoid for | Weights |
 |---|---|---|---|---|
-| **Vazirmatn** ★bundled | Neutral, clean, contemporary; the Persian Inter | Body text, UI, documents, anything | — (the safe default) | 9 (Thin–Black) |
+| **Vazirmatn** ★bundled | Neutral, clean, contemporary; the Persian Inter | Body text, UI, documents, anything | — (the safe default) | 5 bundled (Regular/Medium/SemiBold/Bold/Black) + FD Regular; 9 in the full release (Thin–Black) |
 | **Lalezar** ★bundled | Loud, friendly, poster/tabloid display | Headlines, covers, banners, campaign titles | Body text, long headings | 1 |
 | **Shabnam** | Softer, rounder Vazir sibling | Body alternative, friendly docs | — | 5 + FD variants |
 | **Sahel** | Modern, slightly condensed | Headings, dashboards, UI labels | Dense long-form body | 3 + FD |
@@ -26,8 +26,10 @@ exception is a field the software fills in itself, such as a Word page number:
 the bundled **Vazirmatn FD** exists for that — docx-pdf.md, footers.)
 
 Sources (for `download_fonts.py` or manual download):
-- Vazirmatn: github.com/rastikerdar/vazirmatn (also on Google Fonts). Vazirmatn FD
-  is in the release zip under `misc/Farsi-Digits/`.
+- Vazirmatn: github.com/rastikerdar/vazirmatn (also on Google Fonts). This
+  package bundles five static weights plus `Vazirmatn-FD-Regular.ttf`; the
+  release zip has the remaining weights and all FD variants under
+  `misc/Farsi-Digits/`.
 - Lalezar: fonts.google.com/specimen/Lalezar (github.com/BornaIz/Lalezar)
 - Others: github.com/rastikerdar/{shabnam,sahel,samim,parastoo,tanha,gandom}-font
 

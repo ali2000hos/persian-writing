@@ -49,7 +49,7 @@ Write each as a plain, short instruction. Do not decorate.
 
 - **Payment.** Say the action and the amount: «پرداخت ۸۵۰ هزار تومان».
   Name the gateway only if the user did. On failure say what happened and
-  what the user can do: «پرداخت انجام نشد. مبلغی از حساب شما کم نشده. دوباره
+  what the user can do: «پرداخت انجام نشد. مبلغی از حساب شما کم نشده. دوباره <!-- fa-lint-ignore -->
   امتحان کنید.» Do not state a refund time you were not given.
 - **OTP and verification SMS.** Put the code first, then the purpose and the
   warning, in one short text: «کد ورود شما: ۱۲۳۴۵۶. این کد را به کسی ندهید.»

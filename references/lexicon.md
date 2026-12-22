@@ -75,7 +75,7 @@ keep each hedge at the source's strength (`translation.md` P59).
 | must not, shall not | prohibition | «نباید»، «حق ندارد» | «لازم نیست» (*need not*) |
 
 Four drifts to check before you deliver a scientific, medical or legal text:
-- **Rounding.** 47.3% stays «۴۷٫۳ درصد», not «نزدیک به نیمی». Keep *approximately* where the
+- **Rounding.** 47.3% stays «۴۷٫۳ درصد», not «نزدیک به نیمی». Keep *approximately* where the <!-- fa-lint-ignore -->
   source has it, and don't add it where the source has an exact number.
 - **Hardening.** *suggests* → «نشان می‌دهد» · *may reduce* → «کاهش می‌دهد» · *associated with* → «باعث».
 - **Softening.** *causes* → «ممکن است باعث شود» · *shall* → «می‌تواند» · *must* → «بهتر است».

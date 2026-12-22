@@ -254,30 +254,59 @@ def sanitize_package(items):
         del items[p]
         actions.append(f'removed {p}')
 
-    if removed and '[Content_Types].xml' in items:
-        ct = items['[Content_Types].xml'].decode('utf-8')
-        before = ct
-        for p in removed:
-            ct = re.sub(r'<Override PartName="/' + re.escape(p) + r'"[^>]*/>', '', ct)
-        # thumbnail.jpeg may be covered by a Default extension rather than an Override
-        if 'docProps/thumbnail.jpeg' in removed and not any(
-                n.lower().endswith(('.jpeg', '.jpg')) for n in items):
-            ct = re.sub(r'<Default Extension="jpeg"[^>]*/>', '', ct)
-        if ct != before:
-            items['[Content_Types].xml'] = ct.encode('utf-8')
-            actions.append('cleaned [Content_Types].xml')
+    def _serialize(root):
+        """Serialize with the original default namespace, not ns0: prefixes."""
+        ns = root.tag[1:].split('}')[0] if root.tag.startswith('{') else ''
+        if ns:
+            ET.register_namespace('', ns)
+        return ET.tostring(root, encoding='utf-8', xml_declaration=True)
 
+    def _local(tag):
+        return tag.rsplit('}', 1)[-1]
+
+    def _attr(el, local):
+        for k, v in el.attrib.items():
+            if _local(k) == local:
+                return v
+        return None
+
+    if removed and '[Content_Types].xml' in items:
+        try:
+            root = ET.fromstring(items['[Content_Types].xml'])
+        except ET.ParseError:
+            root = None
+        if root is not None:
+            before = ET.tostring(root, encoding='utf-8')
+            for el in list(root):
+                local = _local(el.tag)
+                if local == 'Override' and _attr(el, 'PartName') in ('/' + p for p in removed):
+                    root.remove(el)
+                elif (local == 'Default' and _attr(el, 'Extension') == 'jpeg'
+                      and 'docProps/thumbnail.jpeg' in removed
+                      and not any(n.lower().endswith(('.jpeg', '.jpg')) for n in items)):
+                    root.remove(el)
+            if ET.tostring(root, encoding='utf-8') != before:
+                items['[Content_Types].xml'] = _serialize(root)
+                actions.append('cleaned [Content_Types].xml')
+
+    removed_targets = {p.split('/')[-1] for p in removed}
     for name in list(items):
         if not name.endswith('.rels'):
             continue
-        rels = items[name].decode('utf-8')
-        before = rels
-        for p in removed:
-            target = p.split('/')[-1] if name.startswith('word/') else p
-            rels = re.sub(r'<Relationship[^>]*Target="[^"]*' + re.escape(target)
-                          + r'"[^>]*/>', '', rels)
-        if rels != before:
-            items[name] = rels.encode('utf-8')
+        try:
+            root = ET.fromstring(items[name])
+        except ET.ParseError:
+            continue
+        changed = False
+        for el in list(root):
+            if _local(el.tag) != 'Relationship':
+                continue
+            target = (_attr(el, 'Target') or '').replace('\\', '/')
+            if target.lstrip('/').split('/')[-1] in removed_targets:
+                root.remove(el)
+                changed = True
+        if changed:
+            items[name] = _serialize(root)
             actions.append(f'cleaned {name}')
 
     # Normalise the python-docx single-quoted XML declaration to the Office form.
@@ -338,18 +367,31 @@ def check_integrity(path):
                 warnings.append(f'{n} contains U+FFFD replacement chars — encoding was corrupted '
                                 f'somewhere upstream; Persian text may be damaged')
 
-    # every relationship Target must resolve to a real part
+    # every relationship Target must resolve to a real part. Parse the XML so
+    # single-quoted attributes, any namespace prefix and TargetMode="External"
+    # are all handled; a regex over bytes misses all three.
     import posixpath
     for n in names:
-        if n.endswith('.rels'):
-            base = n[:n.rfind('_rels/')]
-            for t in re.findall(rb'Target="([^"]+)"', z.read(n)):
-                t = t.decode('utf-8')
-                if t.startswith(('http://', 'https://', 'mailto:', '#', 'file:')):
-                    continue
-                cand = posixpath.normpath(posixpath.join(base, t)).lstrip('/')
-                if cand not in names and t.lstrip('/') not in names:
-                    errors.append(f'dangling relationship in {n}: Target="{t}" does not exist')
+        if not n.endswith('.rels'):
+            continue
+        try:
+            rel_root = ET.fromstring(z.read(n))
+        except ET.ParseError:
+            errors.append(f'malformed relationships part: {n}')
+            continue
+        base = n[:n.rfind('_rels/')]
+        for el in rel_root:
+            if el.tag.rsplit('}', 1)[-1] != 'Relationship':
+                continue
+            attrs = {k.rsplit('}', 1)[-1]: v for k, v in el.attrib.items()}
+            if attrs.get('TargetMode', '').lower() == 'external':
+                continue
+            t = attrs.get('Target', '')
+            if not t or t.startswith(('http://', 'https://', 'mailto:', '#', 'file:')):
+                continue
+            cand = posixpath.normpath(posixpath.join(base, t)).lstrip('/')
+            if cand not in names and t.lstrip('/') not in names:
+                errors.append(f'dangling relationship in {n}: Target="{t}" does not exist')
 
     # every part must have a declared content type
     if '[Content_Types].xml' in names:
@@ -423,27 +465,48 @@ def check(path, expect_fonts):
             bidi = ppr.find(bidi_tag)
             if bidi is not None and bidi.attrib.get(val_attr, '1').strip().lower() not in ('0', 'false', 'off'):
                 n_bidi += 1
-    n_rtl = len(re.findall(r'<w:rtl\b', doc))
+    def _enabled(el):
+        if el is None:
+            return False
+        v = el.get(val_attr)
+        return v is None or v.strip().lower() not in ('0', 'false', 'off', 'none')
+
+    rtl_tag = f'{{{W}}}rtl'
+    n_rtl = sum(1 for el in root.iter(rtl_tag) if _enabled(el))
+    styles = items.get('word/styles.xml', b'').decode('utf-8', 'ignore')
+    styles_root = None
+    try:
+        styles_root = ET.fromstring(items['word/styles.xml']) if 'word/styles.xml' in items else None
+    except ET.ParseError:
+        styles_root = None
+    styles_rtl = sum(1 for el in styles_root.iter(rtl_tag) if _enabled(el)) if styles_root is not None else 0
+    styles_bidi = sum(1 for el in styles_root.iter(bidi_tag) if _enabled(el)) if styles_root is not None else 0
     notes.append(f'paragraphs: {n_par} | w:bidi: {n_bidi} | w:rtl runs: {n_rtl}')
     if n_par and n_bidi < n_par * 0.5:
         warnings.append(f'only {n_bidi} of ~{n_par} paragraphs carry <w:bidi> — '
                         f'unflagged paragraphs inherit section direction')
-    styles = items.get('word/styles.xml', b'').decode('utf-8', 'ignore')
     if n_rtl == 0:
-        if '<w:rtl' in styles or '<w:bidi' in styles:
+        if styles_rtl or styles_bidi:
             notes.append('runs inherit <w:rtl/> from styles.xml')
         else:
-            errors.append('no <w:rtl/> runs in document.xml or styles.xml — Persian text will not shape as complex script')
+            errors.append('no enabled <w:rtl/> runs in document.xml or styles.xml — Persian text will not shape as complex script')
 
-    # 3. RIGHT alignment on bidi paragraphs (the classic trap)
-    n_right = len(re.findall(r'<w:jc w:val="(?:right|end)"', doc))
+    # 3. RIGHT alignment on bidi paragraphs (the classic trap), via ET so
+    # single-quoted attributes and alternate prefixes are seen.
+    n_right = sum(
+        1 for el in root.iter(f'{{{W}}}jc')
+        if (el.get(val_attr) or '').strip().lower() in ('right', 'end')
+    )
     if n_right:
         warnings.append(f'{n_right} paragraph(s) use jc=right/end — in RTL this means the '
                         f'VISUAL LEFT. Use w:val="start"')
 
-    # 4. complex-script font on runs or styles
-    cs = re.findall(r'w:cs="([^"]+)"', doc)
-    styles_cs = re.findall(r'w:cs="([^"]+)"', styles)
+    # 4. complex-script font on runs or styles (ET: prefix-independent)
+    cs_attr = f'{{{W}}}cs'
+    cs = [el.get(cs_attr) for el in root.iter(f'{{{W}}}rFonts') if el.get(cs_attr)]
+    styles_cs = []
+    if styles_root is not None:
+        styles_cs = [el.get(cs_attr) for el in styles_root.iter(f'{{{W}}}rFonts') if el.get(cs_attr)]
     all_cs = cs or styles_cs
     if not all_cs:
         errors.append('no w:cs (complex-script) font set in runs or styles.xml — Word/LibreOffice will pick '
@@ -459,13 +522,13 @@ def check(path, expect_fonts):
         warnings.append('no <w:szCs> in document.xml or styles.xml — complex-script text may ignore your font sizes')
 
     # 5. built-in list numbering (renders Latin digits, wrong side, OpenSymbol bullets)
-    if '<w:numPr>' in doc:
+    if any(True for _ in root.iter(f'{{{W}}}numPr')):
         errors.append('document uses built-in list numbering (<w:numPr>) — numbering.xml '
                       'carries no bidi: renders Latin "1." on the wrong side and pulls in '
                       'a fallback bullet font. Write markers as runs («۱.  », «•  »)')
 
-    # 6. Arabic characters / Latin digits in body text
-    body = ' '.join(re.findall(r'<w:t[^>]*>([^<]*)</w:t>', doc))
+    # 6. Arabic characters / Latin digits in body text (ET: prefix-independent)
+    body = ' '.join(t.text or '' for t in root.iter(f'{{{W}}}t'))
     ar = sorted(set(re.findall(r'[يكة٠-٩]', body)))
     if ar:
         errors.append(f'Arabic characters in text: {" ".join(ar)} — use ی ک ه and Persian digits')
@@ -503,9 +566,14 @@ def check(path, expect_fonts):
     # 8. headers/footers must be RTL too (separate parts)
     for name in items:
         if re.match(r'word/(header|footer)\d*\.xml', name):
-            part = items[name].decode('utf-8', 'ignore')
-            if re.search(r'<w:t[^>]*>[^<]*[؀-ۿ]', part) and '<w:bidi' not in part:
-                warnings.append(f'{name} has Persian text but no <w:bidi> — '
+            try:
+                part_root = ET.fromstring(items[name])
+            except ET.ParseError:
+                continue
+            part_text = ''.join(t.text or '' for t in part_root.iter(f'{{{W}}}t'))
+            has_bidi = any(_enabled(el) for el in part_root.iter(bidi_tag))
+            if re.search(r'[\u0600-\u06ff]', part_text) and not has_bidi:
+                warnings.append(f'{name} has Persian text but no enabled <w:bidi> — '
                                 f'headers/footers inherit nothing from the body')
 
     # 9. equations: native OMML (<m:oMath>) vs leaked raw LaTeX ($...$, \frac{...})
@@ -523,7 +591,7 @@ def check(path, expect_fonts):
         warnings.append(f'raw LaTeX math in text runs ({sample!r}) — Word renders this '
                         f'as literal text, not an equation; convert to <m:oMath> via '
                         f'scripts/latex_to_omml.py')
-    styles_has_bidi = bool(re.search(r'<w:bidi(?:\s*/>|\s+w:val="(?:1|true)")', styles))
+    styles_has_bidi = bool(styles_bidi)
     rtl_disp_math = 0
     for p_xml in re.findall(r'<w:p\b[^>]*>.*?</w:p>', doc, re.S):
         if '<m:oMathPara' not in p_xml:
@@ -591,14 +659,21 @@ def check(path, expect_fonts):
             warnings.append(f'Persian text is tagged w:lang w:bidi="{sorted(langs)[0]}", not fa-IR')
     latin_only = {'calibri', 'calibri light', 'cambria', 'aptos', 'georgia', 'verdana', 'helvetica',
                   'roboto', 'carlito', 'caladea', 'liberation sans', 'liberation serif', 'consolas'}
-    bad_cs = {f for f in re.findall(r'w:cs="([^"]+)"', doc + styles) if f.lower() in latin_only}
+    bad_cs = {f for f in (cs + styles_cs) if f.lower() in latin_only}
     if bad_cs:
         warnings.append(f'complex-script font(s) with no Persian letters: {", ".join(sorted(bad_cs))} — '
                         f'Word substitutes another font')
     for name in ('word/footnotes.xml', 'word/endnotes.xml'):
-        part = items.get(name, b'').decode('utf-8', 'ignore')
-        if re.search(r'<w:t[^>]*>[^<]*[\u0600-\u06ff]', part) and '<w:bidi' not in part:
-            warnings.append(f'{name} has Persian text but no <w:bidi>')
+        if name not in items:
+            continue
+        try:
+            part_root = ET.fromstring(items[name])
+        except ET.ParseError:
+            continue
+        part_text = ''.join(t.text or '' for t in part_root.iter(f'{{{W}}}t'))
+        if re.search(r'[\u0600-\u06ff]', part_text) and not any(
+                _enabled(el) for el in part_root.iter(bidi_tag)):
+            warnings.append(f'{name} has Persian text but no enabled <w:bidi>')
 
     return errors, warnings, notes
 

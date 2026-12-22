@@ -8,7 +8,7 @@ description: >
   For mixed-language work, apply Persian conventions to Persian prose only.
   Arabic script alone does not establish the language.
 metadata:
-  version: 1.9.1
+  version: 1.10.0
   compatibility: >
     Any agent that reads Markdown skills (Claude, Claude Code, Cursor, Codex,
     custom harnesses; chat-only AIs via universal/persian-writing-universal.md).
@@ -48,13 +48,13 @@ read the reference file for your output format before generating anything.
 | Docs, user guides, README, help center, UI strings, error messages | `references/neutral-documentation.md` |
 | Dates (شمسی), prices (تومان/ریال), numbers, separators, weekend, address form | `references/locale.md` |
 | Product pages, ads, offers, app UI, payment/OTP/delivery microcopy | `references/market-copy.md` + `seo-copywriting.md` |
-| Forms with کد ملی، موبایل، شبا، شماره کارت، کد پستی، پلاک (validation + field copy) | `references/iran-forms.md` + `scripts/iran_ids.py` |
+| Forms with کد ملی، موبایل، شبا، شماره کارت، کد پستی، پلاک (validation + field copy) | `references/iran-forms.md` + `scripts/iran_ids.py` <!-- fa-lint-ignore --> |
 | React/Tailwind RTL app UI, buttons, dialogs, empty states | `references/html-css.md` (App UI) + `localization.md` §8 |
 | Academic: paper, thesis, report, مقاله/پایان‌نامه | `references/academic.md` |
 | Educational/technical content, docs, product pages, how-to | `references/content-structures.md` |
 | Telegram, Instagram, captions, carousels, reels, stories | `references/social-channels.md` |
 | SEO content, blog for search, landing/ad copy, کپشن فروش | `references/seo-copywriting.md` |
-| Cleanup/normalize/spell-check existing text (ویرایش، پاکسازی) | `references/cleanup/paknevis-rules.md` + `usage-patterns.md` |
+| Cleanup/normalize/spell-check existing text (ویرایش، پاکسازی) | `references/cleanup/paknevis-rules.md` + `usage-patterns.md` <!-- fa-lint-ignore --> |
 | Choosing/embedding fonts | `references/fonts.md` |
 | Word/.docx or docx→PDF | `references/docx-pdf.md` |
 | PowerPoint/.pptx | `references/pptx.md` |
@@ -91,19 +91,19 @@ Full guide in `references/writing-style.md`. The core moves:
    proposal); when the text goes to a third party and signals conflict, ask
    ONE short question instead of guessing; no signal at all → formal-but-human.
    - Proposal, invoice, report, official email, website copy → **formal-but-human**:
-     full written forms (می‌شود نه میشه)، شما، zero slang — but است نه می‌باشد,
+     full written forms (می‌شود نه میشه)، شما، zero slang — but است نه می‌باشد, <!-- fa-lint-ignore -->
      short sentences, concrete claims. Human ≠ خودمونی: proposals/contracts keep
      formal vocabulary (no «جور است»-style idioms); warmth comes from clarity,
      numbers, and one warm closing line (writing-style.md, "warmth trap").
    - نامه اداری → formal + letter conventions (honorifics, «با سلام و احترام؛»
      — writing-style.md).
    - Instagram/Telegram, chat, friendly email → **colloquial written Persian**
-     (محاوره‌نویسی): میشه، می‌خوام، رو، particles like دیگه/که/مگه.
+     (محاوره‌نویسی): میشه، می‌خوام، رو، particles like دیگه/که/مگه. <!-- fa-lint-ignore -->
    - Blog, newsletter → between: written forms, warm direct voice.
    - Paper, thesis, university report → **academic** (نگارش علمی): measured,
      hedged, passive acceptable, zero تعارف — read `references/academic.md`.
    - SEO/sales copy → register per artifact as above, plus `references/seo-copywriting.md`.
-2. **Ban the bureaucratic tells:** می‌باشد، لازم به ذکر است، در راستای،
+2. **Ban the bureaucratic tells:** می‌باشد، لازم به ذکر است، در راستای، <!-- fa-lint-ignore -->
    از اهمیت ویژه‌ای برخوردار است، نقش بسزایی ایفا می‌کند.
 3. **Ban the AI tells:** em dashes (—), rule-of-three triads (سریع، آسان و مطمئن),
    نه تنها ... بلکه، tacked-on «که نشان‌دهنده‌ی ... است»، vague «کارشناسان معتقدند»،
@@ -211,8 +211,10 @@ python3 scripts/fa_lint.py --check text.md
 #    --style khodemooni|mamooli|rasmi (را/رو and verb forms vs a named style)
 ```
 
-Use `--edit` for prose and Markdown. It skips recognized code spans, fenced
-blocks, table rows, IPv4 endpoints and placeholders such as `%1$s` and `{0}`.
+Use `--edit` (or `--preset editor`, which shares the same protection) for
+prose and Markdown. It never edits quotations, code spans, fenced blocks,
+table rows, Markdown list markers, URLs, IBAN/phone numbers, versions,
+identifiers, IPv4 endpoints or placeholders such as `%1$s` and `{0}`.
 For JSON, PO and templates, extract only translatable values first. Preserve
 keys, escapes, markup and all format arguments. Reparse the result and compare
 the placeholder names, counts and types with the source before delivery.
@@ -221,8 +223,9 @@ intact. If a proposed correction changes meaning, flag it separately.
 
 `persian_cleanup.py` is a full toolkit (paknevis + davat merged): aggressive
 cleaning for NLP (`--preset persian`), single functions (`--fn convert_digits`),
-spell-check against the bundled 453K-word frequency dictionary
-(`--edit --spellcheck`), custom pipelines. Persian «ویرایش» requests → `--edit`
+spell-check against the bundled 453K-word dictionary (`--edit --spellcheck`:
+only the curated table is applied, other candidates are printed as
+suggestions), custom pipelines. Persian «ویرایش» requests → `--edit`
 (conservative, content preserved); «پاکسازی/نرمالایز» → `--preset persian`
 (strips links/mentions/emojis). Details: `references/cleanup/`. Note: `--edit`
 applies the خانهٔ ezafe style; drop `fix_ezafe` from `--steps` to keep خانه‌ی.
@@ -231,7 +234,9 @@ applies the خانهٔ ezafe style; drop `fix_ezafe` from `--steps` to keep خا
 
 Bundled in `assets/fonts/` (SIL OFL — free for commercial use):
 
-- **Vazirmatn** — the default for everything: body, UI, documents. 9 weights.
+- **Vazirmatn** — the default for everything: body, UI, documents. 5 bundled
+  weights (Regular, Medium, SemiBold, Bold, Black) + FD Regular; the full
+  release has 9.
 - **Lalezar** — display font for headlines, covers, posters. One weight; never body.
 
 Other families (Shabnam, Sahel, Samim, Parastoo, Tanha, Gandom) and pairing advice:
