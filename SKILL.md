@@ -8,7 +8,7 @@ description: >
   For mixed-language work, apply Persian conventions to Persian prose only.
   Arabic script alone does not establish the language.
 metadata:
-  version: 1.9.1
+  version: 2.0.0
   compatibility: >
     Any agent that reads Markdown skills (Claude, Claude Code, Cursor, Codex,
     custom harnesses; chat-only AIs via universal/persian-writing-universal.md).

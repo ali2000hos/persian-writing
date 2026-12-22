@@ -112,6 +112,7 @@ After editing SKILL.md or references, regenerate the single-file edition:
 
 ## Version history
 
+- **2.0.0** — Updated version labels and banner. No changes to skill behavior or APIs.
 - **1.9.1** — Preserve IPv4 endpoints and positional placeholders during Persian
   editing. Restore nested Markdown spans correctly and clarify how to edit
   structured localization files.
