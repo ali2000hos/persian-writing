@@ -642,6 +642,11 @@ class _Parser:
             if self.peek() and self.peek().kind == "RBRACE":
                 self.next()
             return inner
+        if tok.kind in ("CHAR", "LBRACK", "RBRACK"):
+            # An unbraced TeX argument is one token: x^2 = 1, H_2O, \frac12.
+            # parse_atom() would merge the characters that follow into it.
+            self.next()
+            return _m_run(tok.val, persian_font=self.persian_font)
         return self.parse_atom()
 
     def _read_plain_text_group(self) -> str:
@@ -1321,6 +1326,12 @@ def convert_docx_latex(in_path: str, out_path: Optional[str] = None,
 # ---------------------------------------------------------------------------
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
+    # Windows consoles and pipes often default to cp1252, which has no Persian.
+    for stream in (sys.stdin, sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8")
+        except (AttributeError, ValueError):
+            pass
     ap = argparse.ArgumentParser(
         description="Convert LaTeX math to native Word OMML (<m:oMath>) or patch .docx equations."
     )

@@ -136,6 +136,12 @@ _HELP = {
 
 
 def main(argv=None) -> int:
+    # Windows consoles and pipes often default to cp1252, which has no Persian.
+    for stream in (sys.stdin, sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8")
+        except (AttributeError, ValueError):
+            pass
     ap = argparse.ArgumentParser(prog="rtl_output", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("file", nargs="?", help="input file (default: stdin)")

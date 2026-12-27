@@ -30,8 +30,10 @@ import argparse, re, shutil, subprocess, sys
 def extract_pages(pdf):
     """Return list of page texts. Prefer pdftotext, fall back to pypdf/fitz."""
     if shutil.which('pdftotext'):
-        r = subprocess.run(['pdftotext', '-layout', pdf, '-'],
-                           capture_output=True, text=True)
+        # Ask for UTF-8 and decode it as such: with the locale encoding (cp1252
+        # on many Windows machines) every Persian letter is lost.
+        r = subprocess.run(['pdftotext', '-enc', 'UTF-8', '-layout', pdf, '-'],
+                           capture_output=True, encoding='utf-8', errors='replace')
         if r.returncode == 0:
             return r.stdout.split('\x0c')[:-1] or r.stdout.split('\x0c')
     try:
@@ -49,7 +51,7 @@ def font_report(pdf, expected):
     """Return (errors, warnings) about embedded fonts."""
     errs, warns, rows = [], [], []
     if shutil.which('pdffonts'):
-        r = subprocess.run(['pdffonts', pdf], capture_output=True, text=True)
+        r = subprocess.run(['pdffonts', pdf], capture_output=True, encoding='utf-8', errors='replace')
         if r.returncode != 0:
             warns.append('pdffonts failed: ' + ((r.stderr or '').strip().splitlines() or ['unknown error'])[-1])
             return errs, warns
@@ -222,13 +224,19 @@ def render_png(path, out):
         return None, "cannot render page 1: pdftoppm (poppler-utils) not found"
     base = out[:-4] if out.lower().endswith(".png") else out
     r = subprocess.run(["pdftoppm", "-png", "-r", "100", "-f", "1", "-l", "1", "-singlefile", path, base],
-                       capture_output=True, text=True, timeout=180)
+                       capture_output=True, encoding='utf-8', errors='replace', timeout=180)
     if r.returncode != 0 or not os.path.exists(base + ".png"):
         return None, "cannot render page 1: " + ((r.stderr or "").strip().splitlines() or ["pdftoppm failed"])[-1]
     return base + ".png", None
 
 
 def main():
+    # Windows consoles and pipes often default to cp1252, which has no Persian.
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding='utf-8')
+        except (AttributeError, ValueError):
+            pass
     ap = argparse.ArgumentParser()
     ap.add_argument('pdf')
     ap.add_argument('--expect-font', action='append', default=[])

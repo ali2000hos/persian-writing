@@ -81,7 +81,7 @@ from typing import Callable, Iterable, List, Optional, Sequence, Union
 # Constants
 # ---------------------------------------------------------------------------
 
-__version__ = "2.1.0"  # keep in sync with SKILL.md and .claude-plugin/plugin.json
+__version__ = "2.1.1"  # keep in sync with SKILL.md and .claude-plugin/plugin.json
 
 # Zero-Width Non-Joiner (نیم‌فاصله) — the heart of Persian typography
 ZWNJ = "\u200c"
@@ -1390,6 +1390,12 @@ def _write_output(args: argparse.Namespace, text: str) -> None:
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
+    # Windows consoles and pipes often default to cp1252, which has no Persian.
+    for stream in (sys.stdin, sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8")
+        except (AttributeError, ValueError):
+            pass
     args = _parse_args(argv)
 
     if args.list:

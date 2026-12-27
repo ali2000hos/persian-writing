@@ -11,6 +11,7 @@ from scripts.fa_lint import (
     ZWNJ,
     check_remaining,
     find_hekasre,
+    fix_digits,
     fix_safe,
     fix_aggressive,
     rhythm_report,
@@ -113,6 +114,20 @@ class TestFaLint(unittest.TestCase):
         self.assertEqual(kinds('<td align="right">کل "درخواست‌ها"</td>'), {"quotes"})
         self.assertIn("bidi-start", kinds('<p align="center">React یک کتابخانه‌ی محبوب است</p>'))
         ISSUES.clear()
+
+    def test_fix_keeps_amounts_whole(self):
+        """Issue #14: «۱,۲۵۰,۰۰۰» became «۱، ۲۵۰، ۰۰۰»."""
+        for source, expected in {
+            "قیمت ۱,۲۵۰,۰۰۰ تومان است.": "قیمت ۱٬۲۵۰٬۰۰۰ تومان است.",
+            "قیمت ۱۲,۵۰۰, با تخفیف": "قیمت ۱۲٬۵۰۰، با تخفیف",
+            "ضریب ۱,۵ است.": "ضریب ۱,۵ است.",
+            "ردیف ۱, ۲, ۳ را ببین.": "ردیف ۱، ۲، ۳ را ببین.",
+            "در سال ۱۴۰۴,شرکت": "در سال ۱۴۰۴، شرکت",
+        }.items():
+            with self.subTest(source=source):
+                self.assertEqual(fix_safe(source), expected)
+                self.assertEqual(fix_safe(expected), expected)
+        self.assertEqual(fix_digits("قیمت 1,250,000 تومان"), "قیمت ۱٬۲۵۰٬۰۰۰ تومان")
 
     def test_translationese_opt_in(self):
         import scripts.fa_lint as L

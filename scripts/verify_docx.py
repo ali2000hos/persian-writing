@@ -695,6 +695,12 @@ def check(path, expect_fonts):
 
 
 def main():
+    # Windows consoles and pipes often default to cp1252, which has no Persian.
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding='utf-8')
+        except (AttributeError, ValueError):
+            pass
     ap = argparse.ArgumentParser()
     ap.add_argument('docx')
     ap.add_argument('--expect-font', action='append', default=[])

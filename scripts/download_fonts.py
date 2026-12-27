@@ -58,6 +58,12 @@ def fetch(name, url):
     return n > 0
 
 def main():
+    # Windows consoles and pipes often default to cp1252, which has no Persian.
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding='utf-8')
+        except (AttributeError, ValueError):
+            pass
     ap = argparse.ArgumentParser()
     ap.add_argument('families', nargs='*', choices=[*FAMILIES, []], help='family names')
     ap.add_argument('--all', action='store_true')

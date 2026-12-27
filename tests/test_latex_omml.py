@@ -33,6 +33,31 @@ class TestLatexToOmml(unittest.TestCase):
         minidom.parseString(xml_str.encode("utf-8"))
         return ET.fromstring(xml_str)
 
+    def test_unbraced_argument_is_one_character(self):
+        """Issue #13: x^2 = 1 became x^(2=1)."""
+        def texts(latex, tag):
+            root = self._parse(latex_to_omml(latex))
+            return ["".join(t.text or "" for t in node.iter(f"{{{M_NS}}}t"))
+                    for node in root.iter(f"{{{M_NS}}}{tag}")]
+        for latex, tag, want in (
+            (r"x^2 = 1", "sup", ["2"]),
+            (r"\beta_0 + x", "sub", ["0"]),
+            (r"H_2O", "sub", ["2"]),
+            (r"x_i^2 + y", "sup", ["2"]),
+            (r"\frac12 x", "num", ["1"]),
+            (r"\frac12 x", "den", ["2"]),
+            (r"\sqrt2 + 1", "e", ["2"]),
+            (r"\hat y = 3", "e", ["y"]),
+            (r"x_i - \bar{x}", "sub", ["i"]),
+            (r"\sum_i^n x + 1", "sup", ["n"]),
+            (r"x^{10} = 1", "sup", ["10"]),
+            (r"x^\alpha y", "sup", ["α"]),
+        ):
+            with self.subTest(latex=latex, tag=tag):
+                self.assertEqual(texts(latex, tag), want)
+        root = self._parse(latex_to_omml(r"x^2 = 1"))
+        self.assertEqual("".join(t.text or "" for t in root.iter(f"{{{M_NS}}}t")), "x2=1")
+
     def test_quadratic_formula_fraction_and_sqrt(self):
         xml = latex_to_omml(r"x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}")
         root = self._parse(xml)

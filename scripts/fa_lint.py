@@ -180,6 +180,11 @@ def find_hekasre(text):
             out.append((m.group(0), f'{stem}ِ {nxt}', 'B'))
     return out
 
+def _fix_thousands(text):
+    """«۱,۲۵۰,۰۰۰» → «۱٬۲۵۰٬۰۰۰». Only Persian digits in groups of three."""
+    return re.sub(r'(?<!\d)(?<!\d[,.])[۰-۹٠-٩]{1,3}(?:,[۰-۹٠-٩]{3})+(?!,?\d)',
+                  lambda m: m[0].replace(',', '٬'), text)
+
 def fix_safe(text):
     # Arabic characters → Persian
     for a, p in ARABIC_MAP.items():
@@ -196,7 +201,10 @@ def fix_safe(text):
     text = re.sub(r'\b(' + FA_LETTER + r'+ه) (ام|ات|اش|ای|اید|اند)\b', _encl, text)
     # Latin punctuation in Persian context
     text = re.sub(r'(?<=[' + PERSIAN + r'])[ \t]*\?', '؟', text)
-    text = re.sub(r'(?<=[' + PERSIAN + r'])[ \t]*,[ \t]*(?=[' + PERSIAN + r'])', '، ', text)
+    # A comma with a digit right on both sides belongs to the number: «۱,۲۵۰,۰۰۰»
+    # gets the Persian thousands separator, anything else («۱,۵») is left alone.
+    text = _fix_thousands(text)
+    text = re.sub(r'(?<=[' + PERSIAN + r'])(?!(?<=[۰-۹٠-٩]),[۰-۹٠-٩])[ \t]*,[ \t]*(?=[' + PERSIAN + r'])', '، ', text)
     text = re.sub(r'(?<=[' + PERSIAN + r'])[ \t]*;[ \t]*(?=[' + PERSIAN + r'])', '؛ ', text)
     # Spacing hygiene: no space before Persian punctuation, one after.
     # The space must belong to a WORD, not to Markdown structure: a bullet
@@ -249,7 +257,7 @@ def _skip_token(tok):
 def fix_digits(text):
     """ASCII digits → Persian on Persian lines, skipping protected tokens."""
     def conv(tok):
-        return tok.translate(str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹'))
+        return _fix_thousands(tok.translate(str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹')))
     out_lines = []
     for line in text.split('\n'):
         has_fa = re.search(FA_LETTER, line)
@@ -507,6 +515,12 @@ def rhythm_report(text):
 
 
 def main():
+    # Windows consoles and pipes often default to cp1252, which has no Persian.
+    for stream in (sys.stdin, sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding='utf-8')
+        except (AttributeError, ValueError):
+            pass
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('files', nargs='+', help="files to process, or '-' for stdin")
     mode = ap.add_mutually_exclusive_group()

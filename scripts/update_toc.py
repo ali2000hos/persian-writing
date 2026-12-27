@@ -76,6 +76,12 @@ def export_pdf(source, target, timeout=120):
 
 
 def main():
+    # Windows consoles and pipes often default to cp1252, which has no Persian.
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding='utf-8')
+        except (AttributeError, ValueError):
+            pass
     if len(sys.argv) not in (2, 3) or sys.argv[1] in ('-h', '--help'):
         print(__doc__)
         return 2

@@ -119,6 +119,18 @@ After editing SKILL.md or references, regenerate the single-file edition:
 
 ## Version history
 
+- **2.1.1** — four bug fixes. Word equations: an unbraced script or argument is one
+  character again, so `x^2 = 1` is no longer x^(2=1), and `H_2O`, `\frac12` and
+  `\sqrt2` come out right (reported with a fix and a test by
+  [@aminanvary](https://github.com/aminanvary) in
+  [#13](https://github.com/ali2000hos/persian-writing/issues/13)). `fa_lint.py --fix`
+  turns «۱,۲۵۰,۰۰۰» into «۱٬۲۵۰٬۰۰۰» instead of three numbers
+  ([#14](https://github.com/ali2000hos/persian-writing/issues/14)). On Windows,
+  `verify_pdf.py` reads Persian text from `pdftotext`
+  ([#15](https://github.com/ali2000hos/persian-writing/issues/15)), and every script
+  reads and prints UTF-8 whatever the console encoding is
+  ([#16](https://github.com/ali2000hos/persian-writing/issues/16)); all three
+  reported by [@hgbeigi](https://github.com/hgbeigi).
 - **2.1.0** — safer cleanup and right-to-left chat output, based on
   [#12](https://github.com/ali2000hos/persian-writing/pull/12) by
   [@F1uxionF1uent](https://github.com/F1uxionF1uent). New `rtl_output.py` checks or
@@ -352,7 +364,10 @@ linting, first test suite), [@bbmo9892-cpu](https://github.com/bbmo9892-cpu)
 [@F1uxionF1uent](https://github.com/F1uxionF1uent) (right-to-left output check,
 OpenCode plugin, cleanup protection, Word/PDF check fixes, CSS corrections). Bug
 reports: [@aliamini587](https://github.com/aliamini587) (mixed-direction lines),
-[@azolfagharj](https://github.com/azolfagharj) (HTML tags in cleanup).
+[@azolfagharj](https://github.com/azolfagharj) (HTML tags in cleanup),
+[@aminanvary](https://github.com/aminanvary) (unbraced arguments in Word equations,
+with the fix), [@hgbeigi](https://github.com/hgbeigi) (thousands separators, PDF
+check and console encoding on Windows).
 
 ## Sponsor
 

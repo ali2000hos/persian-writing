@@ -99,10 +99,11 @@ def differences(a, b):
 
 
 def main():
-    try:
-        sys.stdout.reconfigure(encoding='utf-8')
-    except (AttributeError, ValueError):
-        pass
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding='utf-8')
+        except (AttributeError, ValueError):
+            pass
     if len(sys.argv) != 3:
         print(__doc__)
         return 2

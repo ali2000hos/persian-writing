@@ -7,6 +7,7 @@ Output: universal/persian-writing-universal.md
 Run after ANY edit to SKILL.md or references/.
 """
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -114,6 +115,12 @@ def rewire_paths(text: str) -> str:
 
 
 def main():
+    # Windows consoles and pipes often default to cp1252, which has no Persian.
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding='utf-8')
+        except (AttributeError, ValueError):
+            pass
     OUT.parent.mkdir(exist_ok=True)
     chunks = [HEADER]
 
